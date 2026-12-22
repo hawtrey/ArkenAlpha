@@ -25,6 +25,7 @@
 **[获取 GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[工作原理](#how-it-works)** &nbsp;·&nbsp;
 **[模拟结果](#simulation-results)** &nbsp;·&nbsp;
+**[实时测试](#forward-test)** &nbsp;·&nbsp;
 **[参数配置](#configuration)** &nbsp;·&nbsp;
 **[工具](#open-tools)** &nbsp;·&nbsp;
 **[路线图](#roadmap)**
@@ -144,6 +145,18 @@ flowchart LR
 
 相反，入场信号**相对随机入场没有统计显著的优势**（915,000 组参数通过稳健性测试的频率与随机对照大致相同）。
 风险由网格决定，因此项目把精力放在网格、驾驶舱和风险控制上，而不是更多信号。
+
+<a id="forward-test"></a>
+
+## 实时测试
+
+当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
+
+<div align="center">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 22 日：25 个篮子平仓，全部盈利，增长 13.0%" width="100%">
+</div>
+
+<sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
 
 ## 功能
 

@@ -25,6 +25,7 @@
 **[Obter o GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[Como funciona](#how-it-works)** &nbsp;·&nbsp;
 **[Resultados de simulação](#simulation-results)** &nbsp;·&nbsp;
+**[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
 **[Configuração](#configuration)** &nbsp;·&nbsp;
 **[Ferramentas](#open-tools)** &nbsp;·&nbsp;
 **[Roteiro](#roadmap)**
@@ -154,6 +155,18 @@ Uma alavanca foi consistente em quatro anos de simulação: **fazer o passo do g
 Os sinais de entrada, por outro lado, **não mostraram vantagem estatisticamente significativa sobre entradas aleatórias**
 (915.000 combinações passaram num teste robusto tão frequentemente quanto suas gêmeas aleatórias). O risco é decidido pelo
 grid, por isso o projeto investe no grid, no cockpit e nos controles de risco em vez de em mais sinais.
+
+<a id="forward-test"></a>
+
+## Teste em tempo real
+
+A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
+
+<div align="center">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 22 de dezembro de 2026: 25 cestas fechadas, todas com lucro, mais 13,0 por cento" width="100%">
+</div>
+
+<sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
 
 ## Recursos
 

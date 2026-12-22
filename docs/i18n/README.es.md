@@ -25,6 +25,7 @@
 **[Conseguir GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[Cómo funciona](#how-it-works)** &nbsp;·&nbsp;
 **[Resultados de simulación](#simulation-results)** &nbsp;·&nbsp;
+**[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
 **[Configuración](#configuration)** &nbsp;·&nbsp;
 **[Herramientas](#open-tools)** &nbsp;·&nbsp;
 **[Hoja de ruta](#roadmap)**
@@ -154,6 +155,18 @@ Una palanca fue consistente en cuatro años de simulación: **que el paso del gr
 Las señales de entrada, en cambio, **no mostraron una ventaja estadísticamente significativa frente a entradas aleatorias**
 (915.000 combinaciones pasaron un test robusto tan a menudo como sus gemelas aleatorias). El riesgo lo decide el grid, por
 eso el proyecto invierte en el grid, el cockpit y los controles de riesgo en lugar de en más señales.
+
+<a id="forward-test"></a>
+
+## Prueba en tiempo real
+
+La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
+
+<div align="center">
+<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 22 de diciembre de 2026: 25 cestas cerradas, todas en beneficio, más 13,0 por ciento" width="100%">
+</div>
+
+<sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
 
 ## Funciones
 
