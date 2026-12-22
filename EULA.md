@@ -10,7 +10,7 @@ The tools and documentation in this repository are covered by the [MIT licence](
 2. **Plans.** A monthly licence runs until the end date compiled into the build and includes the updates
    released before that date. A lifetime licence has no end date and includes every future update.
    After the end date the EA opens no new basket and keeps managing an open basket until it closes.
-3. **Accounts.** A build runs only on the account numbers given at purchase. To move to another account,
+3. **Accounts.** A build runs only on the account number given at purchase. To move to another account,
    contact the author for a new build.
 4. **Restrictions.** You may not copy, share, resell, sublicense, decompile, reverse engineer or modify the
    build, remove or bypass its licence check, or use it to run a signal, copy-trading or account-management

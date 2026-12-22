@@ -100,6 +100,71 @@ the EA refuses to start and says so in the Experts log. Terms of use: [EULA.md](
 > **Use a demo account first.** The default grid has no stop loss. A sustained adverse move can exhaust the account.
 > Virtual exits require the EA to keep running and receiving ticks. [Real-tick validation is pending](#status-and-validation).
 
+### Questions before you buy
+
+<details>
+<summary><b>Which broker and account do I need?</b></summary>
+
+Any MetaTrader 5 broker that offers `BTCUSD` on a **hedging** account. The EA checks both when it starts and refuses to run otherwise. A low spread helps: by default it skips entries when the spread is above 50 pips.
+
+</details>
+
+<details>
+<summary><b>How much capital do I need?</b></summary>
+
+There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Risk at L8`, the real exposure, before the first trade. Start on a demo account.
+
+</details>
+
+<details>
+<summary><b>Do I need a VPS?</b></summary>
+
+For live trading, yes. Exits are virtual, so the terminal must stay on and connected. A VPS close to your broker's server or the MetaTrader built-in virtual hosting both work.
+
+</details>
+
+<details>
+<summary><b>Does it need internet access or an activation server?</b></summary>
+
+No. The licence is compiled into your build. The EA makes no web requests and loads no DLL.
+
+</details>
+
+<details>
+<summary><b>What happens when a monthly licence ends?</b></summary>
+
+The EA stops opening new baskets and keeps managing an open basket until it closes. The cockpit shows the end date and turns amber in the last seven days. Renew and you receive a new build.
+
+</details>
+
+<details>
+<summary><b>Can I change account or broker?</b></summary>
+
+Yes. Message [@arkenmq5](https://t.me/arkenmq5) with the new account number and you receive a build for it. A build never runs on two accounts.
+
+</details>
+
+<details>
+<summary><b>Can I share or resell my copy?</b></summary>
+
+No. Each build is locked to one account, and the [EULA](EULA.md) forbids copying, sharing and resale.
+
+</details>
+
+<details>
+<summary><b>How do updates arrive?</b></summary>
+
+Each new version is sent to you privately on Telegram as a build for your account. Monthly plans get the updates released during the paid period, Lifetime gets every future update. See the [changelog](CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><b>Can I backtest it first?</b></summary>
+
+Yes. The Strategy Tester is always allowed, on any account and with no end date.
+
+</details>
+
 ## The cockpit
 
 <p align="center">
