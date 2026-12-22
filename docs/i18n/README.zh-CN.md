@@ -103,6 +103,71 @@
 > **请先使用模拟账户。** 默认网格没有止损。持续的不利行情可能耗尽账户。
 > 虚拟出场需要 EA 持续运行并接收报价。[真实 tick 验证尚未完成](#status-and-validation)。
 
+### 购买前常见问题
+
+<details>
+<summary><b>需要什么经纪商和账户？</b></summary>
+
+任何在**对冲**账户上提供 `BTCUSD` 的 MetaTrader 5 经纪商。EA 启动时会检查这两项，不满足则不运行。点差越低越好：默认点差超过 50 点时不入场。
+
+</details>
+
+<details>
+<summary><b>需要多少资金？</b></summary>
+
+没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Risk at L8`，即真实风险敞口。请先用模拟账户。
+
+</details>
+
+<details>
+<summary><b>需要 VPS 吗？</b></summary>
+
+实盘交易需要。出场是虚拟的，终端必须保持运行和连接。靠近经纪商服务器的 VPS 或 MetaTrader 内置虚拟主机都可以。
+
+</details>
+
+<details>
+<summary><b>需要联网或激活服务器吗？</b></summary>
+
+不需要。许可证已编译进您的版本。EA 不发出任何网络请求，也不加载 DLL。
+
+</details>
+
+<details>
+<summary><b>月度许可证到期后会怎样？</b></summary>
+
+EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱显示到期日，最后七天变为琥珀色。续费即可收到新版本。
+
+</details>
+
+<details>
+<summary><b>可以更换账户或经纪商吗？</b></summary>
+
+可以。把新账号发给 [@arkenmq5](https://t.me/arkenmq5)，您会收到为该账户编译的版本。一个版本绝不会在两个账户上运行。
+
+</details>
+
+<details>
+<summary><b>可以分享或转售我的副本吗？</b></summary>
+
+不可以。每个版本锁定一个账户，[EULA](../../EULA.md) 禁止复制、分享和转售。
+
+</details>
+
+<details>
+<summary><b>更新如何获取？</b></summary>
+
+每个新版本都会通过 Telegram 私下发送给您，并为您的账户编译。月度方案包含付费期内发布的更新，终身方案包含以后所有更新。参见 [changelog](../../CHANGELOG.md)。
+
+</details>
+
+<details>
+<summary><b>可以先回测吗？</b></summary>
+
+可以。策略测试器始终允许使用，任何账户均可，没有到期日。
+
+</details>
+
 ## 驾驶舱
 
 <p align="center">

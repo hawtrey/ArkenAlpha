@@ -106,6 +106,71 @@ o EA não inicia e informa isso no log de Experts. Termos de uso: [EULA.md](../.
 > **Comece numa conta demo.** O grid padrão não tem stop loss. Um movimento adverso prolongado pode esgotar a conta.
 > As saídas virtuais exigem que o EA continue rodando e recebendo ticks. [A validação com ticks reais está pendente](#status-and-validation).
 
+### Perguntas antes de comprar
+
+<details>
+<summary><b>Que corretora e que conta eu preciso?</b></summary>
+
+Qualquer corretora MetaTrader 5 que ofereça `BTCUSD` numa conta **hedging**. O EA verifica as duas coisas ao iniciar e não roda se não forem atendidas. Spread baixo ajuda: por padrão ele não entra com spread acima de 50 pips.
+
+</details>
+
+<details>
+<summary><b>Quanto capital eu preciso?</b></summary>
+
+Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Risk at L8`, a exposição real, antes da primeira operação. Comece numa conta demo.
+
+</details>
+
+<details>
+<summary><b>Preciso de uma VPS?</b></summary>
+
+Para operar em real, sim. As saídas são virtuais, então o terminal precisa ficar ligado e conectado. Serve uma VPS perto do servidor da sua corretora ou a hospedagem virtual integrada do MetaTrader.
+
+</details>
+
+<details>
+<summary><b>Precisa de internet ou de um servidor de ativação?</b></summary>
+
+Não. A licença vai compilada dentro do seu build. O EA não faz requisições web nem carrega DLL.
+
+</details>
+
+<details>
+<summary><b>O que acontece quando uma licença mensal termina?</b></summary>
+
+O EA para de abrir cestas novas e continua gerenciando a cesta aberta até ela fechar. O cockpit mostra a data final e fica âmbar nos últimos sete dias. Renove e você recebe um build novo.
+
+</details>
+
+<details>
+<summary><b>Posso trocar de conta ou de corretora?</b></summary>
+
+Sim. Escreva para [@arkenmq5](https://t.me/arkenmq5) com o número da conta nova e você recebe um build para ela. Um build nunca roda em duas contas.
+
+</details>
+
+<details>
+<summary><b>Posso compartilhar ou revender minha cópia?</b></summary>
+
+Não. Cada build fica travado a uma conta e a [EULA](../../EULA.md) proíbe copiar, compartilhar e revender.
+
+</details>
+
+<details>
+<summary><b>Como chegam as atualizações?</b></summary>
+
+Cada versão nova chega a você pelo Telegram, em privado, como um build para a sua conta. O plano mensal inclui as lançadas durante o período pago e o vitalício, todas as futuras. Veja o [changelog](../../CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><b>Posso fazer backtest antes?</b></summary>
+
+Sim. O Strategy Tester é sempre permitido, em qualquer conta e sem data final.
+
+</details>
+
 ## O cockpit
 
 <p align="center">
