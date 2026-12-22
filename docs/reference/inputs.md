@@ -1,6 +1,6 @@
 # Inputs reference
 
-Every input of GoldPulse5, in the order of the inputs dialog. The build checks fail if an input is missing here or its default differs from the source.
+Every input of ArkenAlpha, in the order of the inputs dialog. The build checks fail if an input is missing here or its default differs from the source.
 
 On BTCUSD, 1 pip = $1.00 of price. Inputs that break a rule are rejected at start with a message in the Experts log.
 
