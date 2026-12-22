@@ -165,7 +165,7 @@ which is why the project invests in the grid, the cockpit and the risk controls 
 
 ## Forward test
 
-The current build trading BTCUSD live in the market. Every closed basket is plotted as account growth in percent.
+The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
 <img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 22 December 2026: 25 baskets closed, all in profit, plus 13.0 percent" width="100%">
