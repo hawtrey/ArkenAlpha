@@ -11,17 +11,6 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore"
-  - package-ecosystem: pip
-    directory: /research
-    schedule:
-      interval: monthly
-    groups:
-      research-minor:
-        update-types: ["minor", "patch"]
-    cooldown:
-      default-days: 7
-    commit-message:
-      prefix: "chore"
   - package-ecosystem: pre-commit
     directory: /
     schedule:

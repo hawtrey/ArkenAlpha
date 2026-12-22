@@ -1,16 +1,15 @@
-# This repository versions the GoldPulse5 project only.
-# Everything else in the MQL5 data folder (other EAs, terminal files, logs) is ignored.
+# Public home of GoldPulse5: only these paths are versioned.
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/LICENSE
+!/EULA.md
 !/CHANGELOG.md
 !/SECURITY.md
 !/CONTRIBUTING.md
 !/.editorconfig
 !/.github/
-!/.devcontainer/
 !/.pre-commit-config.yaml
 !/.yamllint
 !/ruff.toml
@@ -19,12 +18,6 @@
 !/SUPPORT.md
 !/tools/
 !/tests/
-!/CLAUDE.md
-!/Experts/
-/Experts/*
-!/Experts/GoldPulse5.mq5
-!/Experts/GoldPulse5/
-!/research/
 !/docs/
 
 # build artefacts and local data, wherever they are
@@ -33,11 +26,6 @@
 *.pyc
 __pycache__/
 .venv/
-research/data/
-research/*.parquet
-research/*.npz
-research/*.pkl
-research/.ipynb_checkpoints/
 *.sqlite
 *.sqlite-*
 gp_status.json
