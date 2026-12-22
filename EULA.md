@@ -48,3 +48,5 @@ use the build.
     is ready. By sending the acceptance line you expressly ask for supply to start before any withdrawal period
     ends, and you acknowledge that you lose your right of withdrawal once the build is delivered.
 12. **Changes.** A new version of this agreement applies to builds delivered after it is published.
+13. **Governing law.** This agreement is governed by the laws of Spain. This does not remove the protection
+    that the mandatory consumer law of your country of residence gives you.
