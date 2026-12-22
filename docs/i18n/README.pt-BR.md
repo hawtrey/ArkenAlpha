@@ -74,23 +74,23 @@ A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada
 
 ## Obter o GoldPulse5
 
-Cada build é compilado para o seu dono: só roda nas contas para as quais foi feito e não precisa de internet, servidor
+Cada build é compilado para o seu dono: só roda na conta para a qual foi feito e não precisa de internet, servidor
 de ativação nem DLL.
 
 | Plano | Preço | O que inclui |
 |---|:---:|---|
-| **Mensal** | **99 EUR** por mês | Um build para as suas contas que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
-| **Vitalício** | **399 EUR** pagamento único | Um build sem data final, mais todas as atualizações futuras. |
+| **Mensal** | **99 EUR** por mês | Um build para a sua conta que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
+| **Vitalício** | **399 EUR** pagamento único | Um build para a sua conta sem data final, mais todas as atualizações futuras. |
 
-1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e os números das suas contas MetaTrader 5 (até cinco).
-2. Após o pagamento você recebe o `GoldPulse5.ex5` compilado para essas contas.
+1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e o número da sua conta MetaTrader 5 (uma conta por licença).
+2. Pague pela Wise (cartão, transferência ou saldo Wise, de qualquer país) e receba o `GoldPulse5.ex5` compilado para essa conta.
 3. Copie-o para a pasta `MQL5/Experts/` do terminal, anexe o **GoldPulse5** a um gráfico BTCUSD e permita o trading algorítmico.
 
 Exemplo de primeira mensagem:
 
 ```text
 Olá, quero o GoldPulse5, plano mensal.
-Contas: 12345678, 87654321
+Conta: 12345678
 Corretora: <sua corretora>
 ```
 

@@ -6,7 +6,7 @@ This agreement covers the compiled GoldPulse5 Expert Advisor (`GoldPulse5.ex5`) 
 The tools and documentation in this repository are covered by the [MIT licence](LICENSE) instead.
 
 1. **Grant.** On payment of the plan you chose, the author grants you a personal, non-exclusive,
-   non-transferable licence to run the build you received on the MetaTrader 5 accounts it was made for.
+   non-transferable licence to run the build you received on the MetaTrader 5 account it was made for.
 2. **Plans.** A monthly licence runs until the end date compiled into the build and includes the updates
    released before that date. A lifetime licence has no end date and includes every future update.
    After the end date the EA opens no new basket and keeps managing an open basket until it closes.
