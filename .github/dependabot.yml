@@ -22,3 +22,14 @@ updates:
       default-days: 7
     commit-message:
       prefix: "chore"
+  - package-ecosystem: pip
+    directory: /.github
+    schedule:
+      interval: monthly
+    groups:
+      ci-tools:
+        patterns: ["*"]
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore"
