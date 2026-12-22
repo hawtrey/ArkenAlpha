@@ -68,23 +68,23 @@ The current build trading BTCUSD on real market prices. Every closed basket is p
 
 ## Get GoldPulse5
 
-Each build is compiled for its owner: it runs only on the trading accounts it was made for and needs no internet
+Each build is compiled for its owner: it runs only on the one trading account it was made for and needs no internet
 connection, no activation server and no DLL.
 
 | Plan | Price | What you get |
 |---|:---:|---|
-| **Monthly** | **99 EUR** per month | A build for your accounts that runs until the end date, with every update released during that time. Renew to keep going. |
-| **Lifetime** | **399 EUR** one payment | A build with no end date, plus every future update. |
+| **Monthly** | **99 EUR** per month | A build for your account that runs until the end date, with every update released during that time. Renew to keep going. |
+| **Lifetime** | **399 EUR** one payment | A build for your account with no end date, plus every future update. |
 
-1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number(s) (up to five).
-2. After payment you receive `GoldPulse5.ex5` built for those accounts.
+1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number (one account per licence).
+2. Pay through Wise (card, bank transfer or Wise balance, from any country) and you receive `GoldPulse5.ex5` built for that account.
 3. Copy it into your terminal's `MQL5/Experts/` folder, attach **GoldPulse5** to a BTCUSD chart and allow algo trading.
 
 Example first message:
 
 ```text
 Hi, I'd like GoldPulse5, Monthly plan.
-Accounts: 12345678, 87654321
+Account: 12345678
 Broker: <your broker>
 ```
 
