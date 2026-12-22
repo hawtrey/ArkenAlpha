@@ -26,6 +26,7 @@
 **[Get GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[How it works](#how-it-works)** &nbsp;·&nbsp;
 **[Simulation results](#simulation-results)** &nbsp;·&nbsp;
+**[Demo forward test](#demo-forward-test)** &nbsp;·&nbsp;
 **[Configuration](#configuration)** &nbsp;·&nbsp;
 **[Tools](#open-tools)** &nbsp;·&nbsp;
 **[Roadmap](#roadmap)**
@@ -161,6 +162,18 @@ One lever was consistent across four years of simulation: **making the grid step
 The entry signals, on the other hand, **showed no statistically significant edge over random entries**
 (915,000 parameter combinations passed a robust test about as often as random twins). Risk is decided by the grid,
 which is why the project invests in the grid, the cockpit and the risk controls rather than in more signals.
+
+## Demo forward test
+
+The current build trading BTCUSD on a demo account, every closed basket plotted as growth in percent.
+
+<div align="center">
+<img src="docs/img/demo-equity.svg" alt="Demo forward test, 19 to 22 December 2026: 25 baskets closed, all in profit, plus 13.0 percent" width="100%">
+</div>
+
+> [!WARNING]
+> Four days on a demo account. The grid has no stop loss, so a long run of winning baskets says little about the
+> basket that goes deep. Judge it on months, not days. Past results do not guarantee future results.
 
 ## Features
 
