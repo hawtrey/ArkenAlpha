@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+932 EUR</h2><sub>lucro líquido, cestas fechadas</sub></td>
-<td align="center" width="25%"><h2>+13,0%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
-<td align="center" width="25%"><h2>25 / 25</h2><sub>cestas fechadas com lucro</sub></td>
+<td align="center" width="25%"><h2>+1.016 EUR</h2><sub>lucro líquido, cestas fechadas</sub></td>
+<td align="center" width="25%"><h2>+14,2%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
+<td align="center" width="25%"><h2>26 / 26</h2><sub>cestas fechadas com lucro</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
 </table>
@@ -65,7 +65,7 @@ discussões. O EA é distribuído como build licenciado, veja [Obter o GoldPulse
 A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 22 de dezembro de 2026: 25 cestas fechadas, todas com lucro, mais 13,0 por cento" width="100%">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 22 de dezembro de 2026: 26 cestas fechadas, todas com lucro, mais 14,2 por cento" width="100%">
 </div>
 
 <sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
