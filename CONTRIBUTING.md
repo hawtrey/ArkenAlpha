@@ -2,7 +2,7 @@
 
 This repository holds the documentation and the open tools that run beside the GoldPulse5 EA. The tools, tests and
 docs are MIT licensed (see [LICENSE](LICENSE)) and pull requests to them are welcome. The EA source is not public;
-report EA bugs and ideas as [issues](../../issues/new/choose).
+report EA bugs and ideas as [issues](https://github.com/hawtrey/ArkenAlpha/issues/new/choose).
 
 ## Ground rules
 - **English everywhere**: code, comments, logs, documentation and commit messages.

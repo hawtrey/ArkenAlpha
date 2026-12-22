@@ -24,14 +24,15 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
+      - name: Install pinned CI tools
+        run: pip install -q --require-hashes -r .github/requirements-ci.txt
       - name: Byte-compile every script
         run: python -m compileall -q tools tests
       - name: Unit tests with coverage floor
         run: |
-          pip install -q coverage==7.13.0
           coverage run --source=tools -m unittest discover -s tests
           coverage report --fail-under=65
       - name: Lint
-        run: pip install -q ruff yamllint && ruff check . && yamllint -c .yamllint .github
+        run: ruff check . && yamllint -c .yamllint .github
       - name: Workflow security and syntax
-        run: pip install -q zizmor==1.33.1 actionlint-py==1.7.12.25 && zizmor --offline .github && actionlint
+        run: zizmor --offline .github && actionlint
