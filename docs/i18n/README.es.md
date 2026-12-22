@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+932 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
-<td align="center" width="25%"><h2>+13,0 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
-<td align="center" width="25%"><h2>25 / 25</h2><sub>cestas cerradas en beneficio</sub></td>
+<td align="center" width="25%"><h2>+1.016 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
+<td align="center" width="25%"><h2>+14,2 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
+<td align="center" width="25%"><h2>26 / 26</h2><sub>cestas cerradas en beneficio</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>
@@ -65,7 +65,7 @@ issues y discusiones. El EA se distribuye como build con licencia, ver [Consegui
 La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 22 de diciembre de 2026: 25 cestas cerradas, todas en beneficio, más 13,0 por ciento" width="100%">
+<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 22 de diciembre de 2026: 26 cestas cerradas, todas en beneficio, más 14,2 por ciento" width="100%">
 </div>
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
