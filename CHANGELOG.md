@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## 3.11 - 2026-12-22
+
 ### Added
 - Offline licence: each customer build is locked to its accounts and an end date (or lifetime); after the end date no new basket opens and an open basket is still managed. The cockpit shows the licence. No network call is involved.
 - `gp_status.json` gains a `perf` block: cockpit render count and last, average and peak render time in microseconds.
