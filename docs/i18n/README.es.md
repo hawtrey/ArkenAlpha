@@ -82,7 +82,7 @@ ni servidor de activación, ni DLL.
 | **Mensual** | **99 €** al mes | Un build para tu cuenta que funciona hasta la fecha final, con todas las actualizaciones publicadas en ese tiempo. Renueva para seguir. |
 | **De por vida** | **399 €** pago único | Un build para tu cuenta sin fecha final, más todas las actualizaciones futuras. |
 
-1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan y tu número de cuenta de MetaTrader 5 (una cuenta por licencia).
+1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan y tu número de cuenta de MetaTrader 5 (una cuenta por licencia), más la línea de aceptación de la [EULA](../../EULA.md). Sin reembolsos.
 2. Paga por Wise (tarjeta, transferencia o saldo Wise, desde cualquier país) y recibes `GoldPulse5.ex5` compilado para esa cuenta.
 3. Cópialo en la carpeta `MQL5/Experts/` de tu terminal, añade **GoldPulse5** a un gráfico BTCUSD y permite el trading algorítmico.
 
@@ -92,6 +92,7 @@ Ejemplo de primer mensaje:
 Hola, quiero GoldPulse5, plan mensual.
 Cuenta: 12345678
 Bróker: <tu bróker>
+I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 El plan de por vida cuesta lo mismo que cuatro meses del mensual. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas
@@ -161,6 +162,13 @@ No. Cada build está bloqueado a una cuenta y la [EULA](../../EULA.md) prohíbe 
 <summary><b>¿Cómo llegan las actualizaciones?</b></summary>
 
 Cada versión nueva te llega por Telegram, en privado, como un build para tu cuenta. El plan mensual incluye las que salgan durante el periodo pagado y el de por vida, todas las futuras. Mira el [changelog](../../CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><b>¿Hay reembolso?</b></summary>
+
+No. Cada build se compila para tu cuenta y se entrega en el momento, así que todas las ventas son finales. Antes de pagar envías la línea de aceptación de la [EULA](../../EULA.md), que lo incluye. Prueba antes en demo y en el Strategy Tester.
 
 </details>
 

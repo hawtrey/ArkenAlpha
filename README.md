@@ -76,7 +76,7 @@ connection, no activation server and no DLL.
 | **Monthly** | **99 EUR** per month | A build for your account that runs until the end date, with every update released during that time. Renew to keep going. |
 | **Lifetime** | **399 EUR** one payment | A build for your account with no end date, plus every future update. |
 
-1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number (one account per licence).
+1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number (one account per licence), plus the acceptance line from the [EULA](EULA.md). No refunds.
 2. Pay through Wise (card, bank transfer or Wise balance, from any country) and you receive `GoldPulse5.ex5` built for that account.
 3. Copy it into your terminal's `MQL5/Experts/` folder, attach **GoldPulse5** to a BTCUSD chart and allow algo trading.
 
@@ -86,6 +86,7 @@ Example first message:
 Hi, I'd like GoldPulse5, Monthly plan.
 Account: 12345678
 Broker: <your broker>
+I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 Lifetime costs the same as four months of Monthly. When a monthly build reaches its end date the EA opens no new basket and keeps
@@ -155,6 +156,13 @@ No. Each build is locked to one account, and the [EULA](EULA.md) forbids copying
 <summary><b>How do updates arrive?</b></summary>
 
 Each new version is sent to you privately on Telegram as a build for your account. Monthly plans get the updates released during the paid period, Lifetime gets every future update. See the [changelog](CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><b>Can I get a refund?</b></summary>
+
+No. Every build is compiled for your account and delivered at once, so all sales are final. Before paying you send the acceptance line from the [EULA](EULA.md), which includes this. Try the demo account and the Strategy Tester first.
 
 </details>
 

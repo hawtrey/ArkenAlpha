@@ -5,6 +5,22 @@ Copyright (c) 2026 ArkenAlpha (@arkenmq5). All rights reserved.
 This agreement covers the compiled GoldPulse5 Expert Advisor (`GoldPulse5.ex5`) and its updates.
 The tools and documentation in this repository are covered by the [MIT licence](LICENSE) instead.
 
+Effective 22 December 2026.
+
+## Acceptance
+
+Before payment you send the author this exact line on Telegram. The author keeps that message as the record
+of your acceptance, and no build is delivered without it:
+
+```text
+I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+```
+
+Installing or running the build also means you accept this agreement. If you do not accept it, do not buy or
+use the build.
+
+## Terms
+
 1. **Grant.** On payment of the plan you chose, the author grants you a personal, non-exclusive,
    non-transferable licence to run the build you received on the MetaTrader 5 account it was made for.
 2. **Plans.** A monthly licence runs until the end date compiled into the build and includes the updates
@@ -24,3 +40,11 @@ The tools and documentation in this repository are covered by the [MIT licence](
 8. **Limitation of liability.** In no event is the author liable for any claim, damages or other liability,
    including trading losses, arising from the use of, or inability to use, the software.
 9. **Termination.** This licence ends automatically if you breach it. On termination you must delete the build.
+10. **Payments and refunds.** You pay in advance, through Wise, the price shown on the product page. All sales
+    are final: there are no refunds, in full or in part, for trading losses, unused time, a monthly licence
+    reaching its end date, a change of broker or a change of mind. This clause does not limit any right that the
+    law of your country does not allow to be excluded.
+11. **Right of withdrawal.** Each build is digital content compiled for one account and supplied as soon as it
+    is ready. By sending the acceptance line you expressly ask for supply to start before any withdrawal period
+    ends, and you acknowledge that you lose your right of withdrawal once the build is delivered.
+12. **Changes.** A new version of this agreement applies to builds delivered after it is published.

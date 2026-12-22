@@ -81,7 +81,7 @@
 | **月度** | **99 欧元** / 月 | 为您的账户编译、运行至到期日的版本，含期间发布的所有更新。续费即可继续使用。 |
 | **终身** | **399 欧元** 一次性 | 为您的账户编译、没有到期日的版本，含以后所有更新。 |
 
-1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（每个许可证一个账户）。
+1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（每个许可证一个账户），并附上 [EULA](../../EULA.md) 中的接受声明。不退款。
 2. 通过 Wise 付款（银行卡、转账或 Wise 余额，全球可用）后，您会收到为该账户编译的 `GoldPulse5.ex5`。
 3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **GoldPulse5** 加载到 BTCUSD 图表并允许算法交易。
 
@@ -91,6 +91,7 @@
 您好，我想购买 GoldPulse5 月度方案。
 账号：12345678
 经纪商：<您的经纪商>
+I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 终身方案的价格相当于四个月的月度方案。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。
@@ -158,6 +159,13 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 <summary><b>更新如何获取？</b></summary>
 
 每个新版本都会通过 Telegram 私下发送给您，并为您的账户编译。月度方案包含付费期内发布的更新，终身方案包含以后所有更新。参见 [changelog](../../CHANGELOG.md)。
+
+</details>
+
+<details>
+<summary><b>可以退款吗？</b></summary>
+
+不可以。每个版本都为您的账户编译并立即交付，因此所有销售均为最终交易。付款前您需发送 [EULA](../../EULA.md) 中的接受声明，其中包含此条款。请先在模拟账户和策略测试器中试用。
 
 </details>
 

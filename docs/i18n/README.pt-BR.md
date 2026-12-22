@@ -82,7 +82,7 @@ de ativação nem DLL.
 | **Mensal** | **99 EUR** por mês | Um build para a sua conta que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
 | **Vitalício** | **399 EUR** pagamento único | Um build para a sua conta sem data final, mais todas as atualizações futuras. |
 
-1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e o número da sua conta MetaTrader 5 (uma conta por licença).
+1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e o número da sua conta MetaTrader 5 (uma conta por licença), mais a linha de aceitação da [EULA](../../EULA.md). Sem reembolso.
 2. Pague pela Wise (cartão, transferência ou saldo Wise, de qualquer país) e receba o `GoldPulse5.ex5` compilado para essa conta.
 3. Copie-o para a pasta `MQL5/Experts/` do terminal, anexe o **GoldPulse5** a um gráfico BTCUSD e permita o trading algorítmico.
 
@@ -92,6 +92,7 @@ Exemplo de primeira mensagem:
 Olá, quero o GoldPulse5, plano mensal.
 Conta: 12345678
 Corretora: <sua corretora>
+I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 O vitalício custa o mesmo que quatro meses do mensal. Quando um build mensal chega à data final, o EA não abre novas cestas e continua
@@ -161,6 +162,13 @@ Não. Cada build fica travado a uma conta e a [EULA](../../EULA.md) proíbe copi
 <summary><b>Como chegam as atualizações?</b></summary>
 
 Cada versão nova chega a você pelo Telegram, em privado, como um build para a sua conta. O plano mensal inclui as lançadas durante o período pago e o vitalício, todas as futuras. Veja o [changelog](../../CHANGELOG.md).
+
+</details>
+
+<details>
+<summary><b>Tem reembolso?</b></summary>
+
+Não. Cada build é compilado para a sua conta e entregue na hora, então todas as vendas são finais. Antes de pagar você envia a linha de aceitação da [EULA](../../EULA.md), que inclui isso. Teste antes em demo e no Strategy Tester.
 
 </details>
 
