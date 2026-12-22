@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img"
- aria-label="Forward test on a demo account: closed baskets grew the account by 13.0 percent from 19 Dec to 22 Dec 2026">
+ aria-label="Forward test on a demo account: closed baskets changed the account by +13.0 percent from 19 Dec to 22 Dec 2026">
 <style>
 .bg{fill:#0e1116} .grid{stroke:#262c36;stroke-width:1} .ax{fill:#8b949e;font:15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-.h1{fill:#f0f3f6;font:600 26px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-.h2{fill:#8b949e;font:16px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
-.kpi{fill:#e3b341;font:700 52px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.h1{fill:#f0f3f6;font:600 26px -apple-system,Segoe UI,Helvetica,Arial,sans-serif} .h2{fill:#8b949e;font:16px -apple-system,Segoe UI,Helvetica,Arial,sans-serif} .kpi{fill:#e3b341;font:700 52px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
 .line{fill:none;stroke:#e3b341;stroke-width:3;stroke-linejoin:round} .area{fill:url(#fade)}
-.dot{fill:#0e1116;stroke:#e3b341;stroke-width:2}
-.note{fill:#6e7681;font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.dot{fill:#0e1116;stroke:#e3b341;stroke-width:2} .note{fill:#6e7681;font:14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
 </style>
 <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#e3b341" stop-opacity=".28"/><stop offset="1" stop-color="#e3b341" stop-opacity="0"/>
