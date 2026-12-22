@@ -24,9 +24,9 @@
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>+932 EUR</h2><sub>чистая прибыль, закрытые корзины</sub></td>
 <td align="center" width="25%"><h2>+13,0%</h2><sub>рост счёта с 19 дек 2026</sub></td>
 <td align="center" width="25%"><h2>25 / 25</h2><sub>корзин закрыто в плюс</sub></td>
-<td align="center" width="25%"><h2>3 / 31</h2><sub>самый глубокий уровень сетки</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>в месяц или 399 EUR навсегда</sub></td>
 </tr>
 </table>

@@ -24,9 +24,9 @@
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>+932 欧元</h2><sub>已平仓净利润</sub></td>
 <td align="center" width="25%"><h2>+13.0%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
 <td align="center" width="25%"><h2>25 / 25</h2><sub>篮子盈利平仓</sub></td>
-<td align="center" width="25%"><h2>3 / 31</h2><sub>使用过的最深网格层级</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>

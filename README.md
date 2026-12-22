@@ -25,9 +25,9 @@
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>+932 EUR</h2><sub>net profit, closed baskets</sub></td>
 <td align="center" width="25%"><h2>+13.0%</h2><sub>account growth since 19 Dec 2026</sub></td>
 <td align="center" width="25%"><h2>25 / 25</h2><sub>baskets closed in profit</sub></td>
-<td align="center" width="25%"><h2>3 / 31</h2><sub>deepest grid level used</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>

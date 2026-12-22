@@ -24,9 +24,9 @@
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>+932 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
 <td align="center" width="25%"><h2>+13,0 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
 <td align="center" width="25%"><h2>25 / 25</h2><sub>cestas cerradas en beneficio</sub></td>
-<td align="center" width="25%"><h2>3 / 31</h2><sub>nivel de grid más profundo usado</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>

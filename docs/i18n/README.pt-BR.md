@@ -24,9 +24,9 @@
 
 <table>
 <tr>
+<td align="center" width="25%"><h2>+932 EUR</h2><sub>lucro líquido, cestas fechadas</sub></td>
 <td align="center" width="25%"><h2>+13,0%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
 <td align="center" width="25%"><h2>25 / 25</h2><sub>cestas fechadas com lucro</sub></td>
-<td align="center" width="25%"><h2>3 / 31</h2><sub>nível de grid mais profundo usado</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
 </table>
