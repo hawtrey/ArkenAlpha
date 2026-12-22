@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security problem
+  - name: Buy a licence or ask about plans
     url: https://t.me/arkenmq5
-    about: Do not open a public issue for a vulnerability. Contact the author privately.
+    about: Message @arkenmq5 on Telegram with the plan and your MetaTrader 5 account numbers.
+  - name: Questions and ideas
+    url: https://github.com/hawtrey/ArkenAlpha/discussions
+    about: Ask how something works or share an idea in Discussions.
+  - name: Security problem
+    url: https://github.com/hawtrey/ArkenAlpha/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.

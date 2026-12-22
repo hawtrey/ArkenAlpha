@@ -20,6 +20,8 @@
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+[![Consigue GoldPulse5 en Telegram](https://img.shields.io/badge/Consigue_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+
 **[Conseguir GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[Cómo funciona](#how-it-works)** &nbsp;·&nbsp;
 **[Resultados de simulación](#simulation-results)** &nbsp;·&nbsp;
@@ -86,6 +88,14 @@ ni servidor de activación, ni DLL.
 1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan y tus números de cuenta de MetaTrader 5 (hasta cinco).
 2. Tras el pago recibes `GoldPulse5.ex5` compilado para esas cuentas.
 3. Cópialo en la carpeta `MQL5/Experts/` de tu terminal, añade **GoldPulse5** a un gráfico BTCUSD y permite el trading algorítmico.
+
+Ejemplo de primer mensaje:
+
+```text
+Hola, quiero GoldPulse5, plan mensual.
+Cuentas: 12345678, 87654321
+Bróker: <tu bróker>
+```
 
 Pregunta los precios actuales por Telegram. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas
 y sigue gestionando la cesta abierta hasta que se cierre, así nada queda desatendido. En una cuenta para la que no se

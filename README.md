@@ -21,6 +21,8 @@
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+[![Get GoldPulse5 on Telegram](https://img.shields.io/badge/Get_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+
 **[Get GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[How it works](#how-it-works)** &nbsp;·&nbsp;
 **[Simulation results](#simulation-results)** &nbsp;·&nbsp;
@@ -82,6 +84,14 @@ connection, no activation server and no DLL.
 1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number(s) (up to five).
 2. After payment you receive `GoldPulse5.ex5` built for those accounts.
 3. Copy it into your terminal's `MQL5/Experts/` folder, attach **GoldPulse5** to a BTCUSD chart and allow algo trading.
+
+Example first message:
+
+```text
+Hi, I'd like GoldPulse5, Monthly plan.
+Accounts: 12345678, 87654321
+Broker: <your broker>
+```
 
 Ask on Telegram for current prices. When a monthly build reaches its end date the EA opens no new basket and keeps
 managing an open basket until it closes, so nothing is left unattended. On an account the build was not made for,

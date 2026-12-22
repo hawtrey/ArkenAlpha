@@ -20,6 +20,8 @@
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+[![Получить GoldPulse5 в Telegram](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+
 **[Получить GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[Как это работает](#how-it-works)** &nbsp;·&nbsp;
 **[Результаты симуляции](#simulation-results)** &nbsp;·&nbsp;
@@ -86,6 +88,14 @@
 1. Напишите [@arkenmq5](https://t.me/arkenmq5) в Telegram: план и номера ваших счетов MetaTrader 5 (до пяти).
 2. После оплаты вы получите `GoldPulse5.ex5`, собранный для этих счетов.
 3. Скопируйте его в папку `MQL5/Experts/` терминала, прикрепите **GoldPulse5** к графику BTCUSD и разрешите алготорговлю.
+
+Пример первого сообщения:
+
+```text
+Здравствуйте, хочу GoldPulse5, месячный план.
+Счета: 12345678, 87654321
+Брокер: <ваш брокер>
+```
 
 Актуальные цены уточняйте в Telegram. Когда месячная сборка доходит до даты окончания, советник не открывает новых
 корзин и продолжает вести открытую корзину до её закрытия, так что ничего не остаётся без присмотра. На счёте, для

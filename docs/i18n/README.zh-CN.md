@@ -20,6 +20,8 @@
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+[![在 Telegram 上获取 GoldPulse5](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+
 **[获取 GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[工作原理](#how-it-works)** &nbsp;·&nbsp;
 **[模拟结果](#simulation-results)** &nbsp;·&nbsp;
@@ -82,6 +84,14 @@
 1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（最多五个）。
 2. 付款后您会收到为这些账户编译的 `GoldPulse5.ex5`。
 3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **GoldPulse5** 加载到 BTCUSD 图表并允许算法交易。
+
+首条消息示例：
+
+```text
+您好，我想购买 GoldPulse5 月度方案。
+账号：12345678, 87654321
+经纪商：<您的经纪商>
+```
 
 当前价格请在 Telegram 上咨询。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。
 在非授权账户上 EA 不会启动，并在 Experts 日志中说明原因。使用条款：[EULA.md](../../EULA.md)。
