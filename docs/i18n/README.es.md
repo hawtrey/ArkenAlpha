@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.10-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.11-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -95,7 +95,7 @@ Bróker: <tu bróker>
 I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
-El plan de por vida cuesta lo mismo que cuatro meses del mensual. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas
+El plan de por vida cuesta casi lo mismo que cuatro meses del mensual. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas
 y sigue gestionando la cesta abierta hasta que se cierre, así nada queda desatendido. En una cuenta para la que no se
 hizo el build, el EA no arranca y lo indica en el log de Experts. Condiciones de uso: [EULA.md](../../EULA.md).
 

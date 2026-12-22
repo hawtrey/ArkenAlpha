@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.10-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.11-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
 [![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](#how-it-works)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
@@ -89,7 +89,7 @@ Broker: <your broker>
 I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
-Lifetime costs the same as four months of Monthly. When a monthly build reaches its end date the EA opens no new basket and keeps
+Lifetime costs about the same as four months of Monthly. When a monthly build reaches its end date the EA opens no new basket and keeps
 managing an open basket until it closes, so nothing is left unattended. On an account the build was not made for,
 the EA refuses to start and says so in the Experts log. Terms of use: [EULA.md](EULA.md).
 
