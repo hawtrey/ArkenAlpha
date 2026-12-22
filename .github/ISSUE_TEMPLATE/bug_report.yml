@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not behave as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: build
+    attributes:
+      label: Terminal build and EA version
+      placeholder: "build 6410, GoldPulse5 3.10"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Experts log lines
+      description: Paste the relevant `[TAG]` lines. Remove account numbers.
+      render: text
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed account numbers and amounts from logs and screenshots
+          required: true

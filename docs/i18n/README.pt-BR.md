@@ -1,0 +1,241 @@
+<div align="center">
+
+<a id="top"></a>
+
+<img src="../img/social-preview.png" alt="ArkenAlpha: motor de grid adaptativo para BTCUSD no MetaTrader 5" width="100%">
+
+<h3>Motor de grid adaptativo para BTCUSD no MetaTrader 5</h3>
+
+<p>Uma cesta por vez, um passo de grid que acompanha a volatilidade, saídas virtuais e um cockpit completo no gráfico.</p>
+
+[English](../../README.md) &nbsp;|&nbsp; [Español](README.es.md) &nbsp;|&nbsp; **Português** &nbsp;|&nbsp; [Русский](README.ru.md) &nbsp;|&nbsp; [简体中文](README.zh-CN.md)
+
+<br>
+
+[![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-3.10-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
+[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
+[![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
+[![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
+[![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+
+**[Obter o GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
+**[Como funciona](#how-it-works)** &nbsp;·&nbsp;
+**[Resultados de simulação](#simulation-results)** &nbsp;·&nbsp;
+**[Configuração](#configuration)** &nbsp;·&nbsp;
+**[Ferramentas](#open-tools)** &nbsp;·&nbsp;
+**[Roteiro](#roadmap)**
+
+</div>
+
+<br>
+
+| Símbolo | Conta | Terminal | Pegada |
+|:---:|:---:|:---:|:---:|
+| BTCUSD, ajustado para M15 | Hedging, primeiro em demo | MetaTrader 5 build 5000+ | Sem DLL, sem requisições HTTP |
+
+> [!NOTE]
+> Esta tradução pode estar atrás do [README em inglês](../../README.md), que é a referência.
+
+**GoldPulse5** é um Expert Advisor nativo em MQL5 para BTCUSD em conta hedging. Gerencia uma cesta por vez, ajusta a
+distância entre entradas conforme a volatilidade muda e controla as saídas dentro do MetaTrader 5.
+
+Este repositório é a casa pública do projeto: documentação, as ferramentas abertas que rodam ao lado do EA, issues e
+discussões. O EA é distribuído como build licenciado, veja [Obter o GoldPulse5](#get-goldpulse5).
+
+> [!WARNING]
+> **Comece numa conta demo.** O grid padrão não tem stop loss. Um movimento adverso prolongado pode esgotar a conta.
+> As saídas virtuais exigem que o EA continue rodando e recebendo ticks. [A validação com ticks reais está pendente](#status-and-validation).
+
+## O cockpit
+
+<p align="center">
+  <img src="../img/cockpit.png" alt="Cockpit do GoldPulse5 ao lado do gráfico BTCUSD M15" width="100%">
+</p>
+
+[Ver a versão vertical](../img/cockpit-vertical.png) · Os valores da conta demo estão ocultos.
+
+<details>
+<summary><b>Como ler o painel e as marcas do gráfico</b></summary>
+
+- **Adapta-se a qualquer tela.** Tudo é desenhado em pixels lógicos e uma camada de escala os converte com o DPI que o
+  terminal informa. O fator é verificado a cada segundo: ao arrastar o gráfico para outro monitor o cockpit é refeito.
+- **Risco num relance.** A moldura fica **laranja** acima de 5 % de drawdown ou um terço do grid, e **vermelha** acima de
+  10 % ou dois terços. As barras mostram o drawdown e a profundidade do grid.
+- **Marcas no gráfico.** Níveis de swing com pílulas HH/HL/LH/LL, a marca de entrada com o motivo, pílulas BE / TP / TRAIL,
+  os três próximos níveis do grid com o lote e o nível onde o trailing é armado.
+- **Sparkline do P&L flutuante** e uma **faixa das últimas cestas** com o total acumulado.
+- **Contagem regressiva da vela**, caixa de **notícias USD de alto impacto**, recolher ao clicar no cabeçalho (lembrado).
+- **Linha de licença** com o plano e os dias restantes.
+
+</details>
+
+<a id="get-goldpulse5"></a>
+
+## Obter o GoldPulse5
+
+Cada build é compilado para o seu dono: só roda nas contas para as quais foi feito e não precisa de internet, servidor
+de ativação nem DLL.
+
+| Plano | O que inclui |
+|---|---|
+| **Mensal** | Um build para as suas contas que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
+| **Vitalício** | Um build sem data final, mais todas as atualizações futuras. |
+
+1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e os números das suas contas MetaTrader 5 (até cinco).
+2. Após o pagamento você recebe o `GoldPulse5.ex5` compilado para essas contas.
+3. Copie-o para a pasta `MQL5/Experts/` do terminal, anexe o **GoldPulse5** a um gráfico BTCUSD e permita o trading algorítmico.
+
+Pergunte os preços atuais pelo Telegram. Quando um build mensal chega à data final, o EA não abre novas cestas e continua
+gerenciando a cesta aberta até ela fechar, então nada fica sem controle. Numa conta para a qual o build não foi feito,
+o EA não inicia e informa isso no log de Experts. Termos de uso: [EULA.md](../../EULA.md).
+
+> **Requisitos:** MetaTrader 5 build 5000 ou mais recente, uma conta **hedging**, o símbolo `BTCUSD` (ajustado para M15) e
+> o trading algorítmico ativado. Os padrões são para BTCUSD e não é preciso arquivo `.set`. Para alertas no celular,
+> adicione seu MetaQuotes ID em *Ferramentas > Opções > Notificações*.
+
+<a id="how-it-works"></a>
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    T([Tick]) --> S[Ler posições]
+    S --> B{Cesta aberta?}
+    B -- não --> F[Filtros: sessão, spread, lateral]
+    F --> G[Sinal: varredura, vela de reversão, pullback]
+    G --> O[Abrir primeira ordem]
+    B -- sim --> X{Checar saída}
+    X -- saída --> C[Fechar cesta]
+    X -- manter --> L{Passo atingido e filtros OK?}
+    C --> W([Aguardar])
+    L -- sim --> A[Adicionar nível: lote x multiplicador]
+    L -- não --> W
+    O --> W
+    A --> W
+```
+
+<details>
+<summary><b>Sinais, estrutura e grid em detalhe</b></summary>
+
+- **Sinais, por prioridade:** varredura de liquidez; vela de reversão num fundo ou topo estrutural (pin bar, engolfo,
+  reversão de impulso, clímax de volume); pullback dentro da tendência.
+- **Estrutura:** um zig-zag ATR (1,5 ATR) sobre as últimas 400 velas fechadas dá tendência, perna, retração, fundo e topo.
+  Cada limite é um múltiplo do ATR ou do range médio.
+- **Grid:** o nível `n` usa `lote x multiplicador^n`, arredondado ao passo de lote da corretora. O espaçamento é
+  `passo x VolScale`, com `VolScale = sqrt(ATR atual / ATR médio de 500 velas)` limitado a 0,5-2. Take profit e trailing **não** são escalados.
+- **Saída:** um único breakeven ponderado por lote, take profit e trailing virtuais, fechando primeiro o maior lote.
+- **Recuperação:** reconstrói a cesta após reiniciar o terminal e **adota** as ordens do próprio EA se o número mágico
+  mudou (elas levam o comentário do EA).
+
+</details>
+
+<a id="simulation-results"></a>
+
+## Resultados de simulação
+
+Uma alavanca foi consistente em quatro anos de simulação: **fazer o passo do grid acompanhar a volatilidade**.
+
+<div align="center">
+<img src="../img/adaptive-step.png" alt="Drawdown máximo, passo fixo versus passo adaptativo, 2023 a 2026" width="80%">
+</div>
+
+Os sinais de entrada, por outro lado, **não mostraram vantagem estatisticamente significativa sobre entradas aleatórias**
+(915.000 combinações passaram num teste robusto tão frequentemente quanto suas gêmeas aleatórias). O risco é decidido pelo
+grid, por isso o projeto investe no grid, no cockpit e nos controles de risco em vez de em mais sinais.
+
+## Recursos
+
+| Área | Detalhe |
+|---|---|
+| Entradas | Três famílias de sinais, uma ordem de prioridade |
+| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at L8` |
+| Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
+| Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
+| Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |
+| Pegada | Sem requisições HTTP nem DLL. O EA grava o instantâneo `gp_status.json` e o diário `gp_journal.sqlite` |
+
+<a id="configuration"></a>
+
+## Configuração
+
+| Perfil | Passo | Multiplicador | Máx. ordens |
+|---|---|---|---|
+| Custom | seus inputs | seus inputs | seus inputs |
+| Conservative | 900 pips | 1,10 | 31 |
+| Aggressive | 400 pips | 1,27 | 31 |
+
+`Lot mode = Risk based` escolhe o maior lote inicial cuja perda fica dentro de `Risk percent` do saldo se a cesta chegar
+ao nível 8 e o preço andar mais um passo contra. Nunca fica abaixo do lote mínimo da corretora.
+
+Cada input, seu padrão e o que faz (em inglês): [docs/reference/inputs.md](../reference/inputs.md).
+
+## Escopo das posições
+
+- No símbolo do gráfico, o EA acompanha as posições com o seu número mágico, com mágico 0 (incluindo as manuais) e as de
+  outro mágico cujo comentário coincide com o contato do EA. Outros símbolos ficam de fora.
+- As saídas automáticas da cesta podem fechar **posições manuais** além das do robô.
+- **CLOSE ALL TRADES** tenta fechar todas as posições acompanhadas e cancelar as pendentes deste símbolo com o mágico do
+  EA ou mágico 0. Confira o terminal depois de clicar.
+
+<a id="status-and-validation"></a>
+
+## Estado e validação
+
+- Compila com **0 erros e 0 avisos**, e cada módulo também compila sozinho.
+- **Nunca validado no Strategy Tester do MetaTrader 5 com ticks reais.**
+- As simulações usam 2,08 milhões de velas M1 (2023-2026), ignoram swap e comissão e usam velas, não ticks.
+
+<a id="open-tools"></a>
+
+## Ferramentas abertas
+
+Tudo aqui tem licença MIT, roda **fora** do EA, lê seus logs ou arquivos locais e nunca muda como ele opera.
+
+| Ferramenta | O que faz |
+|---|---|
+| [`tools/journal.py`](../../tools/journal.py) | Relatório de operações a partir do diário do EA ou dos logs de Experts |
+| [`tools/notifier.py`](../../tools/notifier.py) | Notificador do Telegram: cesta aberta e fechada, avisos. O EA continua sem chamadas de rede |
+| [`tools/reconcile.py`](../../tools/reconcile.py) | Compara o resultado liquidado por posição de uma exportação de deals com o diário, só leitura |
+| [`tools/mtlog.py`](../../tools/mtlog.py) | Leitor de logs de Experts usado pelo diário e pelo notificador |
+
+Contribuições para as ferramentas e a documentação são bem-vindas: leia [CONTRIBUTING.md](../../CONTRIBUTING.md) e as
+[decisões de arquitetura](../adr/README.md).
+
+## Segurança
+
+O EA não importa DLL nem faz chamadas de rede, nem mesmo para a licença. Seus arquivos locais e o log de Experts guardam
+o estado da conta: mantenha-os locais e oculte os valores antes de compartilhar. Veja [SECURITY.md](../../SECURITY.md).
+
+<a id="roadmap"></a>
+
+## Roteiro
+
+| Prioridade | Trabalho |
+|---|---|
+| 1 | Conciliar o diário SQLite com o log de Experts numa cesta demo fechada |
+| 2 | Criar uma base no Strategy Tester com ticks reais num terminal demo isolado |
+| 3 | Verificar a fidelidade do simulador no mesmo período |
+| 4 | Testar os controles de margem: margem insuficiente, picos de spread, fechamentos interrompidos e reinícios |
+| 5 | Avaliar a robustez com parâmetros congelados em períodos não vistos, incluindo os períodos de perda |
+
+## Comunidade
+
+[Discussões](https://github.com/hawtrey/ArkenAlpha/discussions) · [Suporte](../../SUPPORT.md) ·
+[Código de conduta](../../CODE_OF_CONDUCT.md) · [Contribuir](../../CONTRIBUTING.md) · Telegram [@arkenmq5](https://t.me/arkenmq5)
+
+## Licença
+
+As ferramentas, testes e documentação deste repositório têm [licença MIT](../../LICENSE).
+O EA GoldPulse5 é proprietário e licenciado por cliente conforme o [EULA](../../EULA.md).
+
+<div align="center">
+
+<sub>Operar produtos alavancados envolve alto risco de perda. Resultados simulados não garantem resultados futuros.</sub>
+
+<br>
+
+**[Voltar ao topo](#top)**
+
+</div>

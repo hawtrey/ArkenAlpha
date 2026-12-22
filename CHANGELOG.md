@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## Unreleased
+
+### Added
+- Offline licence: each customer build is locked to its accounts and an end date (or lifetime); after the end date no new basket opens and an open basket is still managed. The cockpit shows the licence. No network call is involved.
+- `gp_status.json` gains a `perf` block: cockpit render count and last, average and peak render time in microseconds.
+- Trade journal inside the EA: every basket is written to `Files/gp_journal.sqlite` (native SQLite, write-only, no network, no effect on trading). Read it with `python tools/journal.py report`.
+- `tools/reconcile.py`: settled result per position and per day from a deal export, compared with the journal estimate.
+- gitleaks pre-commit hook and a 65% coverage floor for `tools/` in CI.
+- README in Spanish, Portuguese, Russian and Simplified Chinese with a language bar, a redesigned header. A test checks every README link and anchor.
+- README cockpit image rebuilt: larger panel, recent chart, masked amounts. Contributors section and good first issues.
+- Inputs reference (`docs/reference/inputs.md`), and architecture decision records in `docs/adr`.
+- Community bots: a welcome message for first-time contributors, a weekly stale sweep for unlabelled items, and Dependabot updates for pre-commit hooks.
+
+### Changed
+- Cockpit palette: every colour is a named `UI_` token in `Ui.mqh`; six reds and five oranges became one red, one orange and one amber edge.
+- Docs: module diagram and lists include Journal, Status and Notify; the position scope (manual trades, CLOSE ALL) is documented.
+
+### Fixed
+- Journal start-up no longer logs `duplicate column name` errors: columns are added only when missing.
+- Level tags fit between the panel, the price axis, the news box and the candle timer.
+- Cockpit layers refresh after tracked exits with chart history enabled.
+- Cockpit layers also refresh after a new entry, because MT5 redraws its history marks then and they covered the panel.
+- Site: favicon, canonical link, social preview tags, `robots.txt`, `sitemap.xml` and a 404 page.
+- Site redesign: a live grid ladder that spreads with volatility, dark and light themes, a verification section, system fonts only and a strict content security policy.
+
+## 3.10 - 2026-12-20
+
+### Added
+- Profiles (Custom, Conservative, Aggressive) and a risk based lot mode with the exposure shown as `Risk at L8`.
+- Push notifications: basket opened and closed, drawdown 5 and 10 percent, news in 15 minutes.
+- Chart: next three grid levels with their lot, and the level where the trailing stop arms.
+- Cockpit: last-baskets strip with running total, profile and risk rows. The fold state is remembered.
+- Input validation with ranges and explicit messages.
+
+### Changed
+- The cockpit scales automatically to the screen, DPI and chart size (`CGfx` layer, re-checked every second).
+- Every `.mqh` compiles standalone.
+- News come from the terminal's economic calendar (no `WebRequest`, no URL input).
+- Grid parameters are resolved once into effective values (`g_step`, `g_mult`, `g_maxN`, `g_lot`).
+
+## 3.00 - 2026-12-20
+
+Complete rewrite in native MQL5 (`CTrade`, modules), BTCUSD only.
+
+### Added
+- Market structure engine (ATR zig-zag): trend, leg, retracement, floor and ceiling.
+- Entries beyond the liquidity sweep: reversal candles at floors and ceilings, pullbacks in the trend.
+- Volatility-adaptive grid step (`VolScale`).
+- Cockpit rebuilt on `CCanvas`: gradients, glow, state pill, drawdown and depth bars, floating P&L sparkline,
+  risk-coloured frame, fold on header click, candle countdown pill, news box.
+- Swing-level map (red segments with HH/HL/LH/LL pills), entry marks, BE / TP / TRAIL pills.
+- Economic calendar from the terminal (USD, high impact).
+- Adoption of the EA's own orders after a magic number change; restart recovery.
+- EA icon and professional description.
+
+### Changed
+- Inputs reorganised into 9 groups with short English names.
+- One-line event log with fixed tags.
+- Defaults tuned for BTCUSD (lot 0.10, step 500, TP 15000 pips, trailing 100/80).
+
+### Removed
+- Multi-symbol support, `.set` files, arrows and dots for every candle pattern.
+
+The original single-file EA is kept for reference.

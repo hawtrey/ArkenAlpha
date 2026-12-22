@@ -1,0 +1,9 @@
+* text=auto
+*.mq5 text
+*.mqh text
+*.md text
+*.html text
+*.py text
+*.ico binary
+*.png binary
+*.ex5 binary

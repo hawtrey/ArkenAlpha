@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Tools, tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Byte-compile every script
+        run: python -m compileall -q tools tests
+      - name: Unit tests with coverage floor
+        run: |
+          pip install -q coverage==7.13.0
+          coverage run --source=tools -m unittest discover -s tests
+          coverage report --fail-under=65
+      - name: Lint
+        run: pip install -q ruff yamllint && ruff check . && yamllint -c .yamllint .github
+      - name: Workflow security and syntax
+        run: pip install -q zizmor==1.33.1 actionlint-py==1.7.12.25 && zizmor --offline .github && actionlint

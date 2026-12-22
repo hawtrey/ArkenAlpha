@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "ArkenAlpha: adaptive one-direction grid engine for BTCUSD on MetaTrader 5"
+type: software
+version: "3.10"
+date-released: 2026-12-20
+authors:
+  - alias: arkenmq5
+repository-code: "https://github.com/hawtrey/ArkenAlpha"
+keywords: [mql5, metatrader5, expert-advisor, btcusd, grid-trading, algorithmic-trading]
+license: MIT
