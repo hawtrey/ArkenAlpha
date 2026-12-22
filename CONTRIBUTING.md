@@ -1,6 +1,6 @@
 # Contributing
 
-This repository holds the documentation and the open tools that run beside the GoldPulse5 EA. The tools, tests and
+This repository holds the documentation and the open tools that run beside the ArkenAlpha EA. The tools, tests and
 docs are MIT licensed (see [LICENSE](LICENSE)) and pull requests to them are welcome. The EA source is not public;
 report EA bugs and ideas as [issues](https://github.com/hawtrey/ArkenAlpha/issues/new/choose).
 

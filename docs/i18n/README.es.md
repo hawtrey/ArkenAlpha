@@ -14,13 +14,13 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.11-2ea44f?style=flat-square)](../../CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
-[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
+[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
+[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
-[![Consigue GoldPulse5 en Telegram](https://img.shields.io/badge/Consigue_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+[![Consigue ArkenAlpha en Telegram](https://img.shields.io/badge/Consigue_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 <table>
 <tr>
@@ -34,7 +34,7 @@
 <sub>Prueba en tiempo real en cuenta demo, actualizada el 22 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
 
 **[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
-**[Conseguir GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
+**[Conseguir ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[Cómo funciona](#how-it-works)** &nbsp;·&nbsp;
 **[Resultados de simulación](#simulation-results)** &nbsp;·&nbsp;
 **[Configuración](#configuration)** &nbsp;·&nbsp;
@@ -52,11 +52,11 @@
 > [!NOTE]
 > Esta traducción puede ir por detrás del [README en inglés](../../README.md), que es la referencia.
 
-**GoldPulse5** es un Expert Advisor nativo en MQL5 para BTCUSD en una cuenta hedging. Gestiona una sola cesta a la vez,
+**ArkenAlpha** es un Expert Advisor nativo en MQL5 para BTCUSD en una cuenta hedging. Gestiona una sola cesta a la vez,
 ajusta la distancia entre entradas según cambia la volatilidad y controla las salidas dentro de MetaTrader 5.
 
 Este repositorio es la casa pública del proyecto: documentación, las herramientas abiertas que corren junto al EA,
-issues y discusiones. El EA se distribuye como build con licencia, ver [Conseguir GoldPulse5](#get-goldpulse5).
+issues y discusiones. El EA se distribuye como build con licencia, ver [Conseguir ArkenAlpha](#get-arkenalpha).
 
 <a id="forward-test"></a>
 
@@ -70,9 +70,9 @@ La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cer
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
 
-<a id="get-goldpulse5"></a>
+<a id="get-arkenalpha"></a>
 
-## Conseguir GoldPulse5
+## Conseguir ArkenAlpha
 
 Cada build se compila para su dueño: solo funciona en la cuenta para la que se hizo y no necesita internet,
 ni servidor de activación, ni DLL.
@@ -83,16 +83,16 @@ ni servidor de activación, ni DLL.
 | **De por vida** | **399 €** pago único | Un build para tu cuenta sin fecha final, más todas las actualizaciones futuras. |
 
 1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan y tu número de cuenta de MetaTrader 5 (una cuenta por licencia), más la línea de aceptación de la [EULA](../../EULA.md). Sin reembolsos.
-2. Paga por Wise (tarjeta, transferencia o saldo Wise, desde cualquier país) y recibes `GoldPulse5.ex5` compilado para esa cuenta.
-3. Cópialo en la carpeta `MQL5/Experts/` de tu terminal, añade **GoldPulse5** a un gráfico BTCUSD y permite el trading algorítmico.
+2. Paga por Wise (tarjeta, transferencia o saldo Wise, desde cualquier país) y recibes `ArkenAlpha.ex5` compilado para esa cuenta.
+3. Cópialo en la carpeta `MQL5/Experts/` de tu terminal, añade **ArkenAlpha** a un gráfico BTCUSD y permite el trading algorítmico.
 
 Ejemplo de primer mensaje:
 
 ```text
-Hola, quiero GoldPulse5, plan mensual.
+Hola, quiero ArkenAlpha, plan mensual.
 Cuenta: 12345678
 Bróker: <tu bróker>
-I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 El plan de por vida cuesta casi lo mismo que cuatro meses del mensual. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas
@@ -182,7 +182,7 @@ Sí. El Strategy Tester siempre está permitido, en cualquier cuenta y sin fecha
 ## El cockpit
 
 <p align="center">
-  <img src="../img/cockpit.png" alt="Cockpit de GoldPulse5 junto al gráfico BTCUSD M15" width="100%">
+  <img src="../img/cockpit.png" alt="Cockpit de ArkenAlpha junto al gráfico BTCUSD M15" width="100%">
 </p>
 
 [Ver la vista vertical](../img/cockpit-vertical.png) · Los importes de la cuenta demo están ocultos.
@@ -335,7 +335,7 @@ el estado de la cuenta: guárdalos en local y oculta los importes antes de compa
 ## Licencia
 
 Las herramientas, tests y documentación de este repositorio tienen [licencia MIT](../../LICENSE).
-El EA GoldPulse5 es propietario y se licencia por cliente según el [EULA](../../EULA.md).
+El EA ArkenAlpha es propietario y se licencia por cliente según el [EULA](../../EULA.md).
 
 <div align="center">
 

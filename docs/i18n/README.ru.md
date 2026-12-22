@@ -14,13 +14,13 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.11-2ea44f?style=flat-square)](../../CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
-[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
+[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
+[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
-[![Получить GoldPulse5 в Telegram](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+[![Получить ArkenAlpha в Telegram](https://img.shields.io/badge/%D0%9F%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 <table>
 <tr>
@@ -34,7 +34,7 @@
 <sub>Тест в реальном времени на демо-счёте, обновлено 22 дек 2026. <a href="#forward-test">Смотреть график</a></sub>
 
 **[Тест в реальном времени](#forward-test)** &nbsp;·&nbsp;
-**[Получить GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
+**[Получить ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[Как это работает](#how-it-works)** &nbsp;·&nbsp;
 **[Результаты симуляции](#simulation-results)** &nbsp;·&nbsp;
 **[Настройки](#configuration)** &nbsp;·&nbsp;
@@ -52,11 +52,11 @@
 > [!NOTE]
 > Перевод может отставать от [README на английском](../../README.md), который считается основным.
 
-**GoldPulse5** — нативный советник на MQL5 для BTCUSD на hedging-счёте. Он ведёт одну корзину за раз, меняет расстояние
+**ArkenAlpha** — нативный советник на MQL5 для BTCUSD на hedging-счёте. Он ведёт одну корзину за раз, меняет расстояние
 между входами вместе с волатильностью и отслеживает выходы внутри MetaTrader 5.
 
 Этот репозиторий — публичный дом проекта: документация, открытые инструменты, работающие рядом с советником, issues и
-обсуждения. Сам советник распространяется как лицензированная сборка, см. [Получить GoldPulse5](#get-goldpulse5).
+обсуждения. Сам советник распространяется как лицензированная сборка, см. [Получить ArkenAlpha](#get-arkenalpha).
 
 <a id="forward-test"></a>
 
@@ -70,9 +70,9 @@
 
 <sub>Демо-счёт, оценка чистого результата до свопа и комиссии. Прошлые результаты не гарантируют будущих.</sub>
 
-<a id="get-goldpulse5"></a>
+<a id="get-arkenalpha"></a>
 
-## Получить GoldPulse5
+## Получить ArkenAlpha
 
 Каждая сборка компилируется под владельца: она работает только на том счёте, для которого сделана, и не требует
 интернета, сервера активации или DLL.
@@ -83,16 +83,16 @@
 | **Бессрочный** | **399 EUR** один платёж | Сборка для вашего счёта без даты окончания и все будущие обновления. |
 
 1. Напишите [@arkenmq5](https://t.me/arkenmq5) в Telegram: план и номер вашего счёта MetaTrader 5 (один счёт на лицензию) и строку согласия из [EULA](../../EULA.md). Без возврата денег.
-2. Оплатите через Wise (карта, перевод или баланс Wise, из любой страны) и получите `GoldPulse5.ex5`, собранный для этого счёта.
-3. Скопируйте его в папку `MQL5/Experts/` терминала, прикрепите **GoldPulse5** к графику BTCUSD и разрешите алготорговлю.
+2. Оплатите через Wise (карта, перевод или баланс Wise, из любой страны) и получите `ArkenAlpha.ex5`, собранный для этого счёта.
+3. Скопируйте его в папку `MQL5/Experts/` терминала, прикрепите **ArkenAlpha** к графику BTCUSD и разрешите алготорговлю.
 
 Пример первого сообщения:
 
 ```text
-Здравствуйте, хочу GoldPulse5, месячный план.
+Здравствуйте, хочу ArkenAlpha, месячный план.
 Счёт: 12345678
 Брокер: <ваш брокер>
-I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 Бессрочный план стоит почти столько же, сколько четыре месяца месячного. Когда месячная сборка доходит до даты окончания, советник не открывает новых
@@ -182,7 +182,7 @@ EA перестаёт открывать новые корзины и ведёт
 ## Панель
 
 <p align="center">
-  <img src="../img/cockpit.png" alt="Панель GoldPulse5 рядом с графиком BTCUSD M15" width="100%">
+  <img src="../img/cockpit.png" alt="Панель ArkenAlpha рядом с графиком BTCUSD M15" width="100%">
 </p>
 
 [Открыть вертикальный вид](../img/cockpit-vertical.png) · Суммы демо-счёта скрыты.
@@ -335,7 +335,7 @@ flowchart LR
 ## Лицензия
 
 Инструменты, тесты и документация этого репозитория распространяются по [лицензии MIT](../../LICENSE).
-Советник GoldPulse5 проприетарный и лицензируется для каждого клиента по [EULA](../../EULA.md).
+Советник ArkenAlpha проприетарный и лицензируется для каждого клиента по [EULA](../../EULA.md).
 
 <div align="center">
 

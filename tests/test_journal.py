@@ -10,13 +10,13 @@ import journal  # noqa: E402
 import mtlog  # noqa: E402
 
 SAMPLE = "\n".join([
-    "CN\t0\t10:14:57.771\tGoldPulse5 (BTCUSD,M15)\t[SIGNAL] SELL | bid 100 ask 112 spread 12.0 pips | swept 10-bar high 101, depth 0.3x, close 40%",
-    "EN\t0\t10:14:58.119\tGoldPulse5 (BTCUSD,M15)\t[FILL  ] SELL 0.30 @ 46884.97 | #1",
-    "QK\t0\t11:03:40.622\tGoldPulse5 (BTCUSD,M15)\t[GRID  ] L2/31 SELL | 389.7 pips from 1 (step 376) | lot 0.40",
-    "KH\t0\t12:09:07.380\tGoldPulse5 (BTCUSD,M15)\t[EXIT  ] stealth trail | ask 1 >= 2 | 2 orders 0.70 lots | net +33.95 EUR | equity 7224.43",
-    "HE\t0\t13:44:57.954\tGoldPulse5 (BTCUSD,M15)\t[SIGNAL] BUY | bid 1 ask 2 | pullback in uptrend | uptrend, leg down 2.3 ATR",
-    "EN\t0\t13:44:58.119\tGoldPulse5 (BTCUSD,M15)\t[FILL  ] BUY 0.30 @ 46534.59 | #2",
-    "KH\t0\t14:09:07.380\tGoldPulse5 (BTCUSD,M15)\t[EXIT  ] stealth trail | bid 1 <= 2 | 1 orders 0.30 lots | net -12.50 EUR | equity 7211.93",
+    "CN\t0\t10:14:57.771\tArkenAlpha (BTCUSD,M15)\t[SIGNAL] SELL | bid 100 ask 112 spread 12.0 pips | swept 10-bar high 101, depth 0.3x, close 40%",
+    "EN\t0\t10:14:58.119\tArkenAlpha (BTCUSD,M15)\t[FILL  ] SELL 0.30 @ 46884.97 | #1",
+    "QK\t0\t11:03:40.622\tArkenAlpha (BTCUSD,M15)\t[GRID  ] L2/31 SELL | 389.7 pips from 1 (step 376) | lot 0.40",
+    "KH\t0\t12:09:07.380\tArkenAlpha (BTCUSD,M15)\t[EXIT  ] stealth trail | ask 1 >= 2 | 2 orders 0.70 lots | net +33.95 EUR | equity 7224.43",
+    "HE\t0\t13:44:57.954\tArkenAlpha (BTCUSD,M15)\t[SIGNAL] BUY | bid 1 ask 2 | pullback in uptrend | uptrend, leg down 2.3 ATR",
+    "EN\t0\t13:44:58.119\tArkenAlpha (BTCUSD,M15)\t[FILL  ] BUY 0.30 @ 46534.59 | #2",
+    "KH\t0\t14:09:07.380\tArkenAlpha (BTCUSD,M15)\t[EXIT  ] stealth trail | bid 1 <= 2 | 1 orders 0.30 lots | net -12.50 EUR | equity 7211.93",
 ])
 
 

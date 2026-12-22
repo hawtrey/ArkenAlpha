@@ -1,8 +1,8 @@
-# GoldPulse5 end user licence agreement
+# ArkenAlpha end user licence agreement
 
 Copyright (c) 2026 ArkenAlpha (@arkenmq5). All rights reserved.
 
-This agreement covers the compiled GoldPulse5 Expert Advisor (`GoldPulse5.ex5`) and its updates.
+This agreement covers the compiled ArkenAlpha Expert Advisor (`ArkenAlpha.ex5`) and its updates.
 The tools and documentation in this repository are covered by the [MIT licence](LICENSE) instead.
 
 Effective 22 December 2026.
@@ -13,7 +13,7 @@ Before payment you send the author this exact line on Telegram. The author keeps
 of your acceptance, and no build is delivered without it:
 
 ```text
-I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 Installing or running the build also means you accept this agreement. If you do not accept it, do not buy or

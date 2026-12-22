@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Short records of decisions that shape GoldPulse5, in the [MADR](https://adr.github.io/madr/) style. A record is never
+Short records of decisions that shape ArkenAlpha, in the [MADR](https://adr.github.io/madr/) style. A record is never
 edited to reverse it: a new record supersedes it and both stay.
 
 | ADR | Decision | Status |

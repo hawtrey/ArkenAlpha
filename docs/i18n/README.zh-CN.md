@@ -14,13 +14,13 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.11-2ea44f?style=flat-square)](../../CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-goldpulse5)
-[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-goldpulse5)
+[![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
+[![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
 [![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
-[![在 Telegram 上获取 GoldPulse5](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
+[![在 Telegram 上获取 ArkenAlpha](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 <table>
 <tr>
@@ -34,7 +34,7 @@
 <sub>模拟账户实时测试，更新于 2026 年 12 月 22 日。 <a href="#forward-test">查看图表</a></sub>
 
 **[实时测试](#forward-test)** &nbsp;·&nbsp;
-**[获取 GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
+**[获取 ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[工作原理](#how-it-works)** &nbsp;·&nbsp;
 **[模拟结果](#simulation-results)** &nbsp;·&nbsp;
 **[参数配置](#configuration)** &nbsp;·&nbsp;
@@ -52,11 +52,11 @@
 > [!NOTE]
 > 本译文可能落后于作为基准的[英文 README](../../README.md)。
 
-**GoldPulse5** 是一款原生 MQL5 智能交易程序（EA），用于对冲账户上的 BTCUSD。它一次只管理一个篮子，随波动率调整
+**ArkenAlpha** 是一款原生 MQL5 智能交易程序（EA），用于对冲账户上的 BTCUSD。它一次只管理一个篮子，随波动率调整
 入场间距，并在 MetaTrader 5 内跟踪出场。
 
 本仓库是项目的公开主页：文档、在 EA 旁运行的开源工具、issue 与讨论区。EA 本身以授权版本分发，
-见[获取 GoldPulse5](#get-goldpulse5)。
+见[获取 ArkenAlpha](#get-arkenalpha)。
 
 <a id="forward-test"></a>
 
@@ -70,9 +70,9 @@
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
 
-<a id="get-goldpulse5"></a>
+<a id="get-arkenalpha"></a>
 
-## 获取 GoldPulse5
+## 获取 ArkenAlpha
 
 每个版本都为其所有者单独编译：只在指定的交易账户上运行，不需要联网、激活服务器或 DLL。
 
@@ -82,16 +82,16 @@
 | **终身** | **399 欧元** 一次性 | 为您的账户编译、没有到期日的版本，含以后所有更新。 |
 
 1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（每个许可证一个账户），并附上 [EULA](../../EULA.md) 中的接受声明。不退款。
-2. 通过 Wise 付款（银行卡、转账或 Wise 余额，全球可用）后，您会收到为该账户编译的 `GoldPulse5.ex5`。
-3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **GoldPulse5** 加载到 BTCUSD 图表并允许算法交易。
+2. 通过 Wise 付款（银行卡、转账或 Wise 余额，全球可用）后，您会收到为该账户编译的 `ArkenAlpha.ex5`。
+3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **ArkenAlpha** 加载到 BTCUSD 图表并允许算法交易。
 
 首条消息示例：
 
 ```text
-您好，我想购买 GoldPulse5 月度方案。
+您好，我想购买 ArkenAlpha 月度方案。
 账号：12345678
 经纪商：<您的经纪商>
-I accept the GoldPulse5 EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 终身方案的价格约等于四个月的月度方案。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。
@@ -179,7 +179,7 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 ## 驾驶舱
 
 <p align="center">
-  <img src="../img/cockpit.png" alt="GoldPulse5 驾驶舱与 BTCUSD M15 图表" width="100%">
+  <img src="../img/cockpit.png" alt="ArkenAlpha 驾驶舱与 BTCUSD M15 图表" width="100%">
 </p>
 
 [查看竖版视图](../img/cockpit-vertical.png) · 模拟账户金额已遮盖。
@@ -322,7 +322,7 @@ EA 不导入 DLL，也不联网，授权检查同样离线完成。它的本地�
 ## 许可
 
 本仓库中的工具、测试和文档采用 [MIT 许可](../../LICENSE)。
-GoldPulse5 EA 为专有软件，按 [EULA](../../EULA.md) 向每位客户单独授权。
+ArkenAlpha EA 为专有软件，按 [EULA](../../EULA.md) 向每位客户单独授权。
 
 <div align="center">
 

@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterator
 
-# "CL<TAB>0<TAB>03:44:58.637<TAB>GoldPulse5 (BTCUSD,M15)<TAB>[FILL  ] BUY 0.30 @ 46697.17 | #159584300"
+# "CL<TAB>0<TAB>03:44:58.637<TAB>ArkenAlpha (BTCUSD,M15)<TAB>[FILL  ] BUY 0.30 @ 46697.17 | #159584300"
 LINE_RE = re.compile(r"^\S+\t\d+\t(\d\d):(\d\d):(\d\d)\.(\d+)\t[^\t]*\t\[(\w+)\s*\]\s?(.*)$")
 
 
