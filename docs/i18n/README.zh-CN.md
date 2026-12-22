@@ -22,10 +22,21 @@
 
 [![在 Telegram 上获取 GoldPulse5](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+<table>
+<tr>
+<td align="center" width="25%"><h2>+13.0%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
+<td align="center" width="25%"><h2>25 / 25</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" width="25%"><h2>3 / 31</h2><sub>使用过的最深网格层级</sub></td>
+<td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
+</tr>
+</table>
+
+<sub>模拟账户实时测试，更新于 2026 年 12 月 22 日。 <a href="#forward-test">查看图表</a></sub>
+
+**[实时测试](#forward-test)** &nbsp;·&nbsp;
 **[获取 GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[工作原理](#how-it-works)** &nbsp;·&nbsp;
 **[模拟结果](#simulation-results)** &nbsp;·&nbsp;
-**[实时测试](#forward-test)** &nbsp;·&nbsp;
 **[参数配置](#configuration)** &nbsp;·&nbsp;
 **[工具](#open-tools)** &nbsp;·&nbsp;
 **[路线图](#roadmap)**
@@ -46,6 +57,47 @@
 
 本仓库是项目的公开主页：文档、在 EA 旁运行的开源工具、issue 与讨论区。EA 本身以授权版本分发，
 见[获取 GoldPulse5](#get-goldpulse5)。
+
+<a id="forward-test"></a>
+
+## 实时测试
+
+当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
+
+<div align="center">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 22 日：25 个篮子平仓，全部盈利，增长 13.0%" width="100%">
+</div>
+
+<sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
+
+<a id="get-goldpulse5"></a>
+
+## 获取 GoldPulse5
+
+每个版本都为其所有者单独编译：只在指定的交易账户上运行，不需要联网、激活服务器或 DLL。
+
+| 方案 | 价格 | 包含内容 |
+|---|:---:|---|
+| **月度** | **99 欧元** / 月 | 为您的账户编译、运行至到期日的版本，含期间发布的所有更新。续费即可继续使用。 |
+| **终身** | **399 欧元** 一次性 | 没有到期日的版本，含以后所有更新。 |
+
+1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（最多五个）。
+2. 付款后您会收到为这些账户编译的 `GoldPulse5.ex5`。
+3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **GoldPulse5** 加载到 BTCUSD 图表并允许算法交易。
+
+首条消息示例：
+
+```text
+您好，我想购买 GoldPulse5 月度方案。
+账号：12345678, 87654321
+经纪商：<您的经纪商>
+```
+
+终身方案的价格相当于四个月的月度方案。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。
+在非授权账户上 EA 不会启动，并在 Experts 日志中说明原因。使用条款：[EULA.md](../../EULA.md)。
+
+> **要求：** MetaTrader 5 build 5000 或更新版本、**对冲**账户、品种 `BTCUSD`（针对 M15 调校）并启用算法交易。
+> 默认参数已为 BTCUSD 设置好，无需 `.set` 文件。如需手机提醒，请在*工具 > 选项 > 通知*中填写 MetaQuotes ID。
 
 > [!WARNING]
 > **请先使用模拟账户。** 默认网格没有止损。持续的不利行情可能耗尽账户。
@@ -71,34 +123,16 @@
 
 </details>
 
-<a id="get-goldpulse5"></a>
+## 功能
 
-## 获取 GoldPulse5
-
-每个版本都为其所有者单独编译：只在指定的交易账户上运行，不需要联网、激活服务器或 DLL。
-
-| 方案 | 包含内容 |
+| 方面 | 说明 |
 |---|---|
-| **月度** | 为您的账户编译、运行至到期日的版本，含期间发布的所有更新。续费即可继续使用。 |
-| **终身** | 没有到期日的版本，含以后所有更新。 |
-
-1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（最多五个）。
-2. 付款后您会收到为这些账户编译的 `GoldPulse5.ex5`。
-3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **GoldPulse5** 加载到 BTCUSD 图表并允许算法交易。
-
-首条消息示例：
-
-```text
-您好，我想购买 GoldPulse5 月度方案。
-账号：12345678, 87654321
-经纪商：<您的经纪商>
-```
-
-当前价格请在 Telegram 上咨询。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。
-在非授权账户上 EA 不会启动，并在 Experts 日志中说明原因。使用条款：[EULA.md](../../EULA.md)。
-
-> **要求：** MetaTrader 5 build 5000 或更新版本、**对冲**账户、品种 `BTCUSD`（针对 M15 调校）并启用算法交易。
-> 默认参数已为 BTCUSD 设置好，无需 `.set` 文件。如需手机提醒，请在*工具 > 选项 > 通知*中填写 MetaQuotes ID。
+| 入场 | 三类信号，一个优先顺序 |
+| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Risk at L8` |
+| 提醒 | 推送到手机：篮子开仓和平仓、回撤 5% 和 10%、15 分钟后的美元新闻 |
+| 校验 | 启动时检查每个参数，消息会写明参数名、允许范围和收到的值 |
+| 安全 | 对冲账户和 BTCUSD 检查，点差、时段和横盘过滤，可选的日目标、浮动目标和净值止损 |
+| 系统影响 | 无 HTTP 请求和 DLL。EA 写入快照 `gp_status.json` 和交易日志 `gp_journal.sqlite` |
 
 <a id="how-it-works"></a>
 
@@ -145,29 +179,6 @@ flowchart LR
 
 相反，入场信号**相对随机入场没有统计显著的优势**（915,000 组参数通过稳健性测试的频率与随机对照大致相同）。
 风险由网格决定，因此项目把精力放在网格、驾驶舱和风险控制上，而不是更多信号。
-
-<a id="forward-test"></a>
-
-## 实时测试
-
-当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
-
-<div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 22 日：25 个篮子平仓，全部盈利，增长 13.0%" width="100%">
-</div>
-
-<sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
-
-## 功能
-
-| 方面 | 说明 |
-|---|---|
-| 入场 | 三类信号，一个优先顺序 |
-| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Risk at L8` |
-| 提醒 | 推送到手机：篮子开仓和平仓、回撤 5% 和 10%、15 分钟后的美元新闻 |
-| 校验 | 启动时检查每个参数，消息会写明参数名、允许范围和收到的值 |
-| 安全 | 对冲账户和 BTCUSD 检查，点差、时段和横盘过滤，可选的日目标、浮动目标和净值止损 |
-| 系统影响 | 无 HTTP 请求和 DLL。EA 写入快照 `gp_status.json` 和交易日志 `gp_journal.sqlite` |
 
 <a id="configuration"></a>
 

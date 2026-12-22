@@ -22,10 +22,21 @@
 
 [![Adquira o GoldPulse5 no Telegram](https://img.shields.io/badge/Adquira_o_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+<table>
+<tr>
+<td align="center" width="25%"><h2>+13,0%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
+<td align="center" width="25%"><h2>25 / 25</h2><sub>cestas fechadas com lucro</sub></td>
+<td align="center" width="25%"><h2>3 / 31</h2><sub>nível de grid mais profundo usado</sub></td>
+<td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
+</tr>
+</table>
+
+<sub>Teste em tempo real em conta demo, atualizado em 22 dez 2026. <a href="#forward-test">Ver o gráfico</a></sub>
+
+**[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
 **[Obter o GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[Como funciona](#how-it-works)** &nbsp;·&nbsp;
 **[Resultados de simulação](#simulation-results)** &nbsp;·&nbsp;
-**[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
 **[Configuração](#configuration)** &nbsp;·&nbsp;
 **[Ferramentas](#open-tools)** &nbsp;·&nbsp;
 **[Roteiro](#roadmap)**
@@ -46,6 +57,50 @@ distância entre entradas conforme a volatilidade muda e controla as saídas den
 
 Este repositório é a casa pública do projeto: documentação, as ferramentas abertas que rodam ao lado do EA, issues e
 discussões. O EA é distribuído como build licenciado, veja [Obter o GoldPulse5](#get-goldpulse5).
+
+<a id="forward-test"></a>
+
+## Teste em tempo real
+
+A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
+
+<div align="center">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 22 de dezembro de 2026: 25 cestas fechadas, todas com lucro, mais 13,0 por cento" width="100%">
+</div>
+
+<sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
+
+<a id="get-goldpulse5"></a>
+
+## Obter o GoldPulse5
+
+Cada build é compilado para o seu dono: só roda nas contas para as quais foi feito e não precisa de internet, servidor
+de ativação nem DLL.
+
+| Plano | Preço | O que inclui |
+|---|:---:|---|
+| **Mensal** | **99 EUR** por mês | Um build para as suas contas que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
+| **Vitalício** | **399 EUR** pagamento único | Um build sem data final, mais todas as atualizações futuras. |
+
+1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e os números das suas contas MetaTrader 5 (até cinco).
+2. Após o pagamento você recebe o `GoldPulse5.ex5` compilado para essas contas.
+3. Copie-o para a pasta `MQL5/Experts/` do terminal, anexe o **GoldPulse5** a um gráfico BTCUSD e permita o trading algorítmico.
+
+Exemplo de primeira mensagem:
+
+```text
+Olá, quero o GoldPulse5, plano mensal.
+Contas: 12345678, 87654321
+Corretora: <sua corretora>
+```
+
+O vitalício custa o mesmo que quatro meses do mensal. Quando um build mensal chega à data final, o EA não abre novas cestas e continua
+gerenciando a cesta aberta até ela fechar, então nada fica sem controle. Numa conta para a qual o build não foi feito,
+o EA não inicia e informa isso no log de Experts. Termos de uso: [EULA.md](../../EULA.md).
+
+> **Requisitos:** MetaTrader 5 build 5000 ou mais recente, uma conta **hedging**, o símbolo `BTCUSD` (ajustado para M15) e
+> o trading algorítmico ativado. Os padrões são para BTCUSD e não é preciso arquivo `.set`. Para alertas no celular,
+> adicione seu MetaQuotes ID em *Ferramentas > Opções > Notificações*.
 
 > [!WARNING]
 > **Comece numa conta demo.** O grid padrão não tem stop loss. Um movimento adverso prolongado pode esgotar a conta.
@@ -74,37 +129,16 @@ discussões. O EA é distribuído como build licenciado, veja [Obter o GoldPulse
 
 </details>
 
-<a id="get-goldpulse5"></a>
+## Recursos
 
-## Obter o GoldPulse5
-
-Cada build é compilado para o seu dono: só roda nas contas para as quais foi feito e não precisa de internet, servidor
-de ativação nem DLL.
-
-| Plano | O que inclui |
+| Área | Detalhe |
 |---|---|
-| **Mensal** | Um build para as suas contas que roda até a data final, com todas as atualizações lançadas nesse período. Renove para continuar. |
-| **Vitalício** | Um build sem data final, mais todas as atualizações futuras. |
-
-1. Escreva para [@arkenmq5](https://t.me/arkenmq5) no Telegram com o plano e os números das suas contas MetaTrader 5 (até cinco).
-2. Após o pagamento você recebe o `GoldPulse5.ex5` compilado para essas contas.
-3. Copie-o para a pasta `MQL5/Experts/` do terminal, anexe o **GoldPulse5** a um gráfico BTCUSD e permita o trading algorítmico.
-
-Exemplo de primeira mensagem:
-
-```text
-Olá, quero o GoldPulse5, plano mensal.
-Contas: 12345678, 87654321
-Corretora: <sua corretora>
-```
-
-Pergunte os preços atuais pelo Telegram. Quando um build mensal chega à data final, o EA não abre novas cestas e continua
-gerenciando a cesta aberta até ela fechar, então nada fica sem controle. Numa conta para a qual o build não foi feito,
-o EA não inicia e informa isso no log de Experts. Termos de uso: [EULA.md](../../EULA.md).
-
-> **Requisitos:** MetaTrader 5 build 5000 ou mais recente, uma conta **hedging**, o símbolo `BTCUSD` (ajustado para M15) e
-> o trading algorítmico ativado. Os padrões são para BTCUSD e não é preciso arquivo `.set`. Para alertas no celular,
-> adicione seu MetaQuotes ID em *Ferramentas > Opções > Notificações*.
+| Entradas | Três famílias de sinais, uma ordem de prioridade |
+| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at L8` |
+| Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
+| Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
+| Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |
+| Pegada | Sem requisições HTTP nem DLL. O EA grava o instantâneo `gp_status.json` e o diário `gp_journal.sqlite` |
 
 <a id="how-it-works"></a>
 
@@ -155,29 +189,6 @@ Uma alavanca foi consistente em quatro anos de simulação: **fazer o passo do g
 Os sinais de entrada, por outro lado, **não mostraram vantagem estatisticamente significativa sobre entradas aleatórias**
 (915.000 combinações passaram num teste robusto tão frequentemente quanto suas gêmeas aleatórias). O risco é decidido pelo
 grid, por isso o projeto investe no grid, no cockpit e nos controles de risco em vez de em mais sinais.
-
-<a id="forward-test"></a>
-
-## Teste em tempo real
-
-A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
-
-<div align="center">
-<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 22 de dezembro de 2026: 25 cestas fechadas, todas com lucro, mais 13,0 por cento" width="100%">
-</div>
-
-<sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
-
-## Recursos
-
-| Área | Detalhe |
-|---|---|
-| Entradas | Três famílias de sinais, uma ordem de prioridade |
-| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at L8` |
-| Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
-| Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
-| Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |
-| Pegada | Sem requisições HTTP nem DLL. O EA grava o instantâneo `gp_status.json` e o diário `gp_journal.sqlite` |
 
 <a id="configuration"></a>
 

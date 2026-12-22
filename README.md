@@ -23,10 +23,21 @@
 
 [![Get GoldPulse5 on Telegram](https://img.shields.io/badge/Get_GoldPulse5-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
+<table>
+<tr>
+<td align="center" width="25%"><h2>+13.0%</h2><sub>account growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>25 / 25</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>3 / 31</h2><sub>deepest grid level used</sub></td>
+<td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
+</tr>
+</table>
+
+<sub>Forward test on a demo account, updated 22 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+
+**[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get GoldPulse5](#get-goldpulse5)** &nbsp;·&nbsp;
 **[How it works](#how-it-works)** &nbsp;·&nbsp;
 **[Simulation results](#simulation-results)** &nbsp;·&nbsp;
-**[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Configuration](#configuration)** &nbsp;·&nbsp;
 **[Tools](#open-tools)** &nbsp;·&nbsp;
 **[Roadmap](#roadmap)**
@@ -44,6 +55,46 @@ time, adjusts the distance between entries as volatility changes and tracks exit
 
 This repository is the public home of the project: documentation, the open tools that run beside the EA,
 issues and discussions. The EA itself is distributed as a licensed build, see [Get GoldPulse5](#get-goldpulse5).
+
+## Forward test
+
+The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
+
+<div align="center">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 22 December 2026: 25 baskets closed, all in profit, plus 13.0 percent" width="100%">
+</div>
+
+<sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>
+
+## Get GoldPulse5
+
+Each build is compiled for its owner: it runs only on the trading accounts it was made for and needs no internet
+connection, no activation server and no DLL.
+
+| Plan | Price | What you get |
+|---|:---:|---|
+| **Monthly** | **99 EUR** per month | A build for your accounts that runs until the end date, with every update released during that time. Renew to keep going. |
+| **Lifetime** | **399 EUR** one payment | A build with no end date, plus every future update. |
+
+1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number(s) (up to five).
+2. After payment you receive `GoldPulse5.ex5` built for those accounts.
+3. Copy it into your terminal's `MQL5/Experts/` folder, attach **GoldPulse5** to a BTCUSD chart and allow algo trading.
+
+Example first message:
+
+```text
+Hi, I'd like GoldPulse5, Monthly plan.
+Accounts: 12345678, 87654321
+Broker: <your broker>
+```
+
+Lifetime costs the same as four months of Monthly. When a monthly build reaches its end date the EA opens no new basket and keeps
+managing an open basket until it closes, so nothing is left unattended. On an account the build was not made for,
+the EA refuses to start and says so in the Experts log. Terms of use: [EULA.md](EULA.md).
+
+> **Requirements:** MetaTrader 5 build 5000 or newer, a **hedging** account, symbol `BTCUSD` (tuned for M15) and
+> algo trading enabled. Defaults are set for BTCUSD and no `.set` files are needed. For mobile alerts, add your
+> MetaQuotes ID in *Tools > Options > Notifications*.
 
 > [!WARNING]
 > **Use a demo account first.** The default grid has no stop loss. A sustained adverse move can exhaust the account.
@@ -72,35 +123,16 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 
 </details>
 
-## Get GoldPulse5
+## Features
 
-Each build is compiled for its owner: it runs only on the trading accounts it was made for and needs no internet
-connection, no activation server and no DLL.
-
-| Plan | What you get |
+| Area | Detail |
 |---|---|
-| **Monthly** | A build for your accounts that runs until the end date, with every update released during that time. Renew to keep going. |
-| **Lifetime** | A build with no end date, plus every future update. |
-
-1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number(s) (up to five).
-2. After payment you receive `GoldPulse5.ex5` built for those accounts.
-3. Copy it into your terminal's `MQL5/Experts/` folder, attach **GoldPulse5** to a BTCUSD chart and allow algo trading.
-
-Example first message:
-
-```text
-Hi, I'd like GoldPulse5, Monthly plan.
-Accounts: 12345678, 87654321
-Broker: <your broker>
-```
-
-Ask on Telegram for current prices. When a monthly build reaches its end date the EA opens no new basket and keeps
-managing an open basket until it closes, so nothing is left unattended. On an account the build was not made for,
-the EA refuses to start and says so in the Experts log. Terms of use: [EULA.md](EULA.md).
-
-> **Requirements:** MetaTrader 5 build 5000 or newer, a **hedging** account, symbol `BTCUSD` (tuned for M15) and
-> algo trading enabled. Defaults are set for BTCUSD and no `.set` files are needed. For mobile alerts, add your
-> MetaQuotes ID in *Tools > Options > Notifications*.
+| Entries | Three signal families, one priority order |
+| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at L8` |
+| Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
+| Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
+| Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
+| Footprint | No direct HTTP requests or DLL imports. The EA writes the `gp_status.json` snapshot and the `gp_journal.sqlite` trade journal |
 
 ## How it works
 
@@ -162,27 +194,6 @@ One lever was consistent across four years of simulation: **making the grid step
 The entry signals, on the other hand, **showed no statistically significant edge over random entries**
 (915,000 parameter combinations passed a robust test about as often as random twins). Risk is decided by the grid,
 which is why the project invests in the grid, the cockpit and the risk controls rather than in more signals.
-
-## Forward test
-
-The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
-
-<div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 22 December 2026: 25 baskets closed, all in profit, plus 13.0 percent" width="100%">
-</div>
-
-<sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>
-
-## Features
-
-| Area | Detail |
-|---|---|
-| Entries | Three signal families, one priority order |
-| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at L8` |
-| Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
-| Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
-| Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
-| Footprint | No direct HTTP requests or DLL imports. The EA writes the `gp_status.json` snapshot and the `gp_journal.sqlite` trade journal |
 
 ## Configuration
 
