@@ -92,4 +92,4 @@ Hours are server time. The end hour is inclusive; 0 and 24 mean all day.
 | `InpMagic` | Magic number | `101111` | Identifies this EA's orders. Must be above 0. |
 | `InpSlippage` | Slippage points | `10` | Largest accepted slippage per order. |
 | `InpPush` | Push alerts | `true` | Mobile push alerts through the MetaQuotes ID. |
-| `InpContact` | Order comment | `"t.me/ivanchodev27"` | Comment on every order. The EA adopts its own orders by it after a restart or a magic change ([ADR 0004](../adr/0004-adoption-by-order-comment.md)). Do not change it while a basket is open. |
+| `InpContact` | Order comment | `"t.me/arkenmq5"` | Comment on every order. The EA adopts its own orders by it after a restart or a magic change, and also adopts the comment of older builds, `"t.me/ivanchodev27"` ([ADR 0004](../adr/0004-adoption-by-order-comment.md)). Do not change it while a basket is open. |
