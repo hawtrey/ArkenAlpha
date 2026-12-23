@@ -35,11 +35,9 @@
 
 **[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
 **[Obter o ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
-**[Como funciona](#how-it-works)** &nbsp;·&nbsp;
-**[Resultados de simulação](#simulation-results)** &nbsp;·&nbsp;
-**[Configuração](#configuration)** &nbsp;·&nbsp;
-**[Ferramentas](#open-tools)** &nbsp;·&nbsp;
-**[Roteiro](#roadmap)**
+**[O cockpit](#the-cockpit)** &nbsp;·&nbsp;
+**[O que saber antes](#what-to-know-first)** &nbsp;·&nbsp;
+**[Documentação](#documentation)**
 
 </div>
 
@@ -105,7 +103,7 @@ o EA não inicia e informa isso no log de Experts. Termos de uso: [EULA.md](../.
 
 > [!WARNING]
 > **Comece numa conta demo.** O grid padrão não tem stop loss. Um movimento adverso prolongado pode esgotar a conta.
-> As saídas virtuais exigem que o EA continue rodando e recebendo ticks. [A validação com ticks reais está pendente](#status-and-validation).
+> As saídas virtuais exigem que o EA continue rodando e recebendo ticks. [A validação com ticks reais está pendente](DETAILS.pt-BR.md#status-and-validation).
 
 ### Perguntas antes de comprar
 
@@ -119,7 +117,7 @@ Qualquer corretora MetaTrader 5 que ofereça `BTCUSD` numa conta **hedging**. O 
 <details>
 <summary><b>Quanto capital eu preciso?</b></summary>
 
-Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Risk at L8`, a exposição real, antes da primeira operação. Comece numa conta demo.
+Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Risk at level 8`, a exposição real, antes da primeira operação. Comece numa conta demo.
 
 </details>
 
@@ -179,17 +177,21 @@ Sim. O Strategy Tester é sempre permitido, em qualquer conta e sem data final.
 
 </details>
 
+<a id="the-cockpit"></a>
+
 ## O cockpit
 
 <p align="center">
   <img src="../img/cockpit.png" alt="Cockpit do ArkenAlpha ao lado do gráfico BTCUSD M15" width="100%">
 </p>
 
-[Ver a versão vertical](../img/cockpit-vertical.png) · Os valores da conta demo estão ocultos.
+A interface real com uma cesta de exemplo. Os valores da conta estão ocultos. [Ver o painel sem ordens abertas](../img/cockpit-vertical.png)
 
 <details>
 <summary><b>Como ler o painel e as marcas do gráfico</b></summary>
 
+- **O que importa vem primeiro.** P&L flutuante, nível do grid e risco no nível 8 ficam no topo. Os dados da cesta só aparecem com ordens abertas.
+- **Nomes que não atrapalham.** O nome de cada zona ocupa o lugar que menos esconde, e as zonas antigas ficam mais fracas que a atual.
 - **Adapta-se a qualquer tela.** Tudo é desenhado em pixels lógicos e uma camada de escala os converte com o DPI que o
   terminal informa. O fator é verificado a cada segundo: ao arrastar o gráfico para outro monitor o cockpit é refeito.
 - **Risco num relance.** A moldura fica **laranja** acima de 5 % de drawdown ou um terço do grid, e **vermelha** acima de
@@ -211,126 +213,34 @@ Sim. O Strategy Tester é sempre permitido, em qualquer conta e sem data final.
 | Área | Detalhe |
 |---|---|
 | Entradas | Três famílias de sinais, uma ordem de prioridade |
-| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at L8` |
+| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at level 8` |
 | Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
 | Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
 | Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |
 | Pegada | Sem requisições HTTP nem DLL. O EA grava o instantâneo `gp_status.json` e o diário `gp_journal.sqlite` |
 
-<a id="how-it-works"></a>
+<a id="what-to-know-first"></a>
 
-## Como funciona
+## O que saber antes
 
-```mermaid
-flowchart LR
-    T([Tick]) --> S[Ler posições]
-    S --> B{Cesta aberta?}
-    B -- não --> F[Filtros: sessão, spread, lateral]
-    F --> G[Sinal: varredura, vela de reversão, pullback]
-    G --> O[Abrir primeira ordem]
-    B -- sim --> X{Checar saída}
-    X -- saída --> C[Fechar cesta]
-    X -- manter --> L{Passo atingido e filtros OK?}
-    C --> W([Aguardar])
-    L -- sim --> A[Adicionar nível: lote x multiplicador]
-    L -- não --> W
-    O --> W
-    A --> W
-```
+- **O grid padrão não tem stop loss.** Um movimento sustentado contra a cesta pode zerar a conta.
+- **As entradas não têm vantagem comprovada** sobre entradas aleatórias em simulação. O grid decide o resultado e o risco.
+- **Nunca foi validado no Strategy Tester com ticks reais.** O teste em tempo real acima é uma conta demo e cobre poucos dias.
 
-<details>
-<summary><b>Sinais, estrutura e grid em detalhe</b></summary>
+O cockpit mostra o risco antes da primeira operação. [O que foi medido e o que não foi](DETAILS.pt-BR.md#status-and-validation).
 
-- **Sinais, por prioridade:** varredura de liquidez; vela de reversão num fundo ou topo estrutural (pin bar, engolfo,
-  reversão de impulso, clímax de volume); pullback dentro da tendência.
-- **Estrutura:** um zig-zag ATR (1,5 ATR) sobre as últimas 400 velas fechadas dá tendência, perna, retração, fundo e topo.
-  Cada limite é um múltiplo do ATR ou do range médio.
-- **Grid:** o nível `n` usa `lote x multiplicador^n`, arredondado ao passo de lote da corretora. O espaçamento é
-  `passo x VolScale`, com `VolScale = sqrt(ATR atual / ATR médio de 500 velas)` limitado a 0,5-2. Take profit e trailing **não** são escalados.
-- **Saída:** um único breakeven ponderado por lote, take profit e trailing virtuais, fechando primeiro o maior lote.
-- **Recuperação:** reconstrói a cesta após reiniciar o terminal e **adota** as ordens do próprio EA se o número mágico
-  mudou (elas levam o comentário do EA).
+<a id="documentation"></a>
 
-</details>
+## Documentação
 
-<a id="simulation-results"></a>
-
-## Resultados de simulação
-
-Uma alavanca foi consistente em quatro anos de simulação: **fazer o passo do grid acompanhar a volatilidade**.
-
-<div align="center">
-<img src="../img/adaptive-step.png" alt="Drawdown máximo, passo fixo versus passo adaptativo, 2023 a 2026" width="80%">
-</div>
-
-Os sinais de entrada, por outro lado, **não mostraram vantagem estatisticamente significativa sobre entradas aleatórias**
-(915.000 combinações passaram num teste robusto tão frequentemente quanto suas gêmeas aleatórias). O risco é decidido pelo
-grid, por isso o projeto investe no grid, no cockpit e nos controles de risco em vez de em mais sinais.
-
-<a id="configuration"></a>
-
-## Configuração
-
-| Perfil | Passo | Multiplicador | Máx. ordens |
-|---|---|---|---|
-| Custom | seus inputs | seus inputs | seus inputs |
-| Conservative | 900 pips | 1,10 | 31 |
-| Aggressive | 400 pips | 1,27 | 31 |
-
-`Lot mode = Risk based` escolhe o maior lote inicial cuja perda fica dentro de `Risk percent` do saldo se a cesta chegar
-ao nível 8 e o preço andar mais um passo contra. Nunca fica abaixo do lote mínimo da corretora.
-
-Cada input, seu padrão e o que faz (em inglês): [docs/reference/inputs.md](../reference/inputs.md).
-
-## Escopo das posições
-
-- No símbolo do gráfico, o EA acompanha as posições com o seu número mágico, com mágico 0 (incluindo as manuais) e as de
-  outro mágico cujo comentário coincide com o contato do EA. Outros símbolos ficam de fora.
-- As saídas automáticas da cesta podem fechar **posições manuais** além das do robô.
-- **CLOSE ALL TRADES** tenta fechar todas as posições acompanhadas e cancelar as pendentes deste símbolo com o mágico do
-  EA ou mágico 0. Confira o terminal depois de clicar.
-
-<a id="status-and-validation"></a>
-
-## Estado e validação
-
-- Compila com **0 erros e 0 avisos**, e cada módulo também compila sozinho.
-- **Nunca validado no Strategy Tester do MetaTrader 5 com ticks reais.**
-- As simulações usam 2,08 milhões de velas M1 (2023-2026), ignoram swap e comissão e usam velas, não ticks.
-
-<a id="open-tools"></a>
-
-## Ferramentas abertas
-
-Tudo aqui tem licença MIT, roda **fora** do EA, lê seus logs ou arquivos locais e nunca muda como ele opera.
-
-| Ferramenta | O que faz |
+| Página | O que você encontra |
 |---|---|
-| [`tools/journal.py`](../../tools/journal.py) | Relatório de operações a partir do diário do EA ou dos logs de Experts |
-| [`tools/notifier.py`](../../tools/notifier.py) | Notificador do Telegram: cesta aberta e fechada, avisos. O EA continua sem chamadas de rede |
-| [`tools/market_feed.py`](../../tools/market_feed.py) | Fluxo de BTC, operações grandes e manchetes para o cockpit, de fontes públicas. Grava um arquivo local que o EA lê, apenas informativo |
-| [`tools/reconcile.py`](../../tools/reconcile.py) | Compara o resultado liquidado por posição de uma exportação de deals com o diário, só leitura |
-| [`tools/mtlog.py`](../../tools/mtlog.py) | Leitor de logs de Experts usado pelo diário e pelo notificador |
-
-Contribuições para as ferramentas e a documentação são bem-vindas: leia [CONTRIBUTING.md](../../CONTRIBUTING.md) e as
-[decisões de arquitetura](../adr/README.md).
-
-## Segurança
-
-O EA não importa DLL nem faz chamadas de rede, nem mesmo para a licença. Seus arquivos locais e o log de Experts guardam
-o estado da conta: mantenha-os locais e oculte os valores antes de compartilhar. Veja [SECURITY.md](../../SECURITY.md).
-
-<a id="roadmap"></a>
-
-## Roteiro
-
-| Prioridade | Trabalho |
-|---|---|
-| 1 | Conciliar o diário SQLite com o log de Experts numa cesta demo fechada |
-| 2 | Criar uma base no Strategy Tester com ticks reais num terminal demo isolado |
-| 3 | Verificar a fidelidade do simulador no mesmo período |
-| 4 | Testar os controles de margem: margem insuficiente, picos de spread, fechamentos interrompidos e reinícios |
-| 5 | Avaliar a robustez com parâmetros congelados em períodos não vistos, incluindo os períodos de perda |
+| [Como funciona](DETAILS.pt-BR.md#how-it-works) | Sinais, estrutura, grid e saídas |
+| [Estado e validação](DETAILS.pt-BR.md#status-and-validation) | Testes realizados e seus limites |
+| [Configuração](DETAILS.pt-BR.md#configuration) | Perfis, lote por risco e posições que o EA gerencia |
+| [Ferramentas abertas](DETAILS.pt-BR.md#open-tools) | Relatório de operações, notificador do Telegram, dados de mercado e mais |
+| [Roteiro](DETAILS.pt-BR.md#roadmap) | Próximos trabalhos |
+| [Todos os inputs (em inglês)](../reference/inputs.md) | Cada input, seu valor padrão e o que faz |
 
 ## Comunidade
 

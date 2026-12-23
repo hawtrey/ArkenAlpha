@@ -8,7 +8,7 @@ On BTCUSD, 1 pip = $1.00 of price. Inputs that break a rule are rejected at star
 
 | Input | Label | Default | What it does |
 |---|---|---|---|
-| `InpProfile` | Profile | `GP_PROFILE_CUSTOM` | Custom uses the step, multiplier and max orders below. Conservative and Aggressive replace them (see the README). |
+| `InpProfile` | Profile | `GP_PROFILE_CUSTOM` | Custom uses the step, multiplier and max orders below. Conservative and Aggressive replace them (see [Configuration](../configuration.md)). |
 | `InpLotMode` | Lot mode | `GP_LOT_FIXED` | Fixed uses the start lot. Risk based sizes the start lot from the risk percent. |
 | `InpLot` | Start lot | `0.10` | Lot of the first order of a basket when lot mode is Fixed. |
 | `InpRiskPct` | Risk percent | `10.0` | Risk based mode: largest start lot whose loss stays inside this share of the balance at level 8 plus one more step. Never below the broker minimum lot. |
