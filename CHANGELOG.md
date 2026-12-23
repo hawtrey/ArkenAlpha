@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+## 3.12 - 2026-12-23
+
 ### Added
 - Market zones on the chart: H1 ranges with value area and volume profile, named only after a confirmed break, plus trend lines and the size of the move that followed.
 - Previous day high and low, day open, EMA 400 / 800 pair, current price on the scale and a break-even band.
@@ -14,6 +16,9 @@ All notable changes to this project are documented here.
 - The order comment is no longer an input: it is fixed in the build, so an open basket cannot be orphaned by changing it.
 - A liquidity sweep against the EMA 400 / 800 trend is traded with the trend. No entry is skipped.
 - Cockpit images rebuilt with the ArkenAlpha name and the new chart. Amounts stay masked.
+
+### Fixed
+- Chart lines keep their colour when a new zone is drawn over them.
 
 ## 3.11 - 2026-12-22
 
