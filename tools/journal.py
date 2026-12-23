@@ -4,6 +4,7 @@
     python tools/journal.py ingest            rebuild journal.db from every daily log
     python tools/journal.py report            print the performance report
     python tools/journal.py report --md out.md
+    python tools/journal.py report --html week.html --days 7     one page to read or send, --percent leaves the money out
 """
 from __future__ import annotations
 
@@ -12,13 +13,16 @@ import re
 import sqlite3
 import sys
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import journal_html  # noqa: E402
 from mtlog import find_logs_dir, iter_events  # noqa: E402
 
+EA_JOURNAL = "gp_journal.sqlite"
 TAGS = {"SIGNAL", "FILL", "GRID", "EXIT", "CLOSE", "ADOPT", "BASKET"}
 FILL_RE = re.compile(r"(BUY|SELL)\s+([\d.]+)\s+@\s+([\d.]+)")
 EXIT_RE = re.compile(r"^(.*?)\s+\|.*?\|\s+(\d+)\s+orders?\s+([\d.]+)\s+lots\s+\|\s+net\s+([+-][\d.]+)\s+\w+\s+\|\s+equity\s+([\d.]+)")
@@ -109,10 +113,13 @@ def ingest(logs_dir: Path, db: Path) -> int:
         con.close()
         raise ValueError("Refusing to overwrite an EA or unknown journal. Choose a separate log database.")
     con.execute("DELETE FROM baskets")
-    rows = []
-    for i, b in enumerate(baskets, 1):
-        hours = (b.closed - b.opened).total_seconds() / 3600 if b.closed and b.opened else 0.0
-        rows.append((i, b.opened.isoformat(timespec="seconds"), b.closed.isoformat(timespec="seconds"), b.side, b.signal, b.first_lot,
+    rows: list[tuple] = []
+    for b in baskets:
+        if b.closed is None:
+            continue
+        opened = b.opened or b.closed                  # the log may start in the middle of a basket
+        hours = (b.closed - opened).total_seconds() / 3600
+        rows.append((len(rows) + 1, opened.isoformat(timespec="seconds"), b.closed.isoformat(timespec="seconds"), b.side, b.signal, b.first_lot,
                      b.entry, b.levels, b.orders, b.lots, b.exit_reason, b.net, b.equity_after, int(b.adopted), round(hours, 2)))
     con.executemany("INSERT INTO baskets VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
     con.commit()
@@ -120,18 +127,27 @@ def ingest(logs_dir: Path, db: Path) -> int:
     return len(rows)
 
 
-def summarize(rows: list[sqlite3.Row], key: str) -> list[tuple]:
+def summarize(rows: Sequence[sqlite3.Row], key: str) -> list[tuple]:
     groups: dict = defaultdict(list)
     for r in rows:
         groups[r[key]].append(r["net"])
     return sorted(((k, len(v), sum(1 for x in v if x > 0) / len(v) * 100, sum(v), sum(v) / len(v)) for k, v in groups.items()), key=lambda t: -t[1])
 
 
-def report(db: Path) -> str:
+def closed_baskets(db: Path, days: int = 0) -> list[sqlite3.Row]:
+    """Closed baskets, oldest first; days limits them to that many before the last close."""
     con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     rows = con.execute("SELECT * FROM baskets WHERE closed IS NOT NULL AND closed != '' ORDER BY closed").fetchall()
     con.close()
+    if days and rows:
+        since = (datetime.fromisoformat(rows[-1]["closed"]) - timedelta(days=days)).isoformat()
+        rows = [r for r in rows if r["closed"] >= since]
+    return rows
+
+
+def report(db: Path, days: int = 0) -> str:
+    rows = closed_baskets(db, days)
     if not rows:
         return "No closed baskets found in the logs."
     has_settlement = "net_settled" in rows[0].keys()
@@ -167,19 +183,39 @@ def report(db: Path) -> str:
     return "\n".join(out) + "\n"
 
 
+def stale(db: Path, logs: Path) -> bool:
+    """A log database older than the newest log. The journal of the EA is never rebuilt."""
+    if not db.exists():
+        return True
+    if db.name == EA_JOURNAL:
+        return False
+    return any(p.stat().st_mtime > db.stat().st_mtime for p in logs.glob("*.log"))
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("command", choices=["ingest", "report"])
     p.add_argument("--logs", type=Path, default=find_logs_dir())
     p.add_argument("--db", type=Path, default=Path("journal.db"))
     p.add_argument("--md", type=Path, help="write the report to a Markdown file")
+    p.add_argument("--html", type=Path, help="write the report as one HTML page")
+    p.add_argument("--days", type=int, default=0, help="only the last N days")
+    p.add_argument("--percent", action="store_true", help="HTML only: percent of the starting equity, no money")
     a = p.parse_args()
     if a.command == "ingest":
         print(f"{ingest(a.logs, a.db)} baskets written to {a.db}")
         return 0
-    if not a.db.exists():
+    if stale(a.db, a.logs):
         ingest(a.logs, a.db)
-    text = report(a.db)
+    if a.html:
+        rows = closed_baskets(a.db, a.days)
+        if not rows:
+            print("No closed baskets found.")
+            return 1
+        a.html.write_text(journal_html.render(rows, summarize, a.percent), encoding="utf-8")
+        print(f"report written to {a.html}")
+        return 0
+    text = report(a.db, a.days)
     if a.md:
         a.md.write_text(text, encoding="utf-8")
         print(f"report written to {a.md}")

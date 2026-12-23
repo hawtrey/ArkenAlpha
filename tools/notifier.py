@@ -54,7 +54,7 @@ class Formatter:
             if not m:
                 return "Basket closed: " + ev.text
             icon = "+" if float(m.group(4)) >= 0 else "-"
-            return f"Basket closed ({icon}) {m.group(4)} {m.group(5)} | {m.group(1)} | {m.group(2)} orders, {m.group(3)} lots | equity {m.group(6)}"
+            return f"Basket closed ({icon}) {m.group(4)} {m.group(5)} | {m.group(1)} | {m.group(2)} order{"" if m.group(2) == "1" else "s"}, {m.group(3)} lots | equity {m.group(6)}"
         if ev.tag == "NEWS" and "in 15 min" not in ev.text and "released" not in ev.text and "next:" in ev.text:
             return None
         if ev.tag in {"WARN", "HALT", "STOP", "ADOPT", "REJECT", "FAIL", "RESUME", "NEWS"}:
@@ -78,8 +78,11 @@ def newest_log(logs: Path) -> Path | None:
 def replay(logs: Path, n: int) -> list[str]:
     fmt, out = Formatter(), []
     for path in sorted(p for p in logs.glob("*.log") if day_of(p))[-3:]:
+        day = day_of(path)
+        if day is None:
+            continue
         for line in read_text(path).splitlines():
-            ev = parse_line(line, day_of(path))
+            ev = parse_line(line, day)
             if ev and ev.tag in INTERESTING and (m := fmt.format(ev)):
                 out.append(f"{ev.ts:%m-%d %H:%M} {m}")
     return out[-n:]
@@ -93,14 +96,15 @@ def follow(logs: Path, dry: bool, interval: float) -> None:
     print("following", logs, "(dry run)" if dry else "")
     while True:
         path = newest_log(logs)
-        if path is None:
+        day = day_of(path) if path else None
+        if path is None or day is None:
             time.sleep(interval)
             continue
         lines = read_text(path).splitlines()
         if path != current:
             current, seen = path, len(lines)          # start at the end of a new file: no backlog flood
         for line in lines[seen:]:
-            ev = parse_line(line, day_of(path))
+            ev = parse_line(line, day)
             if ev and ev.tag in INTERESTING and (msg := fmt.format(ev)):
                 text = f"ArkenAlpha | {msg}"
                 print(datetime.now().strftime("%H:%M:%S"), text)

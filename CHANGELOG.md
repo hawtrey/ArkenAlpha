@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## Unreleased
 
 ### Added
+- `journal.py report --html`: the report as one page to read or send, `--days` for a period, `--percent` without money.
 - [Getting started](docs/getting-started.md) and [Troubleshooting](docs/troubleshooting.md).
 - `Waiting for` in the cockpit names what holds back a new basket. The state turns red when algo trading is off or the terminal is offline.
 - CLOSE ALL TRADES asks for a second click, and the button shows how many trades it closes.
