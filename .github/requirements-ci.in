@@ -1,4 +1,4 @@
-coverage==7.13.0
+coverage==7.18.0
 ruff
 yamllint
 zizmor==1.33.1
