@@ -27,6 +27,13 @@ class FeedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mf.parse_feed("WORLD", b'<!DOCTYPE x [<!ENTITY a "b">]><rss/>', NOW)
 
+    def test_headlines_that_name_no_event_are_left_out(self):
+        for title in ("Here's what happened in crypto today", "The Year in Bitcoin 2026: War and Threats", "Bitcoin price prediction for 2027",
+                      "From Screen Price to Wallet: How a Tokenized Crypto Swap Works"):
+            self.assertFalse(mf.relevant("CRYPTO", title), title)
+        for title in ("Bitcoin trades near $47K as US inflation fuels rate hike expectations", "Exchange hacked for $90M in Bitcoin"):
+            self.assertTrue(mf.relevant("CRYPTO", title), title)
+
     def test_news_newest_first_without_repeats(self):
         got = mf.pick_news([(1, "A", "Same"), (3, "B", "New"), (2, "A", "Same")])
         self.assertEqual(got, [(3, "B", "New"), (2, "A", "Same")])

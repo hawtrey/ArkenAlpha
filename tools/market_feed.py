@@ -50,6 +50,11 @@ MACRO = re.compile(r"\b(fed|federal reserve|fomc|powell|interest rates?|rate (cu
                    r"dollar|stocks?|markets?|oil|opec|central banks?|ecb|war|invasion|missiles?|airstrikes?|ceasefire|nuclear|default|shutdown)\b", re.I)
 
 
+# digests, explainers and lists: words that name no event
+FILLER = re.compile(r"\b(here's what|what happened|(year|month|week|day) in|in review|round-?up|recap|newsletter|podcast|price predictions?|explained|"
+                    r"explainer|how (a|to)|what (is|are)|(top|best) \d+|opinion|sponsored)\b", re.I)
+
+
 def fetch(url: str) -> bytes:
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=15) as r:
         return r.read(MAX_BYTES)
@@ -63,6 +68,8 @@ def clean(text: str) -> str:
 
 
 def relevant(tag: str, title: str) -> bool:
+    if FILLER.search(title):
+        return False
     if tag == "CRYPTO":
         return bool(BTC.search(title) or MACRO.search(title))
     if tag == "FED":
@@ -184,7 +191,8 @@ def main() -> int:
     if held is None and not (a.once or a.dry_run):
         print("market feed already running", file=sys.stderr)
         return 0
-    whales, news, news_at = Whales(), [], 0.0
+    whales, news_at = Whales(), 0.0
+    news: list = []
     while True:
         now, f1, f4, w = time.time(), None, None, None
         try:

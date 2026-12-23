@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## Unreleased
 
 ### Added
+- `HEADLINES` box in the cockpit: crypto and world headlines, whole, with source and age. The market feed leaves out digests and explainers.
 - `journal.py report --html`: the report as one page to read or send, `--days` for a period, `--percent` without money.
 - [Getting started](docs/getting-started.md) and [Troubleshooting](docs/troubleshooting.md).
 - `Waiting for` in the cockpit names what holds back a new basket. The state turns red when algo trading is off or the terminal is offline.
