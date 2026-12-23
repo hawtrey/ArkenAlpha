@@ -287,7 +287,7 @@ which is why the project invests in the grid, the cockpit and the risk controls 
 | 6 Signal | sweep window and thresholds in multiples of the average range |
 | 7 Filters | max spread 50, sideways filter on |
 | 8 Schedule | 24 h, weekends on |
-| 9 Execution | magic 101111, slippage 10 points, push alerts on, order comment |
+| 9 Execution | magic 101111, slippage 10 points, push alerts on |
 
 | Profile | Step | Multiplier | Max orders |
 |---|---|---|---|
