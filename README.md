@@ -15,7 +15,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
-[![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](#how-it-works)
+[![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](docs/how-it-works.md)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](EULA.md)
 [![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](LICENSE)
@@ -36,11 +36,9 @@
 
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
-**[How it works](#how-it-works)** &nbsp;·&nbsp;
-**[Simulation results](#simulation-results)** &nbsp;·&nbsp;
-**[Configuration](#configuration)** &nbsp;·&nbsp;
-**[Tools](#open-tools)** &nbsp;·&nbsp;
-**[Roadmap](#roadmap)**
+**[The cockpit](#the-cockpit)** &nbsp;·&nbsp;
+**[What to know first](#what-to-know-first)** &nbsp;·&nbsp;
+**[Documentation](#documentation)**
 
 </div>
 
@@ -99,7 +97,7 @@ the EA refuses to start and says so in the Experts log. Terms of use: [EULA.md](
 
 > [!WARNING]
 > **Use a demo account first.** The default grid has no stop loss. A sustained adverse move can exhaust the account.
-> Virtual exits require the EA to keep running and receiving ticks. [Real-tick validation is pending](#status-and-validation).
+> Virtual exits require the EA to keep running and receiving ticks. [Real-tick validation is pending](docs/validation.md).
 
 ### Questions before you buy
 
@@ -113,7 +111,7 @@ Any MetaTrader 5 broker that offers `BTCUSD` on a **hedging** account. The EA ch
 <details>
 <summary><b>How much capital do I need?</b></summary>
 
-There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Risk at L8`, the real exposure, before the first trade. Start on a demo account.
+There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Risk at level 8`, the real exposure, before the first trade. Start on a demo account.
 
 </details>
 
@@ -179,11 +177,13 @@ Yes. The Strategy Tester is always allowed, on any account and with no end date.
   <img src="docs/img/cockpit.png" alt="ArkenAlpha cockpit beside the BTCUSD M15 chart" width="100%">
 </p>
 
-[Open the portrait view](docs/img/cockpit-vertical.png) · Demo account amounts are masked.
+The real interface with an example basket. Account amounts are masked. [See the panel with no orders open](docs/img/cockpit-vertical.png)
 
 <details>
 <summary><b>Read the dashboard and chart overlays</b></summary>
 
+- **What matters comes first.** Floating P&L, grid level and the risk at level 8 sit on top. Basket figures appear only while orders are open.
+- **Names that stay out of the way.** Zone names take the spot that hides the least, and older zones are fainter than the current one.
 - **Scales to any screen.** All drawing is in logical pixels and a scale layer converts them using the DPI the terminal
   reports. The factor is re-checked every second, so dragging the chart to another monitor rebuilds the cockpit.
 - **Risk at a glance.** The frame turns **orange** above 5 percent drawdown or one third of the grid, and **red** above
@@ -205,165 +205,31 @@ Yes. The Strategy Tester is always allowed, on any account and with no end date.
 | Area | Detail |
 |---|---|
 | Entries | Three signal families, one priority order |
-| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at L8` |
+| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at level 8` |
 | Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
 | Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
 | Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
 | Footprint | No direct HTTP requests or DLL imports. The EA writes the `gp_status.json` snapshot and the `gp_journal.sqlite` trade journal |
 
-## How it works
+## What to know first
 
-```mermaid
-flowchart LR
-    T([Tick]) --> S[Scan positions]
-    S --> B{Basket open?}
-    B -- no --> F[Filters: session, spread, sideways]
-    F --> G[Signal: sweep, reversal candle, pullback]
-    G --> O[Open first order]
-    B -- yes --> X{Exit check}
-    X -- exit triggered --> C[Close basket]
-    X -- hold --> L{Grid step reached and filters pass?}
-    C --> W([Wait])
-    L -- yes --> A[Add level: lot x multiplier]
-    L -- no --> W
-    O --> W
-    A --> W
-```
+- **The default grid has no stop loss.** A sustained move against the basket can empty the account.
+- **The entries have no proven edge** over random ones in simulation. The grid decides the result and the risk.
+- **It has never been validated in the Strategy Tester with real ticks.** The forward test above is a demo account and covers a few days.
 
-```mermaid
-stateDiagram-v2
-    [*] --> Scanning
-    Scanning --> Open: signal passes the filters
-    Open --> Open: price moves one step, add a level
-    Open --> Trailing: profit above breakeven by the start distance
-    Trailing --> Closed: price falls back by the gap
-    Open --> Closed: virtual take profit, daily or floating target, equity stop
-    Closed --> Scanning: flat, state reset
-    note right of Open
-        One basket, one breakeven,
-        no stop loss
-    end note
-```
+The cockpit shows the risk before the first trade. [What has been measured and what has not](docs/validation.md).
 
-<details>
-<summary><b>Signals, structure and grid in detail</b></summary>
+## Documentation
 
-- **Signals, in priority order:** liquidity sweep; reversal candle at a structural floor or ceiling (pin bar, engulfing,
-  impulse reversal, volume climax); pullback inside the trend.
-- **Structure:** an ATR zig-zag (1.5 ATR) over the last 400 closed bars gives trend, leg, retracement, floor and ceiling.
-  Every threshold is a multiple of ATR or of the average range.
-- **Grid:** level `n` uses `lot x multiplier^n`, floored to the broker lot step. Spacing is `step x VolScale`, with
-  `VolScale = sqrt(ATR now / mean ATR of 500 bars)` clamped to 0.5-2. Take profit and trailing are **not** scaled.
-- **Exit:** one lot-weighted breakeven for the basket, a virtual take profit and trailing stop, closed biggest lot first.
-- **Recovery:** rebuilds the basket after a terminal restart and **adopts** the EA's own orders if the magic number
-  changed (they carry the EA comment).
-
-</details>
-
-## Simulation results
-
-One lever was consistent across four years of simulation: **making the grid step follow volatility**.
-
-<div align="center">
-<img src="docs/img/adaptive-step.png" alt="Maximum drawdown, fixed step versus adaptive step, 2023 to 2026" width="80%">
-</div>
-
-The entry signals, on the other hand, **showed no statistically significant edge over random entries**
-(915,000 parameter combinations passed a robust test about as often as random twins). Risk is decided by the grid,
-which is why the project invests in the grid, the cockpit and the risk controls rather than in more signals.
-
-## Configuration
-
-<details>
-<summary><b>Inputs and defaults</b></summary>
-
-| Group | Defaults |
+| Page | What you find there |
 |---|---|
-| 1 Grid | profile custom, lot mode fixed, start lot 0.10, risk percent 10, multiplier 1.21, step 500 pips, max 31 orders |
-| 2 Take profit | basket TP 15000 pips, stealth on |
-| 3 Trailing | on, start 100 pips, gap 80 pips |
-| 4 Targets | daily and floating targets off |
-| 5 Risk | equity stop off (20 percent) |
-| 6 Signal | sweep window and thresholds in multiples of the average range |
-| 7 Filters | max spread 50, sideways filter on |
-| 8 Schedule | 24 h, weekends on |
-| 9 Execution | magic 101111, slippage 10 points, push alerts on |
-
-| Profile | Step | Multiplier | Max orders |
-|---|---|---|---|
-| Custom | your inputs | your inputs | your inputs |
-| Conservative | 900 pips | 1.10 | 31 |
-| Aggressive | 400 pips | 1.27 | 31 |
-
-`Lot mode = Risk based` picks the largest start lot whose loss stays inside `Risk percent` of the balance if the basket
-reaches level 8 and price then moves one more step against it. It never goes below the broker minimum lot, so on small
-accounts the `Risk at L8` row shows the real exposure of the minimum lot.
-
-> [!NOTE]
-> In simulation the profiles are **not** monotonic in risk. Capping the order count (12-15) or widening the step made
-> the worst year (2024) *worse*, because a stuck basket with no stop loss cannot average.
-
-</details>
-
-Every input, its default and what it does: [docs/reference/inputs.md](docs/reference/inputs.md).
-
-## Position scope
-
-- On the chart symbol, the EA tracks positions with its magic number, magic 0 (including manual positions)
-  and positions with another magic number whose comment matches the EA contact. Matching comments can cause
-  positions from another EA to be adopted. Other symbols are excluded.
-- Manual positions affect basket metrics and daily results. Automatic basket exits can close **manual positions**
-  as well as bot positions. Broker-side TP adjustments apply only to positions classified as bot positions.
-- The trade journal (`MQL5/Files/gp_journal.sqlite`) and `tools/reconcile.py` keep only bot and adopted positions:
-  a manual position can be managed with a basket yet never appears in that basket's journal row or settlement.
-- **CLOSE ALL TRADES** attempts to close all tracked positions and cancel pending orders on this symbol with
-  the EA magic number or magic 0. Check remaining positions and orders in the terminal after pressing it.
-
-## Status and validation
-
-- Compiles with **0 errors and 0 warnings**, and every module also compiles on its own.
-- **Never validated in the MetaTrader 5 Strategy Tester with real ticks.**
-- Simulations use 2.08 million M1 bars (2023-2026), ignore swap and commission and use bars, not ticks.
-- Entry signals show no proven edge. See [Simulation results](#simulation-results).
-
-## Open tools
-
-Everything here is MIT licensed, runs **outside** the EA, reads its logs or local files and never changes trading
-behaviour. Python 3.12, standard library only.
-
-| Tool | What it does |
-|---|---|
-| [`tools/journal.py`](tools/journal.py) | Prints the trade report from the EA journal or builds it from the Experts logs; reports by entry signal, exit reason, grid depth and side |
-| [`tools/notifier.py`](tools/notifier.py) | Telegram notifier: basket opened and closed, warnings. Runs beside the terminal, so the EA keeps making no network calls |
-| [`tools/market_feed.py`](tools/market_feed.py) | BTC flow, large trades and headlines for the cockpit, from public sources. Writes one local file the EA reads, display only |
-| [`tools/reconcile.py`](tools/reconcile.py) | Compares the settled result per position from a deal export with the journal estimate, read-only |
-| [`tools/mtlog.py`](tools/mtlog.py) | Experts log reader shared by the journal and the notifier |
-
-```bash
-python tools/journal.py report                 # trade report
-python tools/notifier.py --dry-run             # print what would be sent
-python tools/market_feed.py --dry-run          # print the market feed once
-python -m unittest discover -s tests           # tests
-```
-
-Pull requests to the tools and the docs are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md). The reasons behind
-the fixed rules (no network, journal, order comment) are recorded as [architecture decisions](docs/adr/README.md).
-
-## Security
-
-The EA uses the terminal for calendar data and optional push alerts. It imports no DLLs and makes no network call,
-the licence check included. Its local files (`gp_status.json`, `gp_journal.sqlite`) and the Experts log hold account
-state: keep them local and mask amounts before sharing. See [SECURITY.md](SECURITY.md).
-
-## Roadmap
-
-| Priority | Work | Acceptance criteria |
-|---|---|---|
-| 1 | Reconcile the SQLite journal | Compare a closed demo basket with the Experts log. Match order count, exit reason and net result. Keep raw account data local. |
-| 2 | Establish an MT5 baseline | Run the Strategy Tester on an isolated demo terminal with real ticks. Record commit, terminal build, symbol specification, dates, costs and tick coverage. |
-| 3 | Check simulator fidelity | Replay the same period. Compare entry times, grid depth, exits and peak drawdown. Explain differences before tuning. |
-| 4 | Test margin controls | Test insufficient margin, spread spikes, interrupted closes and restarts. Verify exits remain available when new orders are blocked. |
-| 5 | Evaluate robustness | Freeze parameters before testing unseen periods. Compare fixed and adaptive spacing after costs and publish aggregate results including losing periods. |
+| [How it works](docs/how-it-works.md) | The tick pipeline, signals, structure, grid and exits |
+| [Configuration](docs/configuration.md) | Defaults, profiles, risk based lot and which positions the EA manages |
+| [Inputs reference](docs/reference/inputs.md) | Every input with its default and what it does |
+| [Validation](docs/validation.md) | Simulation results, limits and roadmap |
+| [Open tools](docs/tools.md) | Trade report, Telegram notifier, market feed and more, MIT licensed |
+| [Security](SECURITY.md) | What the EA writes and how to report a problem |
+| [Changelog](CHANGELOG.md) | Every version |
 
 ## Community
 

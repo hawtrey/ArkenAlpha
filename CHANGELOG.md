@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Changed
+- Shorter cockpit: the risk at level 8 sits under the headline with its own bar, basket figures appear only while orders are open, and the header shows version, symbol and timeframe.
+- Zone names take the spot that hides the least and older zones are fainter. News waits read `6d 19h`.
+- The main page is shorter: technical detail moved to its own pages, in all five languages. The risk notes now have their own section.
+
 ## 3.12 - 2026-12-23
 
 ### Added
