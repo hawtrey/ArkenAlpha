@@ -76,7 +76,7 @@ connection, no activation server and no DLL.
 
 1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number (one account per licence), plus the acceptance line from the [EULA](EULA.md). No refunds.
 2. Pay through Wise (card, bank transfer or Wise balance, from any country) and you receive `ArkenAlpha.ex5` built for that account.
-3. Copy it into your terminal's `MQL5/Experts/` folder, attach **ArkenAlpha** to a BTCUSD chart and allow algo trading.
+3. Copy it into your terminal's `MQL5/Experts/` folder, attach **ArkenAlpha** to a BTCUSD chart and allow algo trading. Step by step in [Getting started](docs/getting-started.md).
 
 Example first message:
 
@@ -195,6 +195,8 @@ The real interface with an example basket. Account amounts are masked. [See the 
 - **Context.** Previous day high and low, day open, the EMA 400 / 800 trend pair, and a band from break-even to the price.
 - **Optional market feed.** BTC taker flow, large trades and headlines, collected by [`tools/market_feed.py`](tools/market_feed.py) outside the EA.
 - **Floating P&L sparkline** and a **last-baskets strip** with a running total.
+- **It says why it waits.** `Waiting for` names the filter that holds back a new basket, and the state turns red when algo trading is off or the terminal is offline.
+- **CLOSE ALL needs two clicks**, so a slip does not close a basket.
 - **Candle countdown**, **USD high-impact news** box, fold on header click (remembered across restarts).
 - **Licence row** with the plan and the days left.
 
@@ -223,6 +225,8 @@ The cockpit shows the risk before the first trade. [What has been measured and w
 
 | Page | What you find there |
 |---|---|
+| [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, updates |
+| [Troubleshooting](docs/troubleshooting.md) | What each message means and what to do |
 | [How it works](docs/how-it-works.md) | The tick pipeline, signals, structure, grid and exits |
 | [Configuration](docs/configuration.md) | Defaults, profiles, risk based lot and which positions the EA manages |
 | [Inputs reference](docs/reference/inputs.md) | Every input with its default and what it does |

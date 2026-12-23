@@ -4,7 +4,15 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Added
+- [Getting started](docs/getting-started.md) and [Troubleshooting](docs/troubleshooting.md).
+- `Waiting for` in the cockpit names what holds back a new basket. The state turns red when algo trading is off or the terminal is offline.
+- CLOSE ALL TRADES asks for a second click, and the button shows how many trades it closes.
+- Name and time of each USD event beside its line on the chart.
+
 ### Changed
+- Money with thousands separators, days left beside the licence, and a green that stands apart from the red for colour-blind users.
+- New icon that stays legible at small sizes and a new cover image.
 - Shorter cockpit: the risk at level 8 sits under the headline with its own bar, basket figures appear only while orders are open, and the header shows version, symbol and timeframe.
 - Zone names take the spot that hides the least and older zones are fainter. News waits read `6d 19h`.
 - The main page is shorter: technical detail moved to its own pages, in all five languages. The risk notes now have their own section.

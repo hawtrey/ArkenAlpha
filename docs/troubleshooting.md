@@ -1,0 +1,65 @@
+# Troubleshooting
+
+Start with the cockpit: the state at the top right and the `Waiting for` row name the reason in most cases.
+The details are in *Toolbox > Experts*, one line per event, with a tag in brackets.
+
+## The EA does not start
+
+| Line in the log | Cause | What to do |
+|---|---|---|
+| `[HALT] ... is not BTCUSD` | Wrong chart | Attach it to a `BTCUSD` chart |
+| `[HALT] account ... is not licensed for this build` | The build belongs to another account | Log in to the licensed account, or ask for a new build on [Telegram](https://t.me/arkenmq5) |
+| `[HALT] netting account, the grid needs a hedging account` | Account type | Open a hedging account with your broker |
+| `[CONFIG] ...` then `[HALT] invalid inputs` | An input is out of range | The `[CONFIG]` line names the input, the range and the value |
+
+## It runs but opens nothing
+
+| `Waiting for` | Meaning | What to do |
+|---|---|---|
+| `signal` | Everything is ready | Nothing. It can take hours |
+| `Algo Trading button` | Algo trading is off in the terminal | Press **Algo Trading** in the toolbar |
+| `Allow Algo Trading option` | Off for this EA | **F7**, *Common*, tick *Allow Algo Trading* |
+| `broker permission` | The account may not trade, or not with an EA | Ask your broker. An investor password also causes it |
+| `connection` | The terminal is offline | Check the internet and the bottom right corner of the terminal |
+| `valid licence` | The plan ended | Renew on [Telegram](https://t.me/arkenmq5). An open basket is still managed |
+| `session to open` | Outside your hours | `Start hour`, `End hour`, `Trade Friday`, `Trade weekend` |
+| `daily range` | Price is too close to the daily open, or too far | `Min pips from daily open`, `Max pips from daily open` |
+| `lower spread` | Spread above the limit | Wait, or raise `Max spread pips` |
+| `market to move` | The sideways filter sees a flat market | Wait, or turn `Sideways filter on` off |
+
+## Orders and exits
+
+| What you see | Cause |
+|---|---|
+| Orders without TP or SL in the terminal | Stealth mode. The EA closes the basket itself, so it must keep running |
+| `[ADOPT]` | Its own orders under another magic number were found and are managed again |
+| `[RESUME]` | It started with an open basket and took over |
+| `[REJECT] ... free margin after trade` | Not enough margin for the next level. The order was not sent |
+| `[RETRY]`, `[FAIL]` | The broker refused the order. The line gives the reason |
+| `[CLOSE] ... left, retry next tick` | Some orders are still open. It tries again by itself |
+| Your manual orders were closed too | Manual orders on `BTCUSD` belong to the basket. See [Configuration](configuration.md#position-scope) |
+
+`CLOSE ALL TRADES` needs two clicks. The first one arms it for five seconds.
+
+## The chart
+
+| What you see | What to do |
+|---|---|
+| Panel too large or too small | It follows the screen scaling of Windows. A chart that is too low gets a shorter panel |
+| Panel folded | Click its header |
+| `feed off` in the BTC rows | Optional. Start [`tools/market_feed.py`](../tools/market_feed.py) beside the terminal |
+| `NEWS no data` | The terminal is still loading its economic calendar. It retries every two minutes |
+| An old version in the header | Remove the EA from the chart and attach it again |
+
+## No messages on the phone
+
+`[PUSH] disabled: set your MetaQuotes ID` means the ID is missing. Set it as in [Getting started](getting-started.md#alerts-on-your-phone),
+then attach the EA again.
+
+## Ask for help
+
+Send the version, the build of the terminal and the lines around the problem. **Remove account numbers and amounts.**
+[Telegram](https://t.me/arkenmq5) for licences, [issues](https://github.com/hawtrey/ArkenAlpha/issues/new/choose) for bugs,
+[discussions](https://github.com/hawtrey/ArkenAlpha/discussions) for questions.
+
+[Back to the main page](../README.md)

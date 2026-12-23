@@ -203,6 +203,8 @@ A interface real com uma cesta de exemplo. Os valores da conta estão ocultos. [
 - **Contexto.** Máxima e mínima do dia anterior, abertura do dia, as EMA 400 / 800 e uma faixa entre o ponto de equilíbrio e o preço.
 - **Dados de mercado opcionais.** Fluxo de BTC, operações grandes e manchetes, coletados por [`tools/market_feed.py`](../../tools/market_feed.py) fora do EA.
 - **Sparkline do P&L flutuante** e uma **faixa das últimas cestas** com o total acumulado.
+- **Diz por que espera.** `Waiting for` indica o filtro que segura a próxima cesta, e o estado fica vermelho se o algo trading estiver desligado ou sem conexão.
+- **CLOSE ALL pede dois cliques**, para que um clique por engano não feche a cesta.
 - **Contagem regressiva da vela**, caixa de **notícias USD de alto impacto**, recolher ao clicar no cabeçalho (lembrado).
 - **Linha de licença** com o plano e os dias restantes.
 
@@ -235,6 +237,8 @@ O cockpit mostra o risco antes da primeira operação. [O que foi medido e o que
 
 | Página | O que você encontra |
 |---|---|
+| [Primeiros passos (em inglês)](../getting-started.md) | Instalação, primeiras verificações, tamanho e alertas no celular |
+| [Solução de problemas (em inglês)](../troubleshooting.md) | O que cada mensagem significa e o que fazer |
 | [Como funciona](DETAILS.pt-BR.md#how-it-works) | Sinais, estrutura, grid e saídas |
 | [Estado e validação](DETAILS.pt-BR.md#status-and-validation) | Testes realizados e seus limites |
 | [Configuração](DETAILS.pt-BR.md#configuration) | Perfis, lote por risco e posições que o EA gerencia |
