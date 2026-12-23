@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## Unreleased
 
+### Added
+- Market zones on the chart: H1 ranges with value area and volume profile, named only after a confirmed break, plus trend lines and the size of the move that followed.
+- Previous day high and low, day open, EMA 400 / 800 pair, current price on the scale and a break-even band.
+- Cockpit headline with the floating P&L and the grid level, a compact panel for low charts, H4 / D1 state.
+- `tools/market_feed.py`: optional BTC flow, large trades and headlines, collected outside the EA. The EA only reads the local file.
+
+### Changed
+- A liquidity sweep against the EMA 400 / 800 trend is traded with the trend. No entry is skipped.
+- Cockpit images rebuilt with the ArkenAlpha name and the new chart. Amounts stay masked.
+
 ## 3.11 - 2026-12-22
 
 ### Added

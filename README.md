@@ -25,14 +25,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1,016 EUR</h2><sub>net profit, closed baskets</sub></td>
-<td align="center" width="25%"><h2>+14.2%</h2><sub>account growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>26 / 26</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>+1,312 EUR</h2><sub>net profit, closed baskets</sub></td>
+<td align="center" width="25%"><h2>+18.3%</h2><sub>account growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>29 / 29</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 22 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, updated 23 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -61,7 +61,7 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 22 December 2026: 26 baskets closed, all in profit, plus 14.2 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 23 December 2026: 29 baskets closed, all in profit, plus 18.3 percent" width="100%">
 </div>
 
 <sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>
@@ -190,6 +190,10 @@ Yes. The Strategy Tester is always allowed, on any account and with no end date.
   10 percent or two thirds. Bars show drawdown and grid depth.
 - **Chart overlays.** Major swing levels with HH/HL/LH/LL pills, the entry mark with its reason, BE / TP / TRAIL pills,
   the next three grid levels with their lot, and the level where the trailing stop arms.
+- **Market zones.** H1 ranges with their value area and volume profile (tick volume). A range is drawn faintly while it forms and
+  gets the name ACCUMULATION or DISTRIBUTION only after the break is confirmed. Zones are visual, no entry depends on them.
+- **Context.** Previous day high and low, day open, the EMA 400 / 800 trend pair, and a band from break-even to the price.
+- **Optional market feed.** BTC taker flow, large trades and headlines, collected by [`tools/market_feed.py`](tools/market_feed.py) outside the EA.
 - **Floating P&L sparkline** and a **last-baskets strip** with a running total.
 - **Candle countdown**, **USD high-impact news** box, fold on header click (remembered across restarts).
 - **Licence row** with the plan and the days left.
@@ -331,12 +335,14 @@ behaviour. Python 3.12, standard library only.
 |---|---|
 | [`tools/journal.py`](tools/journal.py) | Prints the trade report from the EA journal or builds it from the Experts logs; reports by entry signal, exit reason, grid depth and side |
 | [`tools/notifier.py`](tools/notifier.py) | Telegram notifier: basket opened and closed, warnings. Runs beside the terminal, so the EA keeps making no network calls |
+| [`tools/market_feed.py`](tools/market_feed.py) | BTC flow, large trades and headlines for the cockpit, from public sources. Writes one local file the EA reads, display only |
 | [`tools/reconcile.py`](tools/reconcile.py) | Compares the settled result per position from a deal export with the journal estimate, read-only |
 | [`tools/mtlog.py`](tools/mtlog.py) | Experts log reader shared by the journal and the notifier |
 
 ```bash
 python tools/journal.py report                 # trade report
 python tools/notifier.py --dry-run             # print what would be sent
+python tools/market_feed.py --dry-run          # print the market feed once
 python -m unittest discover -s tests           # tests
 ```
 
