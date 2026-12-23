@@ -2,7 +2,7 @@ blank_issues_enabled: false
 contact_links:
   - name: Buy a licence or ask about plans
     url: https://t.me/arkenmq5
-    about: Message @arkenmq5 on Telegram with the plan and your MetaTrader 5 account numbers.
+    about: Message @arkenmq5 on Telegram with the plan and your MetaTrader 5 account number.
   - name: Questions and ideas
     url: https://github.com/hawtrey/ArkenAlpha/discussions
     about: Ask how something works or share an idea in Discussions.

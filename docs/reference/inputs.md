@@ -70,8 +70,8 @@ Thresholds are multiples of the average bar range over the swing bars, so they s
 | `InpFilterSideway` | Sideways filter on | `true` | No new basket when the market is flat. |
 | `InpSidewayBars` | Sideways bars | `4` | Bars measured by the sideways filter. |
 | `InpSidewayMinPips` | Sideways min pips | `15.0` | Range over those bars below which the market counts as flat. |
-| `InpOpenRangePips` | Min from daily open | `1.0` | Price must be at least this far from the daily open. 0 turns the daily range filter off. |
-| `InpMaxDailyRange` | Max from daily open | `20000.0` | And no further than this beyond that point. 0 turns the filter off. |
+| `InpOpenRangePips` | Min pips from daily open | `1.0` | Price must be at least this far from the daily open. 0 turns the daily range filter off. |
+| `InpMaxDailyRange` | Max pips from daily open | `20000.0` | And no further than this beyond that point. 0 turns the filter off. |
 
 ## 8. Schedule
 
