@@ -24,14 +24,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1,016 欧元</h2><sub>已平仓净利润</sub></td>
-<td align="center" width="25%"><h2>+14.2%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
-<td align="center" width="25%"><h2>26 / 26</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" width="25%"><h2>+1,312 欧元</h2><sub>已平仓净利润</sub></td>
+<td align="center" width="25%"><h2>+18.3%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
+<td align="center" width="25%"><h2>29 / 29</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>
 
-<sub>模拟账户实时测试，更新于 2026 年 12 月 22 日。 <a href="#forward-test">查看图表</a></sub>
+<sub>模拟账户实时测试，更新于 2026 年 12 月 23 日。 <a href="#forward-test">查看图表</a></sub>
 
 **[实时测试](#forward-test)** &nbsp;·&nbsp;
 **[获取 ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -65,7 +65,7 @@
 当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 22 日：26 个篮子平仓，全部盈利，增长 14.2%" width="100%">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 23 日：29 个篮子平仓，全部盈利，增长 18.3%" width="100%">
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
@@ -190,6 +190,9 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 - **适配任何屏幕。** 所有绘制都使用逻辑像素，缩放层按终端报告的 DPI 换算。系数每秒检查一次，把图表拖到另一台显示器时驾驶舱会重建。
 - **风险一目了然。** 回撤超过 5% 或网格用到三分之一时边框变为**橙色**，超过 10% 或三分之二时变为**红色**。进度条显示回撤和网格深度。
 - **图表标记。** 带 HH/HL/LH/LL 标签的主要摆动位、带原因的入场标记、BE / TP / TRAIL 标签、接下来三个网格层级及其手数，以及追踪止损启动的位置。
+- **市场区域。** H1 区间及其价值区和成交量分布（tick 成交量）。区间形成时以淡色显示，突破确认后才标为 ACCUMULATION 或 DISTRIBUTION。仅供查看，入场不依赖这些区域。
+- **背景参考。** 前一日最高价和最低价、当日开盘价、EMA 400 / 800，以及保本价与现价之间的色带。
+- **可选市场数据。** BTC 资金流、大额成交和新闻标题，由 EA 之外的 [`tools/market_feed.py`](../../tools/market_feed.py) 收集。
 - **浮动盈亏迷你图**和带累计合计的**最近篮子条**。
 - **K 线倒计时**、**美元高影响新闻**框、点击标题折叠（重启后保留）。
 - **授权行**显示方案和剩余天数。
@@ -292,6 +295,7 @@ flowchart LR
 |---|---|
 | [`tools/journal.py`](../../tools/journal.py) | 从 EA 交易日志或 Experts 日志生成交易报告 |
 | [`tools/notifier.py`](../../tools/notifier.py) | Telegram 通知：篮子开仓和平仓、警告。EA 本身仍不联网 |
+| [`tools/market_feed.py`](../../tools/market_feed.py) | 来自公开来源的 BTC 资金流、大额成交和新闻标题。写入一个供 EA 读取的本地文件，仅供显示 |
 | [`tools/reconcile.py`](../../tools/reconcile.py) | 将成交导出中每个持仓的结算结果与交易日志对比，只读 |
 | [`tools/mtlog.py`](../../tools/mtlog.py) | 交易日志和通知共用的 Experts 日志读取器 |
 

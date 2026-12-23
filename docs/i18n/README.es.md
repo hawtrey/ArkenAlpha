@@ -24,14 +24,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.016 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
-<td align="center" width="25%"><h2>+14,2 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
-<td align="center" width="25%"><h2>26 / 26</h2><sub>cestas cerradas en beneficio</sub></td>
+<td align="center" width="25%"><h2>+1.312 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
+<td align="center" width="25%"><h2>+18,3 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
+<td align="center" width="25%"><h2>29 / 29</h2><sub>cestas cerradas en beneficio</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>
 
-<sub>Prueba en tiempo real en cuenta demo, actualizada el 22 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
+<sub>Prueba en tiempo real en cuenta demo, actualizada el 23 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
 
 **[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
 **[Conseguir ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -65,7 +65,7 @@ issues y discusiones. El EA se distribuye como build con licencia, ver [Consegui
 La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 22 de diciembre de 2026: 26 cestas cerradas, todas en beneficio, más 14,2 por ciento" width="100%">
+<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 23 de diciembre de 2026: 29 cestas cerradas, todas en beneficio, más 18,3 por ciento" width="100%">
 </div>
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
@@ -196,6 +196,10 @@ Sí. El Strategy Tester siempre está permitido, en cualquier cuenta y sin fecha
   por encima del 10 % o dos tercios. Las barras muestran el drawdown y la profundidad del grid.
 - **Marcas en el gráfico.** Niveles de swing con píldoras HH/HL/LH/LL, la marca de entrada con su motivo, píldoras
   BE / TP / TRAIL, los tres siguientes niveles del grid con su lote y el nivel donde se arma el trailing.
+- **Zonas de mercado.** Rangos H1 con su área de valor y perfil de volumen (de ticks). El rango se dibuja tenue mientras se forma y
+  solo recibe el nombre ACCUMULATION o DISTRIBUTION cuando la rotura se confirma. Son visuales: ninguna entrada depende de ellas.
+- **Contexto.** Máximo y mínimo del día anterior, apertura del día, las EMA 400 / 800 y una franja entre el punto de equilibrio y el precio.
+- **Datos de mercado opcionales.** Flujo de BTC, operaciones grandes y titulares, recogidos por [`tools/market_feed.py`](../../tools/market_feed.py) fuera del EA.
 - **Sparkline del P&L flotante** y una **tira de últimas cestas** con el total acumulado.
 - **Cuenta atrás de la vela**, caja de **noticias USD de alto impacto**, plegado al pulsar la cabecera (se recuerda).
 - **Fila de licencia** con el plan y los días restantes.
@@ -304,6 +308,7 @@ Todo esto tiene licencia MIT, corre **fuera** del EA, lee sus logs o ficheros lo
 |---|---|
 | [`tools/journal.py`](../../tools/journal.py) | Informe de operaciones desde el diario del EA o desde los logs de Experts |
 | [`tools/notifier.py`](../../tools/notifier.py) | Notificador de Telegram: cesta abierta y cerrada, avisos. El EA sigue sin hacer llamadas de red |
+| [`tools/market_feed.py`](../../tools/market_feed.py) | Flujo de BTC, operaciones grandes y titulares para el cockpit, de fuentes públicas. Escribe un archivo local que el EA lee, solo informativo |
 | [`tools/reconcile.py`](../../tools/reconcile.py) | Compara el resultado liquidado por posición de una exportación de deals con el diario, solo lectura |
 | [`tools/mtlog.py`](../../tools/mtlog.py) | Lector de logs de Experts compartido por el diario y el notificador |
 
