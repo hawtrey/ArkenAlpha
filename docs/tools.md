@@ -13,6 +13,7 @@ behaviour. Python 3.12, standard library only.
 
 ```bash
 python tools/journal.py report                 # trade report
+python tools/journal.py report --html week.html --days 7   # the week as one page, add --percent to leave the money out
 python tools/notifier.py --dry-run             # print what would be sent
 python tools/market_feed.py --dry-run          # print the market feed once
 python -m unittest discover -s tests           # tests
