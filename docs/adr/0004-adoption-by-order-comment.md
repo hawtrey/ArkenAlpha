@@ -11,14 +11,13 @@ manager is the worst failure a grid can have.
 
 ## Decision
 
-Every order carries the `InpContact` input as its comment. `IsAdopted()` in `Positions.mqh` treats a position on the
+Every order carries a fixed comment, `t.me/arkenmq5`. It is a constant of the build, not an input, so a user cannot change it. `IsAdopted()` in `Positions.mqh` treats a position on the
 chart's symbol with that comment as the EA's own, even when its magic differs. Manual positions (magic 0) are tracked
 but never adopted.
 
 ## Consequences
 
 - Open baskets survive restarts and magic changes.
-- The order comment is part of the EA's identity. Changing `InpContact` while a basket is open orphans that basket, so
-  the default stays fixed.
+- The order comment is part of the EA's identity. Changing it in a new build would orphan open baskets, so it stays fixed.
 - Two copies of the EA on the same symbol and account with the same comment would adopt each other's orders. Run one
   instance per symbol and account.

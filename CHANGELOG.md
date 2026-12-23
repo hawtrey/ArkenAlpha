@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 - `tools/market_feed.py`: optional BTC flow, large trades and headlines, collected outside the EA. The EA only reads the local file.
 
 ### Changed
+- The order comment is no longer an input: it is fixed in the build, so an open basket cannot be orphaned by changing it.
 - A liquidity sweep against the EMA 400 / 800 trend is traded with the trend. No entry is skipped.
 - Cockpit images rebuilt with the ArkenAlpha name and the new chart. Amounts stay masked.
 
