@@ -24,7 +24,7 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.312 EUR</h2><sub>lucro líquido, cestas fechadas</sub></td>
+<td align="center" width="25%"><h2>5 dias</h2><sub>de teste em tempo real, conta demo</sub></td>
 <td align="center" width="25%"><h2>+18,3%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
 <td align="center" width="25%"><h2>29 / 29</h2><sub>cestas fechadas com lucro</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
@@ -63,7 +63,7 @@ discussões. O EA é distribuído como build licenciado, veja [Obter o ArkenAlph
 A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 23 de dezembro de 2026: 29 cestas fechadas, todas com lucro, mais 18,3 por cento" width="100%">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 23 de dezembro de 2026: 29 de 29 cestas fechadas com lucro, +18,3 por cento" width="100%">
 </div>
 
 <sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>

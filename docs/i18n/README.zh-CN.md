@@ -24,7 +24,7 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1,312 欧元</h2><sub>已平仓净利润</sub></td>
+<td align="center" width="25%"><h2>5 天</h2><sub>模拟账户实时测试</sub></td>
 <td align="center" width="25%"><h2>+18.3%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
 <td align="center" width="25%"><h2>29 / 29</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
@@ -63,7 +63,7 @@
 当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 23 日：29 个篮子平仓，全部盈利，增长 18.3%" width="100%">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 23 日：29 个篮子平仓，其中 29 个盈利，+18.3%" width="100%">
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
