@@ -13,7 +13,7 @@ All notable changes to this project are documented here.
 - Name and time of each USD event beside its line on the chart.
 
 ### Changed
-- Results are shown in percent only, with the length of the test and the baskets that closed in profit out of all of them.
+- Each language shows the net profit in its own currency, with the amount in euros and the date of the rate.
 - Money with thousands separators, days left beside the licence, and a green that stands apart from the red for colour-blind users.
 - New icon that stays legible at small sizes and a new cover image.
 - Shorter cockpit: the risk at level 8 sits under the headline with its own bar, basket figures appear only while orders are open, and the header shows version, symbol and timeframe.
