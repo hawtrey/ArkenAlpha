@@ -25,8 +25,8 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$1,852</h2><sub>net profit, +1,731 EUR at the rate of 24 Dec</sub></td>
-<td align="center" width="25%"><h2>+24.2%</h2><sub>account growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>+$1,852</h2><sub>est. profit before swap and commission, +1,731 EUR at the rate of 24 Dec</sub></td>
+<td align="center" width="25%"><h2>+24.2%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
 <td align="center" width="25%"><h2>42 / 42</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>

@@ -24,8 +24,8 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+151 679 ₽</h2><sub>чистая прибыль, +1 731 EUR по курсу на 25 дек</sub></td>
-<td align="center" width="25%"><h2>+24,2%</h2><sub>рост счёта с 19 дек 2026</sub></td>
+<td align="center" width="25%"><h2>+151 679 ₽</h2><sub>расчётная прибыль до свопа и комиссии, +1 731 EUR по курсу на 25 дек</sub></td>
+<td align="center" width="25%"><h2>+24,2%</h2><sub>рост по закрытым корзинам с 19 дек 2026</sub></td>
 <td align="center" width="25%"><h2>42 / 42</h2><sub>корзин закрыто в плюс</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>в месяц или 399 EUR навсегда</sub></td>
 </tr>

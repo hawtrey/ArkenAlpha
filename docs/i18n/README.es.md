@@ -24,8 +24,8 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.731 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
-<td align="center" width="25%"><h2>+24,2 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
+<td align="center" width="25%"><h2>+1.731 €</h2><sub>beneficio estimado antes de swap y comisión</sub></td>
+<td align="center" width="25%"><h2>+24,2 %</h2><sub>crecimiento por cestas cerradas desde el 19 dic 2026</sub></td>
 <td align="center" width="25%"><h2>42 / 42</h2><sub>cestas cerradas en beneficio</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>

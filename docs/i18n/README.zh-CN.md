@@ -24,8 +24,8 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+¥12,367</h2><sub>净利润，+1,731 欧元，按 12 月 24 日汇率</sub></td>
-<td align="center" width="25%"><h2>+24.2%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
+<td align="center" width="25%"><h2>+¥12,367</h2><sub>隔夜利息和佣金前的预估利润，+1,731 欧元，按 12 月 24 日汇率</sub></td>
+<td align="center" width="25%"><h2>+24.2%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
 <td align="center" width="25%"><h2>42 / 42</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>

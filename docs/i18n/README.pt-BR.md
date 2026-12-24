@@ -24,8 +24,8 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+R$ 10.460</h2><sub>lucro líquido, +1.731 EUR ao câmbio de 24 dez</sub></td>
-<td align="center" width="25%"><h2>+24,2%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
+<td align="center" width="25%"><h2>+R$ 10.460</h2><sub>lucro estimado antes de swap e comissão, +1.731 EUR ao câmbio de 24 dez</sub></td>
+<td align="center" width="25%"><h2>+24,2%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
 <td align="center" width="25%"><h2>42 / 42</h2><sub>cestas fechadas com lucro</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
