@@ -21,7 +21,7 @@ On BTCUSD, 1 pip = $1.00 of price. Inputs that break a rule are rejected at star
 | Input | Label | Default | What it does |
 |---|---|---|---|
 | `InpTakeProfit` | Basket TP pips | `15000.0` | Basket target, measured from the basket break-even. |
-| `InpStealthTP` | Stealth mode | `true` | On: no TP or SL is placed on the server and the EA closes the basket itself. Off: the TP is set on every order. |
+| `InpStealthTP` | Stealth mode | `true` | On: no TP or SL is placed on the server and the EA closes the basket itself. Off: the TP is set on the orders of the bot, never on manual ones. |
 
 ## 3. Trailing
 
