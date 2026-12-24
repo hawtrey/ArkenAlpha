@@ -12,7 +12,7 @@ All notable changes to this project are documented here.
 - Themes, views, private mode, a ruler and the cockpit as one bar. What you choose survives a restart.
 - A bracket from the price to the next order while the basket is losing, with the distance that is left.
 - The latest zones of H4 and D1 as thin rails beside the price scale.
-- Closed baskets on the chart as a dotted line, with the result in the tip.
+- Closed baskets as a point on the chart, with the result in the tip. A click shows the line from the first order.
 - A tour on the first start, and after every start a card that says which build is running and whether it took over an open basket.
 - The mark of the brand in the header, and dates that name their month.
 - When the terminal paints slowly the cockpit rests, so the EA is back at the prices sooner.

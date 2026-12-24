@@ -1,6 +1,6 @@
 # Getting started
 
-From the file you received to the first basket, in about ten minutes. Use a **demo account** first.
+From the file you received to a bot that is ready, in about ten minutes. Use a **demo account** first.
 
 ## Before you start
 
@@ -27,12 +27,16 @@ The cockpit appears on the left of the chart.
 | Look at | It should say |
 |---|---|
 | State, top right of the cockpit | `SCANNING`, or `WAITING` while a filter holds it back |
-| `Waiting for` | `signal` when everything is ready, otherwise the reason |
+| The sentence under it | `Scanning, next decision in ...`, or `Waiting for` and the reason |
 | `Est. loss at level 8` | The loss if a basket reaches level 8 and moves one more step. Look at the percent before you go on |
-| `Licence` | Your plan and the days left |
+| Tab `BOT`, row `Licence` | Your plan and the days left |
 | *Toolbox > Experts* | `[BOOT] ARKENALPHA v...` and no `[HALT]` line |
 
-It may take hours until the first basket opens. That is normal: it waits for a signal.
+**You are done when** the state is `SCANNING` or `WAITING` in gold or orange and the Experts tab shows no `[HALT]` line. A red state means that no order
+can be sent: the sentence names what is off.
+
+It may take hours until the first basket opens. That is normal: it waits for a signal. `CRYPTO` may say `Optional feed, not set up`: the bot does not need it.
+Press `H` for the tour of the cockpit and `K` for every key.
 
 ## Set the size
 
@@ -61,7 +65,7 @@ For live trading use a VPS, or the virtual hosting of MetaTrader (right-click th
 
 1. Copy the new `ArkenAlpha.ex5` over the old one.
 2. Remove the EA from the chart and attach it again. An open basket is found and managed on.
-3. Check the version in the header of the cockpit.
+3. A card beside the cockpit names the version and says whether it took over your open basket.
 
 Something does not work? See [Troubleshooting](troubleshooting.md). Every input is explained in the [inputs reference](reference/inputs.md).
 

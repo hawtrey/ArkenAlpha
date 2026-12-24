@@ -22,6 +22,11 @@ class SiteTest(unittest.TestCase):
         self.assertIn("on a demo account", results)
         self.assertIn("Past results do not guarantee future results", results)
 
+    def test_the_first_message_holds_the_line_of_the_eula(self):
+        line = re.search(r"I accept the ArkenAlpha EULA\..*No refunds\.", (DOCS.parent / "EULA.md").read_text(encoding="utf-8"))
+        self.assertIsNotNone(line)
+        self.assertIn(line.group(), PAGE)
+
     def test_the_figures_match_the_readme(self):
         readme = (DOCS.parent / "README.md").read_text(encoding="utf-8")
         cells = r"<h2>[^<]*</h2><sub>[^<]*</sub>"

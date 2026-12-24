@@ -83,6 +83,10 @@ figcaption, .fine { color: var(--label); font-size: 15px; line-height: 1.5; marg
 .order li::marker { color: var(--gold); font-weight: 600; }
 .order code { overflow-wrap: anywhere; }
 
+.first { margin-top: 36px; }
+.first + p { margin-top: 6px; }
+.msg { margin: 16px 0 0; padding: 18px 20px; max-width: 78ch; background: var(--chart); border: 1px solid var(--line); border-radius: 10px; color: var(--text); font: 16px/1.55 var(--face); white-space: pre-wrap; user-select: all; }
+
 details { border-top: 1px solid var(--line); }
 details:last-of-type { border-bottom: 1px solid var(--line); }
 summary { cursor: pointer; padding: 18px 0; color: var(--text); font-weight: 600; }
@@ -107,7 +111,7 @@ footer a { color: var(--soft); }
   .steps, .split, .pair, .risk ul, .plans { grid-template-columns: 1fr; }
   .steps { gap: 22px; }
   .split { gap: 32px; }
-  .split > img { justify-self: center; }
+  .split > img { display: none; }
   .plans > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .wide { display: none; }
   span.phone { display: inline; }

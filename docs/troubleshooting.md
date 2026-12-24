@@ -47,7 +47,7 @@ The details are in *Toolbox > Experts*, one line per event, with a tag in bracke
 |---|---|
 | Panel too large or too small | It follows the screen scaling of Windows. A chart that is too low gets a shorter panel |
 | Panel folded | Click its header |
-| `feed off` in the BTC rows | Optional. Start [`tools/market_feed.py`](../tools/market_feed.py) beside the terminal |
+| `Optional feed, not set up` or `Feed silent for` in `CRYPTO` | The bot does not need it. To see the data, start [`tools/market_feed.py`](../tools/market_feed.py) beside the terminal |
 | `NEWS no data` | The terminal is still loading its economic calendar. It retries every two minutes |
 | An old version in the header | Remove the EA from the chart and attach it again |
 
