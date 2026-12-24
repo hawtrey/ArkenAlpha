@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 - The latest zones of H4 and D1 as thin rails beside the price scale.
 - Closed baskets on the chart as a dotted line, with the result in the tip.
 - A tour on the first start, and after every start a card that says which build is running and whether it took over an open basket.
+- When the terminal paints slowly the cockpit rests, so the EA is back at the prices sooner.
 - Two messages a day to the phone: result, open basket, next event.
 - Market feed: funding, open interest, mood, US premium and headlines with source and age. Digests and explainers are left out.
 - `journal.py report --html`: the report as one page to read or send, `--days` for a period, `--percent` without money.
