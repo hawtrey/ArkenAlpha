@@ -1,4 +1,4 @@
-"""What must never be in this repository: the source or a build of the EA, account data, money beside a percentage."""
+"""What must never be in this repository: the source or a build of the EA, or account data."""
 import re
 import subprocess
 import unittest
@@ -14,12 +14,13 @@ class PublicContentTest(unittest.TestCase):
         self.assertGreater(len(files), 20)
         self.assertEqual([f for f in files if FORBIDDEN.search(f)], [])
 
-    def test_results_are_percent_only(self):
+    def test_amounts_name_their_currency_and_the_euros_behind(self):
+        want = {"README.md": r"[+-]\$", "README.es.md": "€", "README.pt-BR.md": r"R\$", "README.ru.md": "₽", "README.zh-CN.md": "¥"}
         for page in [ROOT / "README.md", *(ROOT / "docs/i18n").glob("README.*.md")]:
-            headline = re.findall(r"<h2>([^<]*)</h2>", page.read_text(encoding="utf-8"))
-            self.assertEqual(len(headline), 4, page.name)
-            money = [h for h in headline[:3] if re.search(r"EUR|USD|€|欧元", h)]          # the fourth cell is the price
-            self.assertEqual(money, [], page.name)
+            head, note = re.findall(r"<h2>([^<]*)</h2><sub>([^<]*)</sub>", page.read_text(encoding="utf-8"))[0]
+            self.assertRegex(head, want[page.name])
+            if page.name != "README.es.md":
+                self.assertRegex(note, r"\d (EUR|欧元)", page.name)
 
 
 if __name__ == "__main__":
