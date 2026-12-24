@@ -25,14 +25,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$1,604</h2><sub>net profit, +1,502 EUR at the rate of 23 Dec</sub></td>
-<td align="center" width="25%"><h2>+21.0%</h2><sub>account growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>32 / 32</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>+$1,841</h2><sub>net profit, +1,724 EUR at the rate of 23 Dec</sub></td>
+<td align="center" width="25%"><h2>+24.1%</h2><sub>account growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>41 / 41</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 23 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, updated 24 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -59,7 +59,7 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 23 December 2026: 32 of 32 baskets closed in profit, +21.0 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 24 December 2026: 41 of 41 baskets closed in profit, +24.1 percent" width="100%">
 </div>
 
 <sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>

@@ -24,14 +24,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.502 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
-<td align="center" width="25%"><h2>+21,0 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
-<td align="center" width="25%"><h2>32 / 32</h2><sub>cestas cerradas en beneficio</sub></td>
+<td align="center" width="25%"><h2>+1.724 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
+<td align="center" width="25%"><h2>+24,1 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
+<td align="center" width="25%"><h2>41 / 41</h2><sub>cestas cerradas en beneficio</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>
 
-<sub>Prueba en tiempo real en cuenta demo, actualizada el 23 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
+<sub>Prueba en tiempo real en cuenta demo, actualizada el 24 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
 
 **[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
 **[Conseguir ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -63,7 +63,7 @@ issues y discusiones. El EA se distribuye como build con licencia, ver [Consegui
 La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 23 de diciembre de 2026: 32 de 32 cestas cerradas en beneficio, +21,0 por ciento" width="100%">
+<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 24 de diciembre de 2026: 41 de 41 cestas cerradas en beneficio, +24,1 por ciento" width="100%">
 </div>
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
