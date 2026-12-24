@@ -27,31 +27,31 @@
   <div class="act"><a class="button" href="https://t.me/arkenmq5">Get ArkenAlpha on Telegram</a><a href="#results">See the forward test</a></div>
   <figure class="shot">
     <picture>
-      <source media="(max-width: 800px)" srcset="img/site/cockpit.webp" width="305" height="846">
+      <source media="(max-width: 800px)" srcset="img/site/cockpit-top.webp" width="305" height="356">
       <img src="img/site/chart.webp" width="1877" height="982" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, an accumulation zone with its volume profile, and the levels of an open basket on the right">
     </picture>
-    <figcaption>The real interface with an example basket. Account amounts are masked.</figcaption>
+    <figcaption>The real interface with an example basket. Account amounts are masked. <span class="phone">Here the top of the cockpit, all of it is further down.</span></figcaption>
   </figure>
 </div>
 
 <section class="wrap" id="results">
   <h2>Forward test</h2>
   <p>The current build trading BTCUSD on real market prices, on a demo account. Every closed basket is plotted as account growth in percent.</p>
+  <p class="when">Demo account, updated 24 Dec 2026.</p>
   <div class="kpis">
     <div><h2>+$1,841</h2><sub>net profit, +1,724 EUR at the rate of 23 Dec</sub></div>
     <div><h2>+24.1%</h2><sub>account growth since 19 Dec 2026</sub></div>
     <div><h2>41 / 41</h2><sub>baskets closed in profit</sub></div>
-    <div><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></div>
   </div>
   <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 24 December 2026: 41 of 41 baskets closed in profit, +24.1 percent"></picture>
-  <p class="fine">Demo account, updated 24 Dec 2026. Estimated net before swap and commission. Closed baskets only, over a few days. Past results do not guarantee future results.</p>
+  <p class="fine">Estimated net before swap and commission. Closed baskets only, over a few days. Past results do not guarantee future results.</p>
 </section>
 
 <section class="wrap" id="basket">
   <h2>One basket, from the first order to the exit</h2>
   <p>The orders of a basket share one breakeven. The cockpit always shows how far the next order is.</p>
   <figure class="basket">
-    <svg viewBox="0 0 1120 400" role="img" aria-labelledby="bt bd">
+    <svg class="wide" viewBox="0 0 1120 400" role="img" aria-labelledby="bt bd">
       <title id="bt">How a basket works</title>
       <desc id="bd">Price falls after the first order. A second and a third order are added at the grid step, the shared breakeven moves down, price returns above it, the trailing stop follows and closes the basket.</desc>
       <rect width="1120" height="400" rx="10" fill="#0f121a"/>
@@ -68,9 +68,18 @@
         <text x="920" y="196" fill="#e0b634">Breakeven</text>
         <text x="920" y="118" fill="#ff9f40">Trailing stop</text><text x="920" y="140" fill="#64daa2">closes the basket</text>
       </g>
-      <g class="keys" fill="#eceff6" font-family="Segoe UI, system-ui, sans-serif" font-size="44" font-weight="600" text-anchor="middle"><text x="150" y="70">1</text><text x="300" y="262">2</text><text x="505" y="372">3</text></g>
     </svg>
-    <figcaption>Illustration, not a real trade. <span class="phone">1, 2 and 3 are the orders, the gold line is their breakeven, the orange one the trailing stop.</span></figcaption>
+    <svg class="phone" viewBox="0 0 342 220" role="img" aria-label="Three orders at the grid step, their shared breakeven, and the trailing stop that closes the basket">
+      <rect width="342" height="220" rx="8" fill="#0f121a"/>
+      <g fill="none" stroke="#7a8eb0" stroke-dasharray="2 4"><path d="M44 50H330M44 110H330M44 170H200"/></g>
+      <path d="M44 50H92V80H150V100H290" fill="none" stroke="#e0b634" stroke-width="2"/>
+      <path d="M12 62L26 54L44 50L56 72L66 64L80 92L92 110L104 96L118 112L136 146L150 170L164 154L174 162L190 128L204 136L222 98L236 106L252 62L264 72L276 34L290 58" fill="none" stroke="#eceff6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M252 92V80H270V58H290" fill="none" stroke="#ff9f40" stroke-width="2" stroke-dasharray="5 3"/>
+      <g fill="#0f121a" stroke="#64daa2" stroke-width="2.5"><circle cx="44" cy="50" r="5"/><circle cx="92" cy="110" r="5"/><circle cx="150" cy="170" r="5"/></g><circle cx="290" cy="58" r="5" fill="#64daa2"/>
+      <g font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#eceff6"><text x="44" y="36" text-anchor="middle">Order 1</text><text x="88" y="133" text-anchor="middle">Order 2</text><text x="150" y="195" text-anchor="middle">Order 3</text>
+        <text x="330" y="122" text-anchor="end" fill="#e0b634">Breakeven</text><text x="330" y="22" text-anchor="end" fill="#ff9f40">Trailing stop</text></g>
+    </svg>
+    <figcaption>Illustration, not a real trade.</figcaption>
   </figure>
   <ol class="steps">
     <li><h3>Signal</h3><p>A liquidity sweep, a reversal candle at a floor or ceiling, or a pullback inside the trend opens the first order.</p></li>
@@ -115,6 +124,7 @@
 <section class="wrap" id="plans">
   <h2>Get ArkenAlpha</h2>
   <p>Each build is compiled for its owner. It runs only on the one trading account it was made for and needs no activation server and no DLL.</p>
+  <p>You need MetaTrader 5 build 5000 or newer, a hedging account and the symbol BTCUSD. The defaults are tuned for M15.</p>
   <div class="plans">
     <div><h3>Monthly</h3><p class="price">99 EUR <small>per month</small></p><p>A build for your account that runs until the end date, with every update released during that time. Renew to keep going.</p></div>
     <div><h3>Lifetime</h3><p class="price">399 EUR <small>one payment</small></p><p>A build for your account with no end date, plus every future update.</p></div>
@@ -125,7 +135,6 @@
     <li>Pay through Wise: card, bank transfer or Wise balance, from any country. You receive <code>ArkenAlpha.ex5</code> built for that account.</li>
     <li>Copy it into <code>MQL5/Experts/</code>, attach it to a BTCUSD chart and allow algo trading. <a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/getting-started.md">Getting started</a></li>
   </ol>
-  <p class="fine">You need MetaTrader 5 build 5000 or newer, a hedging account and the symbol BTCUSD. Defaults are tuned for M15.</p>
   <div class="act"><a class="button" href="https://t.me/arkenmq5">Get ArkenAlpha on Telegram</a></div>
 </section>
 

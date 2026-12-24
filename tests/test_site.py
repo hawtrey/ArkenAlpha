@@ -25,7 +25,7 @@ class SiteTest(unittest.TestCase):
     def test_the_figures_match_the_readme(self):
         readme = (DOCS.parent / "README.md").read_text(encoding="utf-8")
         cells = r"<h2>[^<]*</h2><sub>[^<]*</sub>"
-        self.assertEqual(re.findall(cells, PAGE), re.findall(cells, readme)[:4])
+        self.assertEqual(re.findall(cells, PAGE), re.findall(cells, readme)[:3])
 
 
 if __name__ == "__main__":
