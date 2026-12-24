@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -114,7 +114,7 @@ I accept the ArkenAlpha EULA. I ask for delivery to start now and understand tha
 <details>
 <summary><b>需要多少资金？</b></summary>
 
-没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Risk at level 8`，即真实风险敞口。请先用模拟账户。
+没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Est. loss at level 8`，即真实风险敞口。请先用模拟账户。
 
 </details>
 
@@ -208,7 +208,7 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 | 方面 | 说明 |
 |---|---|
 | 入场 | 三类信号，一个优先顺序 |
-| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Risk at level 8` |
+| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Est. loss at level 8` |
 | 提醒 | 推送到手机：篮子开仓和平仓、回撤 5% 和 10%、15 分钟后的美元新闻 |
 | 校验 | 启动时检查每个参数，消息会写明参数名、允许范围和收到的值 |
 | 安全 | 对冲账户和 BTCUSD 检查，点差、时段和横盘过滤，可选的日目标、浮动目标和净值止损 |

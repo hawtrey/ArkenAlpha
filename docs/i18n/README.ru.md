@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -117,7 +117,7 @@ I accept the ArkenAlpha EULA. I ask for delivery to start now and understand tha
 <details>
 <summary><b>Сколько нужно капитала?</b></summary>
 
-Фиксированного минимума нет: он зависит от минимального лота брокера. Выберите `Lot mode` = *Risk based*, и панель покажет `Risk at level 8`, реальный риск, ещё до первой сделки. Начните на демо-счёте.
+Фиксированного минимума нет: он зависит от минимального лота брокера. Выберите `Lot mode` = *Risk based*, и панель покажет `Est. loss at level 8`, реальный риск, ещё до первой сделки. Начните на демо-счёте.
 
 </details>
 
@@ -215,7 +215,7 @@ EA перестаёт открывать новые корзины и ведёт
 | Область | Подробности |
 |---|---|
 | Входы | Три семейства сигналов, один порядок приоритета |
-| Профили | Custom, Conservative, Aggressive и **лот по риску**, который считает стартовый лот от баланса. Панель показывает `Risk at level 8` |
+| Профили | Custom, Conservative, Aggressive и **лот по риску**, который считает стартовый лот от баланса. Панель показывает `Est. loss at level 8` |
 | Уведомления | Push на телефон: корзина открыта и закрыта, просадка 5 и 10 %, новости по USD через 15 минут |
 | Проверка | Каждый параметр проверяется при запуске; сообщение называет параметр, допустимый диапазон и полученное значение |
 | Безопасность | Проверка hedging и BTCUSD, фильтры спреда, сессии и флэта, дневная и плавающая цели и стоп по эквити по желанию |

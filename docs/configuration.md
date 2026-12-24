@@ -22,7 +22,7 @@
 
 `Lot mode = Risk based` picks the largest start lot whose loss stays inside `Risk percent` of the balance if the basket
 reaches level 8 and price then moves one more step against it. It never goes below the broker minimum lot, so on small
-accounts the `Risk at level 8` row shows the real exposure of the minimum lot.
+accounts the `Est. loss at level 8` row shows the real exposure of the minimum lot.
 
 > [!NOTE]
 > In simulation the profiles are **not** monotonic in risk. Capping the order count (12-15) or widening the step made

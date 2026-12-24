@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](docs/how-it-works.md)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
@@ -111,7 +111,7 @@ Any MetaTrader 5 broker that offers `BTCUSD` on a **hedging** account. The EA ch
 <details>
 <summary><b>How much capital do I need?</b></summary>
 
-There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Risk at level 8`, the real exposure, before the first trade. Start on a demo account.
+There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Est. loss at level 8`, what the account would lose there, before the first trade. Start on a demo account.
 
 </details>
 
@@ -182,7 +182,11 @@ The real interface with an example basket. Account amounts are masked. [See the 
 <details>
 <summary><b>Read the dashboard and chart overlays</b></summary>
 
-- **What matters comes first.** Floating P&L, grid level and the risk at level 8 sit on top. Basket figures appear only while orders are open.
+- **What matters comes first.** Floating P&L, grid level and the estimated loss at level 8 sit on top. The open basket comes next, only while there are orders.
+- **One size on every chart.** On a low chart whole blocks move to the tab `MORE`, nothing shrinks or disappears.
+- **One box with tabs.** News, crypto, results of the month and the facts of the bot.
+- **The next order in sight.** A bracket joins the price and the next order while the basket is losing.
+- **Every key on a card.** Key `K` lists them: views, themes, ruler, private mode, what if price runs.
 - **Names that stay out of the way.** Zone names take the spot that hides the least, and older zones are fainter than the current one.
 - **Scales to any screen.** All drawing is in logical pixels and a scale layer converts them using the DPI the terminal
   reports. The factor is re-checked every second, so dragging the chart to another monitor rebuilds the cockpit.
@@ -207,7 +211,7 @@ The real interface with an example basket. Account amounts are masked. [See the 
 | Area | Detail |
 |---|---|
 | Entries | Three signal families, one priority order |
-| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at level 8` |
+| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Est. loss at level 8` |
 | Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
 | Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
 | Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |

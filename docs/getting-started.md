@@ -28,7 +28,7 @@ The cockpit appears on the left of the chart.
 |---|---|
 | State, top right of the cockpit | `SCANNING`, or `WAITING` while a filter holds it back |
 | `Waiting for` | `signal` when everything is ready, otherwise the reason |
-| `Risk at level 8` | The loss if a basket reaches level 8 and moves one more step. Look at the percent before you go on |
+| `Est. loss at level 8` | The loss if a basket reaches level 8 and moves one more step. Look at the percent before you go on |
 | `Licence` | Your plan and the days left |
 | *Toolbox > Experts* | `[BOOT] ARKENALPHA v...` and no `[HALT]` line |
 
@@ -40,9 +40,9 @@ The start lot decides almost everything. On `BTCUSD` many brokers have a minimum
 
 1. Open the inputs with **F7**.
 2. Set `Lot mode` to *Risk based* and `Risk percent` to what you accept to lose if a basket reaches level 8.
-3. Press *OK* and read `Risk at level 8` again. On a small account the minimum lot can risk more than you asked for: the row shows the real figure.
+3. Press *OK* and read `Est. loss at level 8` again. On a small account the minimum lot can risk more than you asked for: the row shows the real figure.
 
-Risk at level 8 is not the most a basket can lose. The default grid goes on to 31 orders and **has no stop loss**.
+The estimated loss at level 8 is not the most a basket can lose. The default grid goes on to 31 orders and **has no stop loss**.
 `Equity stop on` closes everything at a loss you choose. It is off by default.
 
 ## Alerts on your phone

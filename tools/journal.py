@@ -127,6 +127,13 @@ def ingest(logs_dir: Path, db: Path) -> int:
     return len(rows)
 
 
+def likely(won: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """Range of the true hit rate in percent, 95 times in 100 (Wilson). Few baskets give a wide one, even when all won."""
+    p, spread = won / n, z * z / n
+    middle, half = p + spread / 2, z * (p * (1 - p) / n + spread / (4 * n)) ** 0.5
+    return max(0.0, (middle - half) / (1 + spread) * 100), min(100.0, (middle + half) / (1 + spread) * 100)
+
+
 def summarize(rows: Sequence[sqlite3.Row], key: str) -> list[tuple]:
     groups: dict = defaultdict(list)
     for r in rows:
@@ -144,6 +151,27 @@ def closed_baskets(db: Path, days: int = 0) -> list[sqlite3.Row]:
         since = (datetime.fromisoformat(rows[-1]["closed"]) - timedelta(days=days)).isoformat()
         rows = [r for r in rows if r["closed"] >= since]
     return rows
+
+
+def fill_rows(db: Path, since: str = "", until: str = "9999") -> list[tuple]:
+    """(in or out, fills, slip, ms, spread) on average, between two times. Empty for a journal without that table."""
+    con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        if not con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='fills'").fetchone():
+            return []
+        rows = con.execute("SELECT entry, COUNT(*), AVG(slip_pips), AVG(ms), AVG(spread_pips) FROM fills WHERE at >= ? AND at < ? GROUP BY entry ORDER BY entry", (since, until)).fetchall()
+    finally:
+        con.close()
+    return rows
+
+
+def fill_quality(db: Path) -> list[str]:
+    """How the broker filled the orders. Positive slip is worse than asked."""
+    rows = fill_rows(db)
+    if not rows:
+        return []
+    return ["## Fills", "", "| Side of the trade | Fills | Slip, pips | Time, ms | Spread, pips |", "|---|---|---|---|---|",
+            *(f"| {e} | {n} | {'-' if s is None else f'{s:+.1f}'} | {'-' if ms is None else f'{ms:.0f}'} | {sp:.1f} |" for e, n, s, ms, sp in rows), ""]
 
 
 def report(db: Path, days: int = 0) -> str:
@@ -175,6 +203,7 @@ def report(db: Path, days: int = 0) -> str:
         out += [f"## By {title.lower()}", "", f"| {title} | Baskets | Win % | Net | Average |", "|---|---|---|---|---|"]
         out += [f"| {k or '-'} | {n} | {w:.0f} | {s:+.2f} | {a:+.2f} |" for k, n, w, s, a in summarize(rows, key)]
         out.append("")
+    out += fill_quality(db)
     out += ["## Last 10 baskets", "", "| Closed | Side | Signal | Levels | Estimate | Settled |", "|---|---|---|---|---|---|"]
     for r in rows[-10:]:
         amount = r["net_settled"] if has_settlement else None
@@ -212,7 +241,7 @@ def main() -> int:
         if not rows:
             print("No closed baskets found.")
             return 1
-        a.html.write_text(journal_html.render(rows, summarize, a.percent), encoding="utf-8")
+        a.html.write_text(journal_html.render(rows, summarize, a.percent, fills=fill_rows(a.db, rows[0]["opened"]), likely=likely), encoding="utf-8")
         print(f"report written to {a.html}")
         return 0
     text = report(a.db, a.days)

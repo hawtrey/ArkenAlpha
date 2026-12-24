@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -117,7 +117,7 @@ Cualquier bróker de MetaTrader 5 que ofrezca `BTCUSD` en una cuenta **hedging**
 <details>
 <summary><b>¿Cuánto capital necesito?</b></summary>
 
-No hay un mínimo fijo, porque depende del lote mínimo de tu bróker. Pon `Lot mode` en *Risk based* y el cockpit muestra `Risk at level 8`, la exposición real, antes de la primera operación. Empieza en una cuenta demo.
+No hay un mínimo fijo, porque depende del lote mínimo de tu bróker. Pon `Lot mode` en *Risk based* y el cockpit muestra `Est. loss at level 8`, la exposición real, antes de la primera operación. Empieza en una cuenta demo.
 
 </details>
 
@@ -215,7 +215,7 @@ La interfaz real con una cesta de ejemplo. Los importes de la cuenta están ocul
 | Área | Detalle |
 |---|---|
 | Entradas | Tres familias de señales, un orden de prioridad |
-| Perfiles | Custom, Conservative, Aggressive, y un **lote según riesgo** que calcula el lote inicial a partir del balance. El cockpit muestra `Risk at level 8` |
+| Perfiles | Custom, Conservative, Aggressive, y un **lote según riesgo** que calcula el lote inicial a partir del balance. El cockpit muestra `Est. loss at level 8` |
 | Alertas | Notificaciones push al móvil: cesta abierta y cerrada, drawdown 5 y 10 %, noticias USD en 15 minutos |
 | Validación | Cada input se comprueba al inicio con un mensaje que nombra el input, el rango permitido y el valor recibido |
 | Seguridad | Comprobación de hedging y BTCUSD, filtros de spread, sesión y lateral, objetivos diario y flotante y stop de equity opcionales |

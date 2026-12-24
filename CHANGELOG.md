@@ -2,10 +2,20 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 3.13 - unreleased
 
 ### Added
-- `HEADLINES` box in the cockpit: crypto and world headlines, whole, with source and age. The market feed leaves out digests and explainers.
+- One box with tabs under the cockpit, or a strip on low charts: `NEWS`, `CRYPTO`, `RESULTS` and `BOT`. `RESULTS` has a calendar of the month and the deepest open loss of a closed basket.
+- On a low chart whole blocks of the cockpit move to the tab `MORE`. Nothing shrinks or disappears.
+- A card explains every figure under the mouse, and key `K` lists every key.
+- Key `W`: what the account would lose if price ran 5, 10 or 20 percent against the basket. It only counts.
+- Themes, views, private mode, a ruler and the cockpit as one bar. What you choose survives a restart.
+- A bracket from the price to the next order while the basket is losing, with the distance that is left.
+- The latest zones of H4 and D1 as thin rails beside the price scale.
+- Closed baskets on the chart as a dotted line, with the result in the tip.
+- A tour on the first start, and after every start a card that says which build is running and whether it took over an open basket.
+- Two messages a day to the phone: result, open basket, next event.
+- Market feed: funding, open interest, mood, US premium and headlines with source and age. Digests and explainers are left out.
 - `journal.py report --html`: the report as one page to read or send, `--days` for a period, `--percent` without money.
 - [Getting started](docs/getting-started.md) and [Troubleshooting](docs/troubleshooting.md).
 - `Waiting for` in the cockpit names what holds back a new basket. The state turns red when algo trading is off or the terminal is offline.
@@ -13,6 +23,9 @@ All notable changes to this project are documented here.
 - Name and time of each USD event beside its line on the chart.
 
 ### Changed
+- `Est. loss at level 8` replaces `Risk at level 8`: it is a projection, not what is lost now.
+- The open basket comes first in the cockpit.
+- Stronger zones, smoother averages and a volume profile with separate rows and a bright busiest price.
 - Each language shows the net profit in its own currency, with the amount in euros and the date of the rate.
 - Money with thousands separators, days left beside the licence, and a green that stands apart from the red for colour-blind users.
 - New icon that stays legible at small sizes and a new cover image.
