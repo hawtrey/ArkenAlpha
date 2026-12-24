@@ -24,9 +24,9 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+¥12,343</h2><sub>净利润，+1,724 欧元，按 12 月 23 日汇率</sub></td>
-<td align="center" width="25%"><h2>+24.1%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
-<td align="center" width="25%"><h2>41 / 41</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" width="25%"><h2>+¥12,367</h2><sub>净利润，+1,731 欧元，按 12 月 24 日汇率</sub></td>
+<td align="center" width="25%"><h2>+24.2%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
+<td align="center" width="25%"><h2>42 / 42</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>
@@ -63,7 +63,7 @@
 当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 24 日：41 个篮子平仓，其中 41 个盈利，+24.1%" width="100%">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 24 日：42 个篮子平仓，其中 42 个盈利，+24.2%" width="100%">
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
