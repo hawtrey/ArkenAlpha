@@ -8,7 +8,7 @@ behaviour. Python 3.12, standard library only.
 | [`tools/journal.py`](../tools/journal.py) | Prints the trade report from the EA journal or builds it from the Experts logs; reports by entry signal, exit reason, grid depth and side |
 | [`tools/notifier.py`](../tools/notifier.py) | Telegram notifier: basket opened and closed, warnings. Runs beside the terminal, so the EA keeps making no network calls |
 | [`tools/market_feed.py`](../tools/market_feed.py) | BTC flow, large trades and headlines for the cockpit, from public sources. Writes one local file the EA reads, display only |
-| [`tools/reconcile.py`](../tools/reconcile.py) | Compares the settled result per position from a deal export with the journal estimate, read-only |
+| [`tools/reconcile.py`](../tools/reconcile.py) | Settles each basket from a deal export: trading result, swap, commission and fees down to the net, why one cannot be settled, and charges that belong to none. Read-only |
 | [`tools/mtlog.py`](../tools/mtlog.py) | Experts log reader shared by the journal and the notifier |
 
 ```bash

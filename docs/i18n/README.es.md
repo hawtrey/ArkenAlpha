@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -24,15 +24,16 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.731 €</h2><sub>beneficio neto, cestas cerradas</sub></td>
-<td align="center" width="25%"><h2>+24,2 %</h2><sub>crecimiento de la cuenta desde el 19 dic 2026</sub></td>
-<td align="center" width="25%"><h2>42 / 42</h2><sub>cestas cerradas en beneficio</sub></td>
+<td align="center" width="25%"><h2>+1.953 €</h2><sub>beneficio estimado antes de swap y comisión</sub></td>
+<td align="center" width="25%"><h2>+27,3 %</h2><sub>crecimiento por cestas cerradas desde el 19 dic 2026</sub></td>
+<td align="center" width="25%"><h2>47 / 48</h2><sub>cestas cerradas en beneficio</sub></td>
 <td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>
 
-<sub>Prueba en tiempo real en cuenta demo, actualizada el 24 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
+<sub>Prueba en tiempo real en cuenta demo, actualizada el 25 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
 
+**[Página web](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
 **[Conseguir ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[El cockpit](#the-cockpit)** &nbsp;·&nbsp;
@@ -60,10 +61,10 @@ issues y discusiones. El EA se distribuye como build con licencia, ver [Consegui
 
 ## Prueba en tiempo real
 
-La versión actual operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
+ArkenAlpha operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 24 de diciembre de 2026: 42 de 42 cestas cerradas en beneficio, +24,2 por ciento" width="100%">
+<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 25 de diciembre de 2026: 47 de 48 cestas cerradas en beneficio, +27,3 por ciento" width="100%">
 </div>
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
@@ -117,7 +118,7 @@ Cualquier bróker de MetaTrader 5 que ofrezca `BTCUSD` en una cuenta **hedging**
 <details>
 <summary><b>¿Cuánto capital necesito?</b></summary>
 
-No hay un mínimo fijo, porque depende del lote mínimo de tu bróker. Pon `Lot mode` en *Risk based* y el cockpit muestra `Risk at level 8`, la exposición real, antes de la primera operación. Empieza en una cuenta demo.
+No hay un mínimo fijo, porque depende del lote mínimo de tu bróker. Pon `Lot mode` en *Risk based* y el cockpit muestra `Est. loss at level 8`, la exposición real, antes de la primera operación. Empieza en una cuenta demo.
 
 </details>
 
@@ -215,7 +216,7 @@ La interfaz real con una cesta de ejemplo. Los importes de la cuenta están ocul
 | Área | Detalle |
 |---|---|
 | Entradas | Tres familias de señales, un orden de prioridad |
-| Perfiles | Custom, Conservative, Aggressive, y un **lote según riesgo** que calcula el lote inicial a partir del balance. El cockpit muestra `Risk at level 8` |
+| Perfiles | Custom, Conservative, Aggressive, y un **lote según riesgo** que calcula el lote inicial a partir del balance. El cockpit muestra `Est. loss at level 8` |
 | Alertas | Notificaciones push al móvil: cesta abierta y cerrada, drawdown 5 y 10 %, noticias USD en 15 minutos |
 | Validación | Cada input se comprueba al inicio con un mensaje que nombra el input, el rango permitido y el valor recibido |
 | Seguridad | Comprobación de hedging y BTCUSD, filtros de spread, sesión y lateral, objetivos diario y flotante y stop de equity opcionales |

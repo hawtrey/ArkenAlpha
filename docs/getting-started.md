@@ -1,6 +1,6 @@
 # Getting started
 
-From the file you received to the first basket, in about ten minutes. Use a **demo account** first.
+From the file you received to a bot that is ready, in about ten minutes. Use a **demo account** first.
 
 ## Before you start
 
@@ -27,12 +27,22 @@ The cockpit appears on the left of the chart.
 | Look at | It should say |
 |---|---|
 | State, top right of the cockpit | `SCANNING`, or `WAITING` while a filter holds it back |
-| `Waiting for` | `signal` when everything is ready, otherwise the reason |
-| `Risk at level 8` | The loss if a basket reaches level 8 and moves one more step. Look at the percent before you go on |
-| `Licence` | Your plan and the days left |
+| The sentence under it | `Scanning, next decision in ...`, or `Waiting for` and the reason |
+| `Est. loss at level 8` | The loss if a basket reaches level 8 and moves one more step. Look at the percent before you go on |
+| Tab `BOT`, row `Licence` | Your plan and the days left |
 | *Toolbox > Experts* | `[BOOT] ARKENALPHA v...` and no `[HALT]` line |
 
-It may take hours until the first basket opens. That is normal: it waits for a signal.
+**You are done when** the state is `SCANNING` or `WAITING` in gold or orange and the Experts tab shows no `[HALT]` line. A red state means that no order
+can be sent: the sentence names what is off.
+
+**Checkpoint of the first session.** Write these three down, they are the first thing support asks for:
+
+- the version in the header of the cockpit, the same as in the `[BOOT] ARKENALPHA v...` line,
+- the kind of account: `hedging` at the end of that same line,
+- the state: `SCANNING` or `WAITING`.
+
+It may take hours until the first basket opens. That is normal: it waits for a signal. `CRYPTO` may say `Optional feed, not set up`: the bot does not need it.
+Press `H` for the tour of the cockpit and `K` for every key.
 
 ## Set the size
 
@@ -40,9 +50,9 @@ The start lot decides almost everything. On `BTCUSD` many brokers have a minimum
 
 1. Open the inputs with **F7**.
 2. Set `Lot mode` to *Risk based* and `Risk percent` to what you accept to lose if a basket reaches level 8.
-3. Press *OK* and read `Risk at level 8` again. On a small account the minimum lot can risk more than you asked for: the row shows the real figure.
+3. Press *OK* and read `Est. loss at level 8` again. On a small account the minimum lot can risk more than you asked for: the row shows the real figure.
 
-Risk at level 8 is not the most a basket can lose. The default grid goes on to 31 orders and **has no stop loss**.
+The estimated loss at level 8 is not the most a basket can lose. The default grid goes on to 31 orders and **has no stop loss**.
 `Equity stop on` closes everything at a loss you choose. It is off by default.
 
 ## Alerts on your phone
@@ -57,11 +67,25 @@ You get a message when a basket opens or closes, at 5 and 10 percent drawdown, a
 Exits are virtual: the EA closes the basket itself. If the terminal is off or offline, **nobody closes it**.
 For live trading use a VPS, or the virtual hosting of MetaTrader (right-click the account, *Register a Virtual Server*).
 
+## Your first week
+
+| Day | Do | You are fine when |
+|---|---|---|
+| 1 | Install on a demo account, set the size, press `H` for the tour | The three points of the checkpoint are right |
+| 2 | Close MetaTrader and open it again, see [the second day](troubleshooting.md#the-second-day-after-a-restart) | The start card says what it took over |
+| 3 | Let a basket open. Move the mouse over each row of `OPEN BASKET` | You can say where the next order and the breakeven are |
+| 4 | Press `W` and read what the account loses if price runs 5, 10 and 20 percent against the basket | You accept that figure, or you lower the size |
+| 5 | Try `CLOSE ALL TRADES` on the demo: one click arms it, the second closes | The button returns to `NO OPEN TRADES` |
+| 6 | Look at the tab `RESULTS` and, if you like, make the [trade report](tools.md) | The figures match the history of the terminal, apart from costs |
+| 7 | Decide where it will run: a VPS, or the virtual hosting of MetaTrader | The terminal stays on without your computer |
+
+A week shows that it runs. It does not show that it earns: a few baskets say little about a grid.
+
 ## Update
 
 1. Copy the new `ArkenAlpha.ex5` over the old one.
 2. Remove the EA from the chart and attach it again. An open basket is found and managed on.
-3. Check the version in the header of the cockpit.
+3. A card beside the cockpit names the version and says whether it took over your open basket.
 
 Something does not work? See [Troubleshooting](troubleshooting.md). Every input is explained in the [inputs reference](reference/inputs.md).
 

@@ -1,5 +1,6 @@
 import sys
 import unittest
+import unittest.mock
 from datetime import datetime
 from pathlib import Path
 
@@ -19,6 +20,19 @@ class FormatterTest(unittest.TestCase):
 
     def test_warnings_pass_through(self):
         self.assertTrue(notifier.Formatter().format(Event(datetime(2026, 12, 20), "HALT", "netting account")).startswith("HALT"))
+
+
+    def test_what_a_dry_run_shows_is_short_and_without_the_account(self):
+        f, t = notifier.Formatter(), datetime(2026, 12, 20)
+        for tag in ("WARN", "HALT", "RESUME"):
+            text = f.format(Event(t, tag, "account 51234567 is not licensed " + "x" * 9000))
+            self.assertIsNotNone(text)
+        with unittest.mock.patch.object(notifier.urllib.request, "urlopen") as net:
+            net.return_value.__enter__.return_value.read.return_value = b'{"ok": true}'
+            net.return_value.__enter__.return_value.readable = lambda: True
+            notifier.send("made-up", "1", "x" * 9000)
+            sent = net.call_args[0][0].data.decode()
+        self.assertEqual(sent.count("x" * 100), 40)
 
 
 if __name__ == "__main__":

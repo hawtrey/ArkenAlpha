@@ -17,7 +17,7 @@ body:
     id: build
     attributes:
       label: Terminal build and EA version
-      placeholder: "build 6410, ArkenAlpha 3.12"
+      placeholder: "build 6410, ArkenAlpha 3.13"
     validations:
       required: true
   - type: textarea

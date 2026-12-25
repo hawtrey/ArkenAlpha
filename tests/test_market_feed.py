@@ -58,6 +58,31 @@ class FeedTests(unittest.TestCase):
         self.assertIsNone(mf.lock(port))
         first.close()
 
+    def test_futures_and_mood(self):
+        pages = {"premiumIndex": b'{"lastFundingRate":"0.0001"}', "openInterestHist": b'[{"sumOpenInterest":"100"},{"sumOpenInterest":"103"}]',
+                 "fng": b'{"data":[{"value":"10"}]}', "deribit": b'{"result":{"data":[[0,1,1,1,38.2]]}}'}
+        pages |= {"coinbase": b'{"price":"101"}', "=BTCUSDT": b'{"price":"100"}', "USDCUSDT": b'{"price":"1"}', "global": b'{"data":{"market_cap_percentage":{"btc":58.94}}}'}
+        deriv, mood, us = mf.read_extra(NOW, get=lambda u: next(v for k, v in pages.items() if k in u))
+        self.assertEqual((round(us[0], 6), us[1]), (1.0, 58.94))
+        self.assertAlmostEqual(deriv[0], 0.01)
+        self.assertAlmostEqual(deriv[1], 3.0)
+        self.assertEqual((mood[0], round(mood[1], 2)), (10, 2.0))
+        text = mf.render(NOW, None, None, None, [], deriv, mood, us)
+        self.assertIn("deriv|0.0100|3.00", text)
+        self.assertIn("mood|10|2.00", text)
+        self.assertIn("us|1.000|58.9", text)
+        self.assertEqual(mf.read_extra(NOW, get=lambda u: b"{}"), (None, None, None))   # a source that changes its answer is skipped
+
+    def test_archive_keeps_every_refresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "gp_feed"
+            mf.archive(folder, NOW, (2, 1), (4, 3), None, (0.01, 3), None, None)
+            mf.archive(folder, NOW + 60, None, None, (0, 0, 0), None, (10, 2.0), (0.1, 58.9))
+            lines = next(folder.iterdir()).read_text().splitlines()
+            self.assertEqual(lines[0], mf.ARCHIVE_COLS)
+            self.assertEqual({ln.count(",") for ln in lines}, {mf.ARCHIVE_COLS.count(",")})
+            self.assertEqual(lines[1], f"{NOW},2,1,4,3,,,,0.01,3,,,,")
+
     def test_file_is_written_whole(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "gp_feed.txt"

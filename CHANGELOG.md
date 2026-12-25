@@ -2,10 +2,41 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 3.13 - 2026-12-25
+
+For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
 
 ### Added
-- `HEADLINES` box in the cockpit: crypto and world headlines, whole, with source and age. The market feed leaves out digests and explainers.
+- The cockpit on the left or on the right, and up to three figures of your choice pinned to its top.
+- `RESULTS` has three pages: the month, today hour by hour and the latest baskets. A click plays a closed basket again on the chart, order by order.
+- Volume at each price of the day and of the week, and the candles of the next timeframe around these. Off until you ask, the bot does not use them.
+- A zone whose edge changed its role carries a mark, and a click on a candle reads that candle.
+- Alerts have a level: a warning goes first and says NOW, the others travel together. Quiet hours at night and sounds are off until you turn them on.
+- Zones that something else deletes from the chart come back within seconds.
+- The start card says what was read back from the run before and what was worked out again.
+- `journal.py`: the report says the interval it covers, the days without a log and how many fills could be measured. `reconcile.py` shows the way from the trading result to the settled net and why a basket cannot be settled.
+- [Status](docs/status.md) with the known limits, a guide for the first week and one for the second day.
+- A click on the chart says what is there: the life of a zone, what a line is and how far price is from it, why the basket opened.
+- Four studies, off until you ask: sessions, volume weighted price, open gaps and resting liquidity. The bot does not use them.
+- Keys to leave only the candles, undo the last look and make everything larger or smaller. `CRYPTO` shows how much BTC moves in each hour.
+- With a basket open, one sentence says how far the next order and the trailing stop are, and every price of the basket shows its distance.
+- Every input says its unit and what it does. Old .set files keep working.
+- A wrong input opens a window that lists what to correct, and the start card names inputs that contradict each other.
+- Every order is asked to close once, and CLOSE ALL says what is still open.
+- The bot decides before it paints or writes to the phone.
+- One box with tabs under the cockpit, or a strip on low charts: `NEWS`, `CRYPTO`, `RESULTS` and `BOT`. `RESULTS` has a calendar of the month and the deepest open loss of a closed basket.
+- On a low chart whole blocks of the cockpit move to the tab `MORE`. Nothing shrinks or disappears.
+- A card explains every figure under the mouse, and key `K` lists every key.
+- Key `W`: what the account would lose if price ran 5, 10 or 20 percent against the basket. It only counts.
+- Themes, views, private mode, a ruler and the cockpit as one bar. What you choose survives a restart.
+- A bracket from the price to the next order while the basket is losing, with the distance that is left.
+- The latest zones of H4 and D1 as thin rails beside the price scale.
+- Closed baskets as a point on the chart, with the result in the tip. A click shows the line from the first order.
+- A tour on the first start, and after every start a card that says which build is running and whether it took over an open basket.
+- The mark of the brand in the header, and dates that name their month.
+- When the terminal paints slowly the cockpit rests, so the EA is back at the prices sooner.
+- Two messages a day to the phone: result, open basket, next event.
+- Market feed: funding, open interest, mood, US premium and headlines with source and age. Digests and explainers are left out.
 - `journal.py report --html`: the report as one page to read or send, `--days` for a period, `--percent` without money.
 - [Getting started](docs/getting-started.md) and [Troubleshooting](docs/troubleshooting.md).
 - `Waiting for` in the cockpit names what holds back a new basket. The state turns red when algo trading is off or the terminal is offline.
@@ -13,6 +44,9 @@ All notable changes to this project are documented here.
 - Name and time of each USD event beside its line on the chart.
 
 ### Changed
+- `Est. loss at level 8` replaces `Risk at level 8`: it is a projection, not what is lost now.
+- The open basket comes first in the cockpit.
+- Stronger zones, smoother averages and a volume profile with separate rows and a bright busiest price.
 - Each language shows the net profit in its own currency, with the amount in euros and the date of the rate.
 - Money with thousands separators, days left beside the licence, and a green that stands apart from the red for colour-blind users.
 - New icon that stays legible at small sizes and a new cover image.

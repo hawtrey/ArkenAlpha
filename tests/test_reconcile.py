@@ -198,6 +198,21 @@ class CompareTest(unittest.TestCase):
             unresolved = [dict(x, position="") if x["ticket"] == 112 else x for x in after_restart]
             row = reconcile.compare(db, reconcile.settle(unresolved))[0]
             self.assertEqual((row["settled"], row["gap"]), (None, None))  # unresolved identifier stays pending
+            told = "\n".join(reconcile.text(unresolved, [row]))
+            self.assertIn("position 11: 0.5 lots in and 0 out", told)
+            self.assertIn("ticket 111 position 11", told)
+            self.assertIn("ticket 112 position -", told)                  # the row nobody claims is shown too
+
+    def test_bridge_adds_up_and_loose_charges_stay_visible(self):
+        charge = deal(500, "", "commission", "in", profit=-0.75)
+        deals = [*POS10, *POS11, POS10[0], charge, charge, deal(1, "", "balance", "in", profit=1000.0)]
+        self.assertEqual(reconcile.bridge(deals, {"10", "11"}), {"trading result": 42.0, "swap": -3.5, "commission": -9.0, "fees": -0.5})       # 29.00, as settled
+        told = "\n".join(reconcile.text(deals, [{"id": 1, "positions": ["10", "11"], "estimate": 23.5, "settled": 29.0, "gap": 5.5}]))
+        self.assertIn("trading result +42.00  swap -3.50  commission -9.00  fees -0.50  = settled +29.00", told)
+        self.assertIn("In no basket: -0.75", told)
+        self.assertNotIn("1000", told)
+        self.assertEqual(reconcile.why_open(deals, "77")[0], "not in the export")
+        self.assertIn("no usable volume", reconcile.why_open([deal(1, "9", "buy", "in", volume="")], "9")[0])
 
 
 if __name__ == "__main__":

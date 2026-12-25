@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -24,15 +24,16 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+¥12,367</h2><sub>净利润，+1,731 欧元，按 12 月 24 日汇率</sub></td>
-<td align="center" width="25%"><h2>+24.2%</h2><sub>自 2026 年 12 月 19 日起账户增长</sub></td>
-<td align="center" width="25%"><h2>42 / 42</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" width="25%"><h2>+¥13,949</h2><sub>隔夜利息和佣金前的预估利润，+1,953 欧元，按 12 月 24 日汇率</sub></td>
+<td align="center" width="25%"><h2>+27.3%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
+<td align="center" width="25%"><h2>47 / 48</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>
 
-<sub>模拟账户实时测试，更新于 2026 年 12 月 24 日。 <a href="#forward-test">查看图表</a></sub>
+<sub>模拟账户实时测试，更新于 2026 年 12 月 25 日。 <a href="#forward-test">查看图表</a></sub>
 
+**[网站](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[实时测试](#forward-test)** &nbsp;·&nbsp;
 **[获取 ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[驾驶舱](#the-cockpit)** &nbsp;·&nbsp;
@@ -60,10 +61,10 @@
 
 ## 实时测试
 
-当前版本以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
+ArkenAlpha 以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 24 日：42 个篮子平仓，其中 42 个盈利，+24.2%" width="100%">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 25 日：48 个篮子平仓，其中 47 个盈利，+27.3%" width="100%">
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
@@ -114,7 +115,7 @@ I accept the ArkenAlpha EULA. I ask for delivery to start now and understand tha
 <details>
 <summary><b>需要多少资金？</b></summary>
 
-没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Risk at level 8`，即真实风险敞口。请先用模拟账户。
+没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Est. loss at level 8`，即真实风险敞口。请先用模拟账户。
 
 </details>
 
@@ -208,7 +209,7 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 | 方面 | 说明 |
 |---|---|
 | 入场 | 三类信号，一个优先顺序 |
-| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Risk at level 8` |
+| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Est. loss at level 8` |
 | 提醒 | 推送到手机：篮子开仓和平仓、回撤 5% 和 10%、15 分钟后的美元新闻 |
 | 校验 | 启动时检查每个参数，消息会写明参数名、允许范围和收到的值 |
 | 安全 | 对冲账户和 BTCUSD 检查，点差、时段和横盘过滤，可选的日目标、浮动目标和净值止损 |

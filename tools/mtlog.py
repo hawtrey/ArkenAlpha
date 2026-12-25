@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -21,6 +22,27 @@ class Event:
 def find_logs_dir() -> Path:
     """MQL5/Logs next to this repository (the repository root is the MQL5 data folder)."""
     return Path(__file__).resolve().parent.parent / "Logs"
+
+
+def reading(seen: Counter) -> str:
+    """What an import read and what it had to leave, from the counter of iter_events."""
+    text = f"{seen['files']} logs, {seen['lines']} lines: {seen['events']} understood, {seen['other']} of other programs or without a tag"
+    if seen["broken"]:
+        text += f", {seen['broken']} broken"
+    if seen["encoding"]:
+        text += f". {seen['encoding']} logs in an unknown encoding, some of their text may be lost"
+    return text
+
+
+def decodes(raw: bytes) -> bool:
+    """False when no known encoding fits and read_text has to replace characters."""
+    for enc in ("utf-16", "utf-8-sig", "cp1252"):
+        try:
+            raw.decode(enc)
+            return True
+        except UnicodeError:
+            continue
+    return False
 
 
 def read_text(path: Path) -> str:
@@ -49,13 +71,19 @@ def day_of(path: Path) -> datetime | None:
         return None
 
 
-def iter_events(logs_dir: Path, tags: set[str] | None = None) -> Iterator[Event]:
-    """All events of every daily log, oldest first. Keeps only the given tags when provided."""
+def iter_events(logs_dir: Path, tags: set[str] | None = None, seen: Counter | None = None, since: str = "", until: str = "9999") -> Iterator[Event]:
+    """All events of the daily logs from `since` to before `until` (YYYYMMDD), oldest first. Keeps only the given tags when provided; `seen` counts what was read."""
     for path in sorted(logs_dir.glob("*.log")):
         day = day_of(path)
-        if day is None:
+        if day is None or not since <= path.stem < until:
             continue
+        if seen is not None:
+            seen["files"] += 1
+            seen["encoding"] += not decodes(path.read_bytes())
         for line in read_text(path).splitlines():
             ev = parse_line(line, day)
+            if seen is not None and line.strip():
+                seen["lines"] += 1
+                seen["events" if ev else "other" if line.count("\t") >= 4 else "broken"] += 1
             if ev and (tags is None or ev.tag in tags):
                 yield ev

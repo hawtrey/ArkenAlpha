@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](docs/how-it-works.md)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
@@ -25,15 +25,16 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$1,852</h2><sub>net profit, +1,731 EUR at the rate of 24 Dec</sub></td>
-<td align="center" width="25%"><h2>+24.2%</h2><sub>account growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>42 / 42</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></td>
+<td align="center" width="25%"><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>47 / 48</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 24 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, updated 25 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
+**[Website](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[The cockpit](#the-cockpit)** &nbsp;·&nbsp;
@@ -56,13 +57,13 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 
 ## Forward test
 
-The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
+ArkenAlpha trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 24 December 2026: 42 of 42 baskets closed in profit, +24.2 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 25 December 2026: 47 of 48 baskets closed in profit, +27.3 percent" width="100%">
 </div>
 
-<sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>
+<sub>Demo account, closed baskets only, estimated net before swap and commission. Evidence [F1](docs/validation.md#evidence). Past results do not guarantee future results.</sub>
 
 ## Get ArkenAlpha
 
@@ -111,7 +112,7 @@ Any MetaTrader 5 broker that offers `BTCUSD` on a **hedging** account. The EA ch
 <details>
 <summary><b>How much capital do I need?</b></summary>
 
-There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Risk at level 8`, the real exposure, before the first trade. Start on a demo account.
+There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Est. loss at level 8`, what the account would lose there, before the first trade. Start on a demo account.
 
 </details>
 
@@ -182,7 +183,13 @@ The real interface with an example basket. Account amounts are masked. [See the 
 <details>
 <summary><b>Read the dashboard and chart overlays</b></summary>
 
-- **What matters comes first.** Floating P&L, grid level and the risk at level 8 sit on top. Basket figures appear only while orders are open.
+- **What matters comes first.** Floating P&L, grid level and the estimated loss at level 8 sit on top. The open basket comes next, only while there are orders.
+- **One size on every chart.** On a low chart whole blocks move to the tab `MORE`, nothing shrinks or disappears.
+- **One box with tabs.** News, crypto, results of the month and the facts of the bot.
+- **Your layout.** The cockpit on the left or on the right, and up to three figures pinned to its top.
+- **Any closed basket, again.** `RESULTS` has the month, today hour by hour and the latest baskets. A click plays one on the chart, order by order.
+- **The next order in sight.** A bracket joins the price and the next order while the basket is losing.
+- **Every key on a card.** Key `K` lists them: views, themes, ruler, private mode, what if price runs.
 - **Names that stay out of the way.** Zone names take the spot that hides the least, and older zones are fainter than the current one.
 - **Scales to any screen.** All drawing is in logical pixels and a scale layer converts them using the DPI the terminal
   reports. The factor is re-checked every second, so dragging the chart to another monitor rebuilds the cockpit.
@@ -207,7 +214,7 @@ The real interface with an example basket. Account amounts are masked. [See the 
 | Area | Detail |
 |---|---|
 | Entries | Three signal families, one priority order |
-| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Risk at level 8` |
+| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Est. loss at level 8` |
 | Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
 | Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
 | Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
@@ -225,7 +232,8 @@ The cockpit shows the risk before the first trade. [What has been measured and w
 
 | Page | What you find there |
 |---|---|
-| [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, updates |
+| [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, the first week, updates |
+| [Status](docs/status.md) | Versions, known limits and what comes next |
 | [Troubleshooting](docs/troubleshooting.md) | What each message means and what to do |
 | [How it works](docs/how-it-works.md) | The tick pipeline, signals, structure, grid and exits |
 | [Configuration](docs/configuration.md) | Defaults, profiles, risk based lot and which positions the EA manages |

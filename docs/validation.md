@@ -2,6 +2,19 @@
 
 What has been measured, what has not, and what comes next.
 
+## Evidence
+
+Every result on the public pages carries one of these labels.
+
+| Label | What it is | Account and prices | Costs | Status |
+|---|---|---|---|---|
+| **F1** | Forward test, the growth chart of the main page | Demo account, live prices, since 19 Dec 2026 | Estimated before swap and commission | Running. Closed baskets only, a few days |
+| **S1** | Grid step that follows volatility, against a fixed one | Simulation on M1 bars, 2023 to 2026 | Without swap and commission | Consistent in the four years |
+| **S2** | Entry signals against random entries | Simulation on M1 bars, 2023 to 2026 | Without swap and commission | No proven edge |
+| **T1** | Strategy Tester with real ticks | | | **Not done yet** |
+
+A demo account fills orders without a real counterparty, and a simulation on bars does not see what happens inside a minute.
+
 ## Status and validation
 
 - Compiles with **0 errors and 0 warnings**, and every module also compiles on its own.
@@ -11,13 +24,13 @@ What has been measured, what has not, and what comes next.
 
 ## Simulation results
 
-One lever was consistent across four years of simulation: **making the grid step follow volatility**.
+**S1.** One lever was consistent across four years of simulation: **making the grid step follow volatility**.
 
 <div align="center">
 <img src="img/adaptive-step.png" alt="Maximum drawdown, fixed step versus adaptive step, 2023 to 2026" width="80%">
 </div>
 
-The entry signals, on the other hand, **showed no statistically significant edge over random entries**
+**S2.** The entry signals, on the other hand, **showed no statistically significant edge over random entries**
 (915,000 parameter combinations passed a robust test about as often as random twins). Risk is decided by the grid,
 which is why the project invests in the grid, the cockpit and the risk controls rather than in more signals.
 

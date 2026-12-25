@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Settled result per position from a deal export, compared with the journal estimate. Read-only."""
+"""Settled result per position from a deal export, compared with the journal estimate. Read-only.
+
+    python tools/reconcile.py Files/gp_journal.sqlite deals.csv
+
+For each closed basket: trading result, swap, commission and fees, one after the other down to the settled net. A basket that cannot be
+settled says which position stops it and shows the deals behind it. Charges that belong to no basket are listed at the end.
+"""
 import argparse
 import csv
 import re
@@ -55,6 +61,41 @@ def settle(deals: list[dict]) -> dict[str, dict]:
     return {k: {**v, "net": round(v["net"], 2)} for k, v in pos.items()}
 
 
+PARTS = {"profit": "trading result", "swap": "swap", "commission": "commission", "fee": "fees"}
+
+
+def bridge(deals: list[dict], ids: set[str]) -> dict[str, float]:
+    """The steps from the trading result to the net of these positions."""
+    own = [d for d in _trades(deals) if str(d["position"]) in ids]
+    return {name: round(sum(float(d.get(key) or 0) for d in own), 2) for key, name in PARTS.items()}
+
+
+def why_open(deals: list[dict], pid: str) -> tuple[str, list[dict]]:
+    """Why this position does not count as settled, and its rows of the export."""
+    rows = [d for d in _trades(deals) if str(d["position"]) == pid]
+    if not rows:
+        return "not in the export", []
+    odd = [d for d in rows if not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", str(d.get("volume", "")).strip()) or str(d["entry"]).lower() not in {"in", *OUT_ENTRIES}]
+    if odd:
+        return f"ticket {odd[0]['ticket']} has no usable volume or direction", rows
+    went = {side: sum((Decimal(str(d["volume"]).strip()) for d in rows if (str(d["entry"]).lower() == "in") == side), Decimal()) for side in (True, False)}
+    return f"{went[True]} lots in and {went[False]} out", rows
+
+
+def unmatched(deals: list[dict], ids: set[str]) -> list[dict]:
+    """Money in the export that belongs to no basket: other positions, and charges that are not a trade. Deposits are left out."""
+    seen: set[str] = set()
+    out = []
+    for d in deals:
+        ticket, kind = str(d["ticket"]), str(d["type"]).lower()
+        if ticket in seen or kind in {"balance", "credit"} or (kind in TRADE_TYPES and str(d["position"]) in ids):
+            continue
+        seen.add(ticket)
+        if round(_cash(d), 2):
+            out.append(d)
+    return out
+
+
 def _server_time(value: str, source: str) -> datetime:
     stamp = str(value).strip()
     for fmt in ("%Y.%m.%d %H:%M", "%Y.%m.%d %H:%M:%S", "%Y.%m.%d %H:%M:%S.%f", "%Y.%m.%d"):
@@ -104,8 +145,31 @@ def compare(db: Path, settled: dict[str, dict]) -> list[dict]:
         known = [settled[i] for i in ids if i in settled and settled[i]["closed"]]
         complete = bool(ids) and len(known) == len(ids)
         net = round(sum(k["net"] for k in known), 2)
-        out.append({"id": r["id"], "estimate": r["net"], "settled": net if complete else None,
+        out.append({"id": r["id"], "positions": ids, "estimate": r["net"], "settled": net if complete else None,
                     "gap": round(net - r["net"], 2) if complete else None})
+    return out
+
+
+def row(d: dict) -> str:
+    return (f"ticket {d['ticket']} position {d['position'] or '-'} {d['type']} {d['entry']} {d.get('volume') or '-'} lots, "
+            + ", ".join(f"{name} {float(d.get(key) or 0):+.2f}" for key, name in PARTS.items() if float(d.get(key) or 0)))
+
+
+def text(deals: list[dict], baskets: list[dict]) -> list[str]:
+    out, settled, mine = [], settle(deals), {i for b in baskets for i in b["positions"]}
+    for b in baskets:
+        if b["settled"] is not None:
+            steps = "  ".join(f"{name} {v:+.2f}" for name, v in bridge(deals, set(b["positions"])).items())
+            out.append(f"Basket {b['id']}: {steps}  = settled {b['settled']:+.2f}  (journal {b['estimate']:+.2f}, difference {b['gap']:+.2f})")
+            continue
+        out.append(f"Basket {b['id']}: not settled, journal {b['estimate']:+.2f}" + ("" if b["positions"] else ", the journal has no position numbers for it"))
+        for pid in b["positions"]:
+            if not settled.get(pid, {}).get("closed"):
+                why, rows = why_open(deals, pid)
+                out += [f"  position {pid}: {why}", *(f"    {row(d)}" for d in rows)]
+    loose = unmatched(deals, mine)
+    if loose:
+        out += [f"In no basket: {sum(map(_cash, loose)):+.2f}", *(f"  {row(d)}" for d in loose)]
     return out
 
 
@@ -116,9 +180,8 @@ def main() -> int:
                     "(plain decimal lots required to confirm closure)")
     args = ap.parse_args()
     with args.deals_csv.open(newline="", encoding="utf-8") as f:
-        settled = settle(list(csv.DictReader(f)))
-    for row in compare(args.db, settled):
-        print(row)
+        deals = list(csv.DictReader(f))
+    print("\n".join(text(deals, compare(args.db, settle(deals)))))
     return 0
 
 

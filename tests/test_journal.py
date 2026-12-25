@@ -1,8 +1,10 @@
+import re
 import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import datetime
+from collections import Counter
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -48,6 +50,61 @@ class JournalTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ImportTest(unittest.TestCase):
+    def test_what_was_left_out_is_counted(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "20261220.log").write_text(SAMPLE + "\nCN\t0\t10:14:57.771\tOther (EURUSD,M5)\tno tag\nhalf a li", encoding="utf-16")
+            (Path(d) / "20261221.log").write_bytes(b"\x81\x8d\x90")
+            seen = Counter()
+            n = len(list(mtlog.iter_events(Path(d), None, seen)))
+        self.assertEqual((seen["files"], seen["events"], seen["other"], seen["encoding"]), (2, n, 1, 1))
+        self.assertEqual(seen["lines"], seen["events"] + seen["other"] + seen["broken"])
+        self.assertIn("unknown encoding", mtlog.reading(seen))
+
+    def test_the_interval_and_the_days_without_a_log(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertNotIn("Experts log", journal.coverage(Path(d), date(2026, 12, 20), date(2026, 12, 22)))
+            for day in (20, 22):
+                (Path(d) / f"202612{day}.log").touch()
+            text = journal.coverage(Path(d), date(2026, 12, 20), date(2026, 12, 22))
+            self.assertIn("20 Dec 2026 to 22 Dec 2026, 3 days", text)
+            self.assertIn("1 without an Experts log: 21 Dec.", text)
+
+
+@unittest.skipUnless((Path(__file__).resolve().parents[1] / "Experts").is_dir(), "needs the source of the EA")
+class MigrationTest(unittest.TestCase):
+    """The statements of the EA itself, on a journal of the first version, twice in a row."""
+    MODULES = Path(__file__).resolve().parents[1] / "Experts/ArkenAlpha/Modules"
+
+    def upgrade(self, con):
+        made = 0
+        for name in ("Journal.mqh", "Fills.mqh", "After.mqh"):
+            text = (self.MODULES / name).read_text(encoding="utf-8-sig")
+            for call in re.finditer(r'JExec\(("CREATE TABLE.*?")\);|JAddColumn\("(\w+)", "(\w+)"(?:, "(\w+)")?\)', text, re.S):
+                if call[1]:
+                    con.execute("".join(re.findall(r'"([^"]*)"', call[1])))
+                    continue
+                table = call[4] or "baskets"
+                if not con.execute(f"SELECT COUNT(*) FROM pragma_table_info('{table}') WHERE name=?", (call[2],)).fetchone()[0]:
+                    con.execute(f"ALTER TABLE {table} ADD COLUMN {call[2]} {call[3]}")
+                    made += 1
+        con.commit()
+        return made
+
+    def test_twice_keeps_every_closed_basket(self):
+        con = sqlite3.connect(":memory:")
+        con.execute("CREATE TABLE baskets(id INTEGER PRIMARY KEY AUTOINCREMENT, opened TEXT, closed TEXT, side TEXT, signal TEXT, first_lot REAL, entry REAL, levels INTEGER, orders INTEGER, lots REAL,"
+                    "exit_reason TEXT, net REAL, equity_after REAL, adopted INTEGER, hours REAL, mae REAL, detail TEXT, status TEXT)")
+        con.executemany("INSERT INTO baskets(opened, closed, side, net, status) VALUES(?, ?, 'BUY', ?, ?)", [("a", "b", 5.0, "closed"), ("c", "d", -2.0, "closed"), ("e", None, None, "open")])
+        before = con.execute("SELECT id, opened, closed, side, net, status FROM baskets").fetchall()
+        self.assertEqual(self.upgrade(con), 7)
+        con.execute("UPDATE baskets SET net_settled = 4.5, pos_ids = '1,2' WHERE id = 1")
+        self.assertEqual(self.upgrade(con), 0)
+        self.assertEqual(con.execute("SELECT id, opened, closed, side, net, status FROM baskets").fetchall(), before)
+        self.assertEqual(con.execute("SELECT net_settled, pos_ids, after_end FROM baskets WHERE id = 1").fetchone(), (4.5, "1,2", None))
+        con.close()
 
 
 class EaDatabaseTest(unittest.TestCase):

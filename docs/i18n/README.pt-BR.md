@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.12-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -24,15 +24,16 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+R$ 10.460</h2><sub>lucro líquido, +1.731 EUR ao câmbio de 24 dez</sub></td>
-<td align="center" width="25%"><h2>+24,2%</h2><sub>crescimento da conta desde 19 dez 2026</sub></td>
-<td align="center" width="25%"><h2>42 / 42</h2><sub>cestas fechadas com lucro</sub></td>
+<td align="center" width="25%"><h2>+R$ 11.798</h2><sub>lucro estimado antes de swap e comissão, +1.953 EUR ao câmbio de 24 dez</sub></td>
+<td align="center" width="25%"><h2>+27,3%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
+<td align="center" width="25%"><h2>47 / 48</h2><sub>cestas fechadas com lucro</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
 </table>
 
-<sub>Teste em tempo real em conta demo, atualizado em 24 dez 2026. <a href="#forward-test">Ver o gráfico</a></sub>
+<sub>Teste em tempo real em conta demo, atualizado em 25 dez 2026. <a href="#forward-test">Ver o gráfico</a></sub>
 
+**[Página web](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
 **[Obter o ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[O cockpit](#the-cockpit)** &nbsp;·&nbsp;
@@ -60,10 +61,10 @@ discussões. O EA é distribuído como build licenciado, veja [Obter o ArkenAlph
 
 ## Teste em tempo real
 
-A versão atual operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
+ArkenAlpha operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 24 de dezembro de 2026: 42 de 42 cestas fechadas com lucro, +24,2 por cento" width="100%">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 25 de dezembro de 2026: 47 de 48 cestas fechadas com lucro, +27,3 por cento" width="100%">
 </div>
 
 <sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
@@ -117,7 +118,7 @@ Qualquer corretora MetaTrader 5 que ofereça `BTCUSD` numa conta **hedging**. O 
 <details>
 <summary><b>Quanto capital eu preciso?</b></summary>
 
-Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Risk at level 8`, a exposição real, antes da primeira operação. Comece numa conta demo.
+Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Est. loss at level 8`, a exposição real, antes da primeira operação. Comece numa conta demo.
 
 </details>
 
@@ -215,7 +216,7 @@ A interface real com uma cesta de exemplo. Os valores da conta estão ocultos. [
 | Área | Detalhe |
 |---|---|
 | Entradas | Três famílias de sinais, uma ordem de prioridade |
-| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Risk at level 8` |
+| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Est. loss at level 8` |
 | Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
 | Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
 | Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |
