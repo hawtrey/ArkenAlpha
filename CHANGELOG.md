@@ -5,6 +5,9 @@ All notable changes to this project are documented here.
 ## 3.13 - unreleased
 
 ### Added
+- A click on the chart says what is there: the life of a zone, what a line is and how far price is from it, why the basket opened.
+- Four studies, off until you ask: sessions, volume weighted price, open gaps and resting liquidity. The bot does not use them.
+- Keys to leave only the candles, undo the last look and make everything larger or smaller. `CRYPTO` shows how much BTC moves in each hour.
 - With a basket open, one sentence says how far the next order and the trailing stop are, and every price of the basket shows its distance.
 - Every input says its unit and what it does. Old .set files keep working.
 - A wrong input opens a window that lists what to correct, and the start card names inputs that contradict each other.
