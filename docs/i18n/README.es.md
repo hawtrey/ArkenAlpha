@@ -24,10 +24,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+1.953 €</h2><sub>beneficio estimado antes de swap y comisión</sub></td>
-<td align="center" width="25%"><h2>+27,3 %</h2><sub>crecimiento por cestas cerradas desde el 19 dic 2026</sub></td>
-<td align="center" width="25%"><h2>47 / 48</h2><sub>cestas cerradas en beneficio</sub></td>
-<td align="center" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
+<td align="center" valign="top" width="25%"><h2>+1.953 €</h2><sub>beneficio estimado antes de swap y comisión</sub></td>
+<td align="center" valign="top" width="25%"><h2>+27,3 %</h2><sub>crecimiento por cestas cerradas desde el 19 dic 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>cestas cerradas en beneficio</sub></td>
+<td align="center" valign="top" width="25%"><h2>99 €</h2><sub>al mes, o 399 € de por vida</sub></td>
 </tr>
 </table>
 
@@ -91,7 +91,8 @@ Ejemplo de primer mensaje:
 Hola, quiero ArkenAlpha, plan mensual.
 Cuenta: 12345678
 Bróker: <tu bróker>
-I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand
+that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 El plan de por vida cuesta casi lo mismo que cuatro meses del mensual. Cuando un build mensual llega a su fecha final, el EA no abre cestas nuevas

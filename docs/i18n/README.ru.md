@@ -24,10 +24,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+171 071 ₽</h2><sub>расчётная прибыль до свопа и комиссии, +1 953 EUR по курсу на 25 дек</sub></td>
-<td align="center" width="25%"><h2>+27,3%</h2><sub>рост по закрытым корзинам с 19 дек 2026</sub></td>
-<td align="center" width="25%"><h2>47 / 48</h2><sub>корзин закрыто в плюс</sub></td>
-<td align="center" width="25%"><h2>99 EUR</h2><sub>в месяц или 399 EUR навсегда</sub></td>
+<td align="center" valign="top" width="25%"><h2>+171 071 ₽</h2><sub>расчётная прибыль до свопа и комиссии, +1 953 EUR по курсу на 25 дек</sub></td>
+<td align="center" valign="top" width="25%"><h2>+27,3%</h2><sub>рост по закрытым корзинам с 19 дек 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>корзин закрыто в плюс</sub></td>
+<td align="center" valign="top" width="25%"><h2>99 EUR</h2><sub>в месяц или 399 EUR навсегда</sub></td>
 </tr>
 </table>
 
@@ -91,7 +91,8 @@ ArkenAlpha торгует BTCUSD по реальным рыночным цена
 Здравствуйте, хочу ArkenAlpha, месячный план.
 Счёт: 12345678
 Брокер: <ваш брокер>
-I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand
+that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 Бессрочный план стоит почти столько же, сколько четыре месяца месячного. Когда месячная сборка доходит до даты окончания, советник не открывает новых

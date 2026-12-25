@@ -22,7 +22,7 @@ From the file you received to a bot that is ready, in about ten minutes. Use a *
 
 ## Check that it runs
 
-The cockpit appears on the left of the chart.
+The cockpit appears on the left of the chart. Key `X` moves it to the right when the chart is wide enough.
 
 | Look at | It should say |
 |---|---|
@@ -61,6 +61,7 @@ The estimated loss at level 8 is not the most a basket can lose. The default gri
 2. In the terminal open *Tools > Options > Notifications*, paste the ID, tick *Enable Push notifications* and press *Test*.
 
 You get a message when a basket opens or closes, at 5 and 10 percent drawdown, and 15 minutes before high-impact USD news.
+The switch `QUIET` in the tab `BOT` keeps the messages of the night for one summary in the morning. A warning never waits.
 
 ## Keep it running
 

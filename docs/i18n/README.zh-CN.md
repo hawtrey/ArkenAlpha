@@ -24,10 +24,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+¥13,949</h2><sub>隔夜利息和佣金前的预估利润，+1,953 欧元，按 12 月 24 日汇率</sub></td>
-<td align="center" width="25%"><h2>+27.3%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
-<td align="center" width="25%"><h2>47 / 48</h2><sub>篮子盈利平仓</sub></td>
-<td align="center" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
+<td align="center" valign="top" width="25%"><h2>+¥13,949</h2><sub>隔夜利息和佣金前的预估利润，+1,953 欧元，按 12 月 24 日汇率</sub></td>
+<td align="center" valign="top" width="25%"><h2>+27.3%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
+<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" valign="top" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>
 
@@ -90,7 +90,8 @@ ArkenAlpha 以真实市场价格交易 BTCUSD。每个已平仓篮子都按账�
 您好，我想购买 ArkenAlpha 月度方案。
 账号：12345678
 经纪商：<您的经纪商>
-I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand
+that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 终身方案的价格约等于四个月的月度方案。月度版本到期后，EA 不再开新篮子，但会继续管理已开的篮子直到平仓，不会无人看管。

@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with the cockpit: the state at the top right and the `Waiting for` row name the reason in most cases.
+Start with the cockpit: the state at the top right and the sentence that starts with `Waiting for` name the reason in most cases.
 The details are in *Toolbox > Experts*, one line per event, with a tag in brackets.
 
 ## The EA does not start
@@ -63,12 +63,12 @@ has not been changed. Then [ask](#ask-for-help).
 | Panel too large or too small | It follows the screen scaling of Windows. A chart that is too low gets a shorter panel |
 | Panel folded | Click its header |
 | `Optional feed, not set up` or `Feed silent for` in `CRYPTO` | The bot does not need it. To see the data, start [`tools/market_feed.py`](../tools/market_feed.py) beside the terminal |
-| `NEWS no data` | The terminal is still loading its economic calendar. It retries every two minutes |
+| `Calendar still loading` in `NEWS` | The terminal is still loading its economic calendar. It retries every two minutes |
 | An old version in the header | Remove the EA from the chart and attach it again |
 
 ## No messages on the phone
 
-`[PUSH] disabled: set your MetaQuotes ID` means the ID is missing. Set it as in [Getting started](getting-started.md#alerts-on-your-phone),
+`[PUSH] disabled: set your MetaQuotes ID` in the log, or `Phone not set up` in the tab `BOT`, means the ID is missing. Set it as in [Getting started](getting-started.md#alerts-on-your-phone),
 then attach the EA again.
 
 ## Ask for help
