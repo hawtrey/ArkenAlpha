@@ -25,15 +25,16 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$1,938</h2><sub>est. profit before swap and commission, +1,812 EUR at the rate of 24 Dec</sub></td>
-<td align="center" width="25%"><h2>+25.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>44 / 45</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></td>
+<td align="center" width="25%"><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>47 / 48</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
 <sub>Forward test on a demo account, updated 25 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
+**[Website](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
 **[The cockpit](#the-cockpit)** &nbsp;·&nbsp;
@@ -56,10 +57,10 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 
 ## Forward test
 
-The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
+ArkenAlpha trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 25 December 2026: 44 of 45 baskets closed in profit, +25.3 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 25 December 2026: 47 of 48 baskets closed in profit, +27.3 percent" width="100%">
 </div>
 
 <sub>Demo account, closed baskets only, estimated net before swap and commission. Evidence [F1](docs/validation.md#evidence). Past results do not guarantee future results.</sub>
@@ -185,6 +186,8 @@ The real interface with an example basket. Account amounts are masked. [See the 
 - **What matters comes first.** Floating P&L, grid level and the estimated loss at level 8 sit on top. The open basket comes next, only while there are orders.
 - **One size on every chart.** On a low chart whole blocks move to the tab `MORE`, nothing shrinks or disappears.
 - **One box with tabs.** News, crypto, results of the month and the facts of the bot.
+- **Your layout.** The cockpit on the left or on the right, and up to three figures pinned to its top.
+- **Any closed basket, again.** `RESULTS` has the month, today hour by hour and the latest baskets. A click plays one on the chart, order by order.
 - **The next order in sight.** A bracket joins the price and the next order while the basket is losing.
 - **Every key on a card.** Key `K` lists them: views, themes, ruler, private mode, what if price runs.
 - **Names that stay out of the way.** Zone names take the spot that hides the least, and older zones are fainter than the current one.

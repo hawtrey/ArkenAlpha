@@ -4,12 +4,13 @@ import unittest
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
+SITE = "https://hawtrey.github.io/ArkenAlpha/"          # where GitHub Pages serves the folder docs
 PAGE = (DOCS / "index.html").read_text(encoding="utf-8")
 
 
 class SiteTest(unittest.TestCase):
     def test_every_file_and_anchor_exists(self):
-        for name in re.findall(r'(?:src|srcset|content)="(img/[^"]+)"', PAGE) + re.findall(r'<link[^>]+href="([^"]+)"', PAGE):
+        for name in re.findall(r'(?:src|srcset|content)="(img/[^"]+)"', PAGE.replace(SITE, "")) + re.findall(r'<link[^>]+href="([^"]+)"', PAGE.replace(f'href="{SITE}"', "")):
             self.assertTrue((DOCS / name).is_file(), name)
         for anchor in re.findall(r'href="#([^"]+)"', PAGE):
             self.assertIn(f'id="{anchor}"', PAGE)

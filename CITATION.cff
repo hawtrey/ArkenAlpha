@@ -3,7 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "ArkenAlpha: adaptive one-direction grid engine for BTCUSD on MetaTrader 5"
 type: software
 version: "3.13"
-date-released: 2026-12-24
+date-released: 2026-12-25
 authors:
   - alias: arkenmq5
 repository-code: "https://github.com/hawtrey/ArkenAlpha"

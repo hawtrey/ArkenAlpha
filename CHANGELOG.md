@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 3.13 - unreleased
+## 3.13 - 2026-12-25
 
 For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
 

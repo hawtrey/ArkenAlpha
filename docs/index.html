@@ -9,7 +9,11 @@
 <meta name="theme-color" content="#0b0d13">
 <meta property="og:title" content="ArkenAlpha">
 <meta property="og:description" content="Adaptive grid engine for BTCUSD on MetaTrader 5">
-<meta property="og:image" content="img/social-preview.png">
+<meta property="og:image" content="https://hawtrey.github.io/ArkenAlpha/img/social-preview.png">
+<meta property="og:url" content="https://hawtrey.github.io/ArkenAlpha/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hawtrey.github.io/ArkenAlpha/">
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="site.css">
 </head>
@@ -28,7 +32,7 @@
   <figure class="shot">
     <picture>
       <source media="(max-width: 800px)" srcset="img/site/cockpit-top.webp" width="305" height="356">
-      <img src="img/site/chart.webp" width="1877" height="1259" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, an accumulation zone with its volume profile, and the levels of an open basket on the right">
+      <img src="img/site/chart.webp" width="1877" height="1259" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, a range with its volume profile, and the levels of an open basket on the right">
     </picture>
     <figcaption>The real interface with an example basket of buy orders: the sentence under the grid level says how far the next order and the trailing stop are. Asterisks stand for the amounts of the account. <span class="phone"><a href="img/site/cockpit.webp">See the full cockpit</a>.</span></figcaption>
   </figure>
@@ -36,14 +40,14 @@
 
 <section class="wrap" id="results">
   <h2>Forward test</h2>
-  <p>The current build trading BTCUSD on real market prices, on a demo account. Every closed basket is plotted as account growth in percent.</p>
+  <p>ArkenAlpha trading BTCUSD on real market prices, on a demo account. Every closed basket is plotted as account growth in percent.</p>
   <p class="when">Demo account, closed baskets only, estimated before swap and commission, updated 25 Dec 2026.</p>
   <div class="kpis">
-    <div><h2>+$1,938</h2><sub>est. profit before swap and commission, +1,812 EUR at the rate of 24 Dec</sub></div>
-    <div><h2>+25.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
-    <div><h2>44 / 45</h2><sub>baskets closed in profit</sub></div>
+    <div><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></div>
+    <div><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
+    <div><h2>47 / 48</h2><sub>baskets closed in profit</sub></div>
   </div>
-  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 25 December 2026: 44 of 45 baskets closed in profit, +25.3 percent"></picture>
+  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 25 December 2026: 47 of 48 baskets closed in profit, +27.3 percent"></picture>
   <p class="fine">Evidence <a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/validation.md#evidence">F1</a>: a forward test of a few days. The chart counts closed baskets only. Past results do not guarantee future results.</p>
 </section>
 
@@ -103,12 +107,14 @@
         <dt>The open basket before the account</dt><dd>Orders, breakeven, next grid, trailing stop and target, each with its distance, and the margin level.</dd>
         <dt>News, crypto and results in one box</dt><dd>High impact USD events with the time left, market flow, and a calendar of the month.</dd>
         <dt>CLOSE ALL takes two clicks</dt><dd>One slip does not close a basket.</dd>
+        <dt>Your layout</dt><dd>The cockpit on the left or on the right, and up to three figures of your choice pinned to its top.</dd>
+        <dt>Any closed basket, again</dt><dd>A click in the list of results plays it on the chart, order by order, up to its exit.</dd>
         <dt>Private mode</dt><dd>One key hides every amount before a screenshot or a stream.</dd>
       </dl>
     </div>
   </div>
   <div class="pair">
-    <figure><img src="img/site/zone.webp" width="750" height="400" loading="lazy" alt="An accumulation zone with its volume profile and value area"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
+    <figure><img src="img/site/zone.webp" width="750" height="400" loading="lazy" alt="A range that price has just left, with its volume profile, its value area and the price that confirms the break"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
     <figure><img src="img/site/levels.webp" width="960" height="512" loading="lazy" alt="The levels of a basket: trailing stop, breakeven and the distance to the next order"><figcaption>Breakeven, the level that arms the trailing stop and the distance to the next order.</figcaption></figure>
   </div>
   <h3 class="first" id="keys">Every key</h3>
