@@ -5,6 +5,10 @@ All notable changes to this project are documented here.
 ## 3.13 - unreleased
 
 ### Added
+- Every input says its unit and what it does. Old .set files keep working.
+- A wrong input opens a window that lists what to correct, and the start card names inputs that contradict each other.
+- Every order is asked to close once, and CLOSE ALL says what is still open.
+- The bot decides before it paints or writes to the phone.
 - One box with tabs under the cockpit, or a strip on low charts: `NEWS`, `CRYPTO`, `RESULTS` and `BOT`. `RESULTS` has a calendar of the month and the deepest open loss of a closed basket.
 - On a low chart whole blocks of the cockpit move to the tab `MORE`. Nothing shrinks or disappears.
 - A card explains every figure under the mouse, and key `K` lists every key.

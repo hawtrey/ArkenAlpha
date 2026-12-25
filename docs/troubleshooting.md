@@ -22,7 +22,7 @@ The details are in *Toolbox > Experts*, one line per event, with a tag in bracke
 | `broker permission` | The account may not trade, or not with an EA | Ask your broker. An investor password also causes it |
 | `connection` | The terminal is offline | Check the internet and the bottom right corner of the terminal |
 | `valid licence` | The plan ended | Renew on [Telegram](https://t.me/arkenmq5). An open basket is still managed |
-| `session to open` | Outside your hours | `Start hour`, `End hour`, `Trade Friday`, `Trade weekend` |
+| `session to open` | Outside your hours | `Start hour`, `End hour`, `Open or add to baskets on Friday`, `Open or add to baskets on weekends` |
 | `daily range` | Price is too close to the daily open, or too far | `Min pips from daily open`, `Max pips from daily open` |
 | `lower spread` | Spread above the limit | Wait, or raise `Max spread pips` |
 | `market to move` | The sideways filter sees a flat market | Wait, or turn `Sideways filter on` off |
