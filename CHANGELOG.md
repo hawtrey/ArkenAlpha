@@ -7,6 +7,11 @@ All notable changes to this project are documented here.
 For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
 
 ### Added
+- The cockpit on the left or on the right, and up to three figures of your choice pinned to its top.
+- `RESULTS` has three pages: the month, today hour by hour and the latest baskets. A click plays a closed basket again on the chart, order by order.
+- Volume at each price of the day and of the week, and the candles of the next timeframe around these. Off until you ask, the bot does not use them.
+- A zone whose edge changed its role carries a mark, and a click on a candle reads that candle.
+- Alerts have a level: a warning goes first and says NOW, the others travel together. Quiet hours at night and sounds are off until you turn them on.
 - Zones that something else deletes from the chart come back within seconds.
 - The start card says what was read back from the run before and what was worked out again.
 - `journal.py`: the report says the interval it covers, the days without a log and how many fills could be measured. `reconcile.py` shows the way from the trading result to the settled net and why a basket cannot be settled.
