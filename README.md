@@ -25,10 +25,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></td>
-<td align="center" width="25%"><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>47 / 48</h2><sub>baskets closed in profit</sub></td>
-<td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
+<td align="center" valign="top" width="25%"><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></td>
+<td align="center" valign="top" width="25%"><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>baskets closed in profit</sub></td>
+<td align="center" valign="top" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
@@ -85,7 +85,8 @@ Example first message:
 Hi, I'd like ArkenAlpha, Monthly plan.
 Account: 12345678
 Broker: <your broker>
-I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand
+that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 Lifetime costs about the same as four months of Monthly. When a monthly build reaches its end date the EA opens no new basket and keeps
@@ -215,7 +216,7 @@ The real interface with an example basket. Account amounts are masked. [See the 
 |---|---|
 | Entries | Three signal families, one priority order |
 | Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Est. loss at level 8` |
-| Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes |
+| Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes. Warnings go first, quiet hours at night and sounds are optional |
 | Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
 | Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
 | Footprint | No direct HTTP requests or DLL imports. The EA writes the `gp_status.json` snapshot and the `gp_journal.sqlite` trade journal |

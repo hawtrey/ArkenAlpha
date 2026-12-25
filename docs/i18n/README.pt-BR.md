@@ -24,10 +24,10 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+R$ 11.798</h2><sub>lucro estimado antes de swap e comissão, +1.953 EUR ao câmbio de 24 dez</sub></td>
-<td align="center" width="25%"><h2>+27,3%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
-<td align="center" width="25%"><h2>47 / 48</h2><sub>cestas fechadas com lucro</sub></td>
-<td align="center" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
+<td align="center" valign="top" width="25%"><h2>+R$ 11.798</h2><sub>lucro estimado antes de swap e comissão, +1.953 EUR ao câmbio de 24 dez</sub></td>
+<td align="center" valign="top" width="25%"><h2>+27,3%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>cestas fechadas com lucro</sub></td>
+<td align="center" valign="top" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
 </table>
 
@@ -91,7 +91,8 @@ Exemplo de primeira mensagem:
 Olá, quero o ArkenAlpha, plano mensal.
 Conta: 12345678
 Corretora: <sua corretora>
-I accept the ArkenAlpha EULA. I ask for delivery to start now and understand that I lose my right of withdrawal once the build is delivered. No refunds.
+I accept the ArkenAlpha EULA. I ask for delivery to start now and understand
+that I lose my right of withdrawal once the build is delivered. No refunds.
 ```
 
 O vitalício custa quase o mesmo que quatro meses do mensal. Quando um build mensal chega à data final, o EA não abre novas cestas e continua
