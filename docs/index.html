@@ -17,7 +17,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">
   <a class="brand" href="#main"><img src="img/logo.png" alt="" width="36" height="36">ArkenAlpha</a>
-  <nav aria-label="Page"><a href="#results">Results</a><a href="#cockpit">Cockpit</a><a href="#risk">Risk</a><a href="#plans">Plans</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Page"><a href="#results">Results</a><a href="#cockpit">Cockpit</a><a href="#keys">Keys</a><a href="#risk">Risk</a><a href="#plans">Plans</a><a href="#questions">Questions</a></nav>
 </div></header>
 
 <main id="main">
@@ -30,28 +30,28 @@
       <source media="(max-width: 800px)" srcset="img/site/cockpit-top.webp" width="305" height="356">
       <img src="img/site/chart.webp" width="1877" height="1259" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, an accumulation zone with its volume profile, and the levels of an open basket on the right">
     </picture>
-    <figcaption>The real interface with an example basket. Account amounts are masked. <span class="phone"><a href="img/site/cockpit.webp">See the full cockpit</a>.</span></figcaption>
+    <figcaption>The real interface with an example basket of buy orders: the sentence under the grid level says how far the next order and the trailing stop are. Asterisks stand for the amounts of the account. <span class="phone"><a href="img/site/cockpit.webp">See the full cockpit</a>.</span></figcaption>
   </figure>
 </div>
 
 <section class="wrap" id="results">
   <h2>Forward test</h2>
   <p>The current build trading BTCUSD on real market prices, on a demo account. Every closed basket is plotted as account growth in percent.</p>
-  <p class="when">Demo account, updated 24 Dec 2026.</p>
+  <p class="when">Demo account, closed baskets only, estimated before swap and commission, updated 25 Dec 2026.</p>
   <div class="kpis">
-    <div><h2>+$1,852</h2><sub>est. profit before swap and commission, +1,731 EUR at the rate of 24 Dec</sub></div>
-    <div><h2>+24.2%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
-    <div><h2>42 / 42</h2><sub>baskets closed in profit</sub></div>
+    <div><h2>+$1,938</h2><sub>est. profit before swap and commission, +1,812 EUR at the rate of 24 Dec</sub></div>
+    <div><h2>+25.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
+    <div><h2>44 / 45</h2><sub>baskets closed in profit</sub></div>
   </div>
-  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 24 December 2026: 42 of 42 baskets closed in profit, +24.2 percent"></picture>
-  <p class="fine">Estimated net before swap and commission. Closed baskets only, over a few days. Past results do not guarantee future results.</p>
+  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 25 December 2026: 44 of 45 baskets closed in profit, +25.3 percent"></picture>
+  <p class="fine">Evidence <a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/validation.md#evidence">F1</a>: a forward test of a few days. The chart counts closed baskets only. Past results do not guarantee future results.</p>
 </section>
 
 <section class="wrap" id="basket">
   <h2>One basket, from the first order to the exit</h2>
   <p>The orders of a basket share one breakeven. The cockpit always shows how far the next order is.</p>
   <figure class="basket">
-    <svg class="wide" viewBox="0 0 1120 400" role="img" aria-labelledby="bt bd">
+    <svg class="wide" viewBox="0 0 1120 400" role="img" aria-labelledby="bt bd" aria-describedby="steps">
       <title id="bt">How a basket works</title>
       <desc id="bd">Price falls after the first order. A second and a third order are added at the grid step, the shared breakeven moves down, price returns above it, the trailing stop follows and closes the basket.</desc>
       <rect width="1120" height="400" rx="10" fill="#0f121a"/>
@@ -69,7 +69,7 @@
         <text x="906" y="108" fill="#ff9f40">Trailing stop</text><text x="906" y="130" fill="#64daa2">closes the basket</text>
       </g>
     </svg>
-    <svg class="phone" viewBox="0 0 342 220" role="img" aria-label="Three orders at the grid step, their shared breakeven, and the trailing stop that closes the basket">
+    <svg class="phone" viewBox="0 0 342 220" role="img" aria-describedby="steps" aria-label="Three orders at the grid step, their shared breakeven, and the trailing stop that closes the basket">
       <rect width="342" height="220" rx="8" fill="#0f121a"/>
       <g fill="none" stroke="#7a8eb0" stroke-dasharray="2 4"><path d="M44 50H330M44 110H330M44 170H250"/></g>
       <path d="M224 112h10M229 112V168M224 168h10" fill="none" stroke="#cdd4e1" stroke-width="1.5"/>
@@ -81,9 +81,9 @@
         <text x="330" y="195" text-anchor="end" fill="#cdd4e1">Distance to next order</text>
         <text x="330" y="122" text-anchor="end" fill="#e0b634">Breakeven</text><text x="330" y="22" text-anchor="end" fill="#ff9f40">Trailing stop</text></g>
     </svg>
-    <figcaption>Illustration, not a real trade.</figcaption>
+    <figcaption>Illustration, not a real trade. The four steps below say the same in words.</figcaption>
   </figure>
-  <ol class="steps">
+  <ol class="steps" id="steps">
     <li><h3>Signal</h3><p>A liquidity sweep, a reversal candle at a floor or ceiling, or a pullback inside the trend opens the first order.</p></li>
     <li><h3>Step</h3><p>If price goes against it, the next order waits one grid step away. The step widens and narrows with volatility.</p></li>
     <li><h3>Breakeven</h3><p>Each order brings the shared breakeven closer to the price. It also makes the position larger.</p></li>
@@ -111,13 +111,41 @@
     <figure><img src="img/site/zone.webp" width="750" height="400" loading="lazy" alt="An accumulation zone with its volume profile and value area"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
     <figure><img src="img/site/levels.webp" width="960" height="512" loading="lazy" alt="The levels of a basket: trailing stop, breakeven and the distance to the next order"><figcaption>Breakeven, the level that arms the trailing stop and the distance to the next order.</figcaption></figure>
   </div>
+  <h3 class="first" id="keys">Every key</h3>
+  <p>Click the chart once, then press. <kbd>K</kbd> shows this list on the chart.</p>
+  <div class="keys">
+      <dl>
+        <div><dt><kbd>1-5</kbd></dt><dd>Switch tabs</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Fold the cockpit</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Cockpit as one bar</dd></div>
+        <div><dt><kbd>P</kbd></dt><dd>Hide every amount</dd></div>
+        <div><dt><kbd>T</kbd></dt><dd>Next theme</dd></div>
+        <div><dt><kbd>V</kbd></dt><dd>Next view</dd></div>
+        <div><dt><kbd>U</kbd></dt><dd>Undo the last look</dd></div>
+        <div><dt><kbd>+</kbd> <kbd>-</kbd></dt><dd>Larger or smaller</dd></div>
+        <div><dt><kbd>H</kbd></dt><dd>Tour of the cockpit</dd></div>
+        <div><dt><kbd>K</kbd></dt><dd>Every key</dd></div>
+      </dl>
+      <dl>
+        <div><dt><kbd>C</kbd></dt><dd>Only candles, and back</dd></div>
+        <div><dt><kbd>Click</kbd></dt><dd>What a zone or line is</dd></div>
+        <div><dt><kbd>Z</kbd></dt><dd>Zones on or off</dd></div>
+        <div><dt><kbd>L</kbd></dt><dd>Swing levels on or off</dd></div>
+        <div><dt><kbd>G</kbd></dt><dd>Grid preview</dd></div>
+        <div><dt><kbd>W</kbd></dt><dd>What if price runs</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Ruler</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Return to price</dd></div>
+        <div><dt><kbd>S</kbd></dt><dd>Save a screenshot</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Close a card</dd></div>
+      </dl>
+  </div>
 </section>
 
 <div class="risk"><section class="wrap" id="risk">
   <h2>What to know first</h2>
   <ul>
     <li><h3>No stop loss by default</h3><p>A sustained move against the basket can empty the account. Virtual exits need the terminal running and connected.</p></li>
-    <li><h3>No proven entry edge</h3><p>In simulation the entries did no better than random ones. The grid decides the result and the risk.</p></li>
+    <li><h3>No proven entry edge</h3><p>In simulation (<a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/validation.md#evidence">S2</a>) the entries did no better than random ones. The grid decides the result and the risk.</p></li>
     <li><h3>No real-tick validation yet</h3><p>It has never been validated in the Strategy Tester with real ticks. The forward test is a demo account and covers a few days.</p></li>
   </ul>
   <p class="fine">Use a demo account first. <a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/validation.md">What has been measured and what has not</a></p>
@@ -126,7 +154,13 @@
 <section class="wrap" id="plans">
   <h2>Get ArkenAlpha</h2>
   <p>Each build is compiled for its owner. It runs only on the one trading account it was made for and needs no activation server and no DLL.</p>
-  <p>You need MetaTrader 5 build 5000 or newer, a hedging account and the symbol BTCUSD. The defaults are tuned for M15.</p>
+  <h3 class="first">Check these four before you buy</h3>
+  <dl class="fit">
+    <div><dt>Terminal</dt><dd>MetaTrader 5, build 5000 or newer.<br>See <em>Help &gt; About</em>.</dd></div>
+    <div><dt>Account</dt><dd>Hedging, not netting.<br>The title of the terminal window says <em>Hedge</em>.</dd></div>
+    <div><dt>Symbol</dt><dd>Named BTCUSD at your broker.<br>See <em>View &gt; Market Watch</em>.</dd></div>
+    <div><dt>Timeframe</dt><dd>M15, where the defaults were tuned.<br>Pick it on the chart.</dd></div>
+  </dl>
   <div class="plans">
     <div><h3>Monthly</h3><p class="price">99 EUR <small>per month</small></p><p>A build for your account that runs until the end date, with every update released during that time. Renew to keep going.</p></div>
     <div><h3>Lifetime</h3><p class="price">399 EUR <small>one payment</small></p><p>A build for your account with no end date, plus every future update.</p></div>
@@ -152,6 +186,7 @@ I accept the ArkenAlpha EULA. I ask for delivery to start now and understand tha
     <details><summary>Which broker and account do I need?</summary><p>Any MetaTrader 5 broker that offers BTCUSD on a hedging account. The EA checks both when it starts and refuses to run otherwise. By default it skips entries when the spread is above 50 pips.</p></details>
     <details><summary>How much capital do I need?</summary><p>There is no fixed minimum, because it depends on the minimum lot of your broker. Set the lot mode to Risk based and the cockpit shows the estimated loss at level 8 before the first trade. Start on a demo account.</p></details>
     <details><summary>Do I need a VPS?</summary><p>For live trading, yes. Exits are virtual, so the terminal must stay on and connected.</p></details>
+    <details><summary>Does the cockpit work without the market feed?</summary><p>Yes. The feed is optional and nothing in the trading reads it. Without it the tab CRYPTO says "Optional feed, not set up" and still shows how much BTC moves in each hour. The tab BOT, row Feed, says whether the data is live, partly there, silent or not set up.</p></details>
     <details><summary>Can I backtest it first?</summary><p>Yes. The Strategy Tester is always allowed, on any account and with no end date.</p></details>
     <details><summary>What happens when a monthly licence ends?</summary><p>The EA opens no new basket and keeps managing an open one until it closes. The cockpit shows the days left and turns amber in the last seven.</p></details>
     <details><summary>Can I change account or broker?</summary><p>Yes. Send the new account number and you receive a build for it. A build never runs on two accounts.</p></details>
@@ -165,6 +200,7 @@ I accept the ArkenAlpha EULA. I ask for delivery to start now and understand tha
   <ul>
     <li><a href="https://github.com/hawtrey/ArkenAlpha">GitHub</a></li>
     <li><a href="https://github.com/hawtrey/ArkenAlpha#documentation">Documentation</a></li>
+    <li><a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/status.md">Status</a></li>
     <li><a href="https://github.com/hawtrey/ArkenAlpha/blob/main/CHANGELOG.md">Changelog</a></li>
     <li><a href="https://github.com/hawtrey/ArkenAlpha/blob/main/EULA.md">EULA</a></li>
     <li><a href="https://t.me/arkenmq5">Telegram</a></li>

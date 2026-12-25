@@ -30,7 +30,7 @@ th{color:#a8b0c2;font-weight:400}th,td{padding:7px 10px;border-bottom:1px solid 
 th:first-child,td:first-child{text-align:left}
 .up{color:#64daa2}.down{color:#ff6b6b}svg{width:100%;height:auto;display:block}
 svg text{fill:#a8b0c2;font:13px "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}svg .v{fill:#eceff6;font-weight:600}
-@media print{:root{color-scheme:light}body{background:#fff;color:#111}p,th,.kpi div>span{color:#444}.lead{color:#111}.kpi div{background:#fff}.up{color:#0a6b43}.down{color:#b3261e}svg text,svg .v{fill:#333}}
+@media print{:root{color-scheme:light}body{background:#fff;color:#111}p,th,.kpi div>span{color:#444}.lead{color:#111}.kpi div{background:#fff}.up{color:#0a6b43}.down{color:#b3261e}svg text,svg .v{fill:#333}main{max-width:none;padding:0}.wrap{overflow:visible}thead{display:table-header-group}tr,.kpi,svg{break-inside:avoid}h2{break-after:avoid}th,td{padding:4px 6px;font-size:12px}}
 """
 UP, DOWN, GOLD, GRID = "#64daa2", "#ff6b6b", "#e0b634", "#282e40"
 Show = Callable[[float], str]
@@ -130,7 +130,7 @@ def depth(rows: Sequence[Row], show: Show) -> str:
 def table(head: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
     """Cells are ready HTML: escape text before it gets here."""
     body = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
-    return f'<div class="wrap"><table><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr>{body}</table></div>'
+    return f'<div class="wrap"><table><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in head)}</tr></thead><tbody>{body}</tbody></table></div>'
 
 
 def open_loss(r: Any, percent: bool) -> float:
@@ -140,8 +140,24 @@ def open_loss(r: Any, percent: bool) -> float:
 
 
 def fill_cells(fills: Sequence[tuple], when: str) -> list[tuple]:
-    return [({"in": "Opening", "out": "Closing"}.get(e, escape(str(e))) + when, str(n), "-" if slip is None else f"{slip:+.1f} pips", "-" if ms is None else f"{ms:.0f} ms", "-" if sp is None else f"{sp:.1f} pips")
-            for e, n, slip, ms, sp in fills]
+    return [({"in": "Opening", "out": "Closing"}.get(e, escape(str(e))) + when, str(n) if not known or known[0] == n else f"{n} ({known[0]} measured)", "-" if slip is None else f"{slip:+.1f} pips", "-" if ms is None else f"{ms:.0f} ms", "-" if sp is None else f"{sp:.1f} pips")
+            for e, n, slip, ms, sp, *known in fills]
+
+
+WHOLE_MIN = 228                 # minutes with a price in the four hours: fewer and the figure is marked
+
+
+def refused_table(now: tuple[list[tuple[str, str, int]], int] | None, before: tuple[list[tuple[str, str, int]], int] | None) -> list[str]:
+    """What the broker did not accept, beside the week before. Empty without any log."""
+    if now is None:
+        return []
+    a, b = ({(what, why): n for what, why, n in part[0]} if part else {} for part in (now, before))
+    head = "<h2>What the broker refused</h2>"
+    note = f"<p>From the Experts logs of {now[1]} day{'' if now[1] == 1 else 's'}{f', {before[1]} the week before' if before else ', none of the week before'}. The logs keep the time of this computer.</p>"
+    if not a and not b:
+        return [head, "<p>Nothing: the logs show no refused order or close.</p>", note]
+    body = [(escape(what), escape(why or "-"), str(a.get((what, why), 0)), str(b.get((what, why), 0)) if before else "-") for what, why in {**a, **b}]
+    return [head, table(("What", "Reason", "This week", "Week before"), body), note]
 
 
 def after_exit(rows: Sequence[Row]) -> list[str]:
@@ -149,10 +165,14 @@ def after_exit(rows: Sequence[Row]) -> list[str]:
     seen = [r for r in rows if r.get("after_end") is not None]
     if not seen:
         return []
+    def part(r: Row) -> str:
+        n = r.get("after_minutes")
+        return "" if n is None or n >= WHOLE_MIN else f" ({n / 2.4:.0f}% of the minutes)"
+
     more = sum(r["after_end"] > 0 for r in seen)
     text = (f"Four hours after the close price stood further in favour in {more} of {len(seen)} and against in {sum(r['after_end'] < 0 for r in seen)}. In the middle basket it went on {median(r['after_best'] for r in seen):,.0f} pips "
             f"in favour at best and {median(r['after_worst'] for r in seen):,.0f} against at worst.")
-    body = [(escape(r["closed"].replace("T", " ")[:16]), escape(r["side"] or "-"), f"{r['after_best']:,.0f}", f"{r['after_worst']:,.0f}", f'<span class="{tone(r["after_end"])}">{r["after_end"]:+,.0f}</span>') for r in seen]
+    body = [(escape(r["closed"].replace("T", " ")[:16]), escape(r["side"] or "-"), f"{r['after_best']:,.0f}", f"{r['after_worst']:,.0f}", f'<span class="{tone(r["after_end"])}">{r["after_end"]:+,.0f}</span>{part(r)}') for r in seen]
     return ["<h2>After the exit</h2>", f"<p>{text}</p>", table(("Closed", "Side", "Went on, pips", "Went against", "After 4 hours"), body),
             "<p>A look back, not a trade that was there to take: nobody knows the best price until it has passed.</p>"]
 
@@ -173,7 +193,8 @@ def lead(rows: Sequence[Row], show: Show, before: Sequence[Row]) -> str:
 
 
 def render(closed: Sequence[Any], groups: Callable[..., list[tuple]], percent: bool, before: Sequence[Any] = (),
-           fills: Sequence[tuple] = (), title: str = "", likely: Callable[[int, int], tuple[float, float]] | None = None, fills_before: Sequence[tuple] = ()) -> str:
+           fills: Sequence[tuple] = (), title: str = "", likely: Callable[[int, int], tuple[float, float]] | None = None, fills_before: Sequence[tuple] = (),
+           period: str = "", refused: Sequence[str] = ()) -> str:
     start = closed[0]["equity_after"] - closed[0]["net"]
     if percent and start <= 0:
         raise ValueError("no starting equity, percent cannot be computed")
@@ -202,7 +223,7 @@ def render(closed: Sequence[Any], groups: Callable[..., list[tuple]], percent: b
            (money(min(r["mae"] for r in rows)), "Deepest open loss"),
            (money(-fall), "Largest fall between closes"), (str(max(r["levels"] for r in rows)), "Deepest grid level"), (f"{hours:.1f} h", "Average length"), (f"{max(r['hours'] for r in rows):.1f} h", "Longest basket")]
     span = f"{datetime.fromisoformat(rows[0]['opened']):%d %B} to {datetime.fromisoformat(rows[-1]['closed']):%d %B %Y}"
-    parts = [f"<h1>ArkenAlpha</h1><p>{escape(title + ', ' if title else '')}{span}</p>", f'<p class="lead">{escape(lead(rows, show, before))}{escape(f' On the way one basket was {-worst:.0f}% of the account down.') if worst <= -1 else ''}</p>',
+    parts = [f"<h1>ArkenAlpha</h1><p>{escape(title + ', ' if title else '')}{span}</p>{f'<p>{escape(period)}</p>' if period else ''}", f'<p class="lead">{escape(lead(rows, show, before))}{escape(f' On the way one basket was {-worst:.0f}% of the account down.') if worst <= -1 else ''}</p>',
              '<div class="kpi">' + "".join(f"<div><b>{v}</b><span>{n}</span></div>" for v, n in kpi) + "</div>",
              "<h2>Running total</h2>", curve(rows, show), "<h2>Result of each day</h2>", by_day(rows, show),
              "<h2>How deep each basket went</h2>", depth(rows, show)]
@@ -215,7 +236,7 @@ def render(closed: Sequence[Any], groups: Callable[..., list[tuple]], percent: b
         parts += ["<h2>How the broker filled the orders</h2>", table(("Orders", "Fills", "Slip, plus is worse", "Time", "Spread"), [*fill_cells(fills, ""), *fill_cells(fills_before, " before")])]
         if fills_before:
             parts.append("<p>Before: every fill of the journal before this period.</p>")
-    parts += after_exit(rows)
+    parts += [*refused, *after_exit(rows)]
     last = [(escape(r["closed"].replace("T", " ")[:16]), escape(r["side"] or "-"), escape(SIGNALS.get(r["signal"], r["signal"])), str(r["levels"]), f"{r['hours']:.1f} h", money(r["mae"]), money(r["net"])) for r in rows]
     parts += ["<h2>Every basket</h2>", table(("Closed", "Side", "Signal", "Levels", "Length", "Worst open", "Net"), last),
               f"<p>The charts only count closed baskets: the open loss on the way is in the column Worst open, as the journal saw it{', in percent of the account when the basket opened' if percent else ''}. Net is an estimate before the final swap and commission.</p>"]

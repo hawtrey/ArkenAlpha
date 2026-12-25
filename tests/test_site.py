@@ -33,5 +33,22 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(re.findall(cells, PAGE), re.findall(cells, readme)[:3])
 
 
+    def test_the_keyboard_goes_through_the_page_in_the_order_it_is_read(self):
+        self.assertNotIn("tabindex", PAGE)
+        at = [PAGE.index(x) for x in ('class="skip"', 'href="#results">Results', 'class="button"', 'id="basket"', 'id="keys"', 'id="plans"', 'class="msg"', "<summary>")]
+        self.assertEqual(at, sorted(at))
+        css = (DOCS / "site.css").read_text(encoding="utf-8")
+        self.assertIn("a:focus-visible, summary:focus-visible { outline", css)
+        self.assertNotRegex(css, r"outline:\s*(0|none)|\border:\s*-?\d")
+
+    def test_the_drawing_is_also_told_in_words(self):
+        self.assertEqual(PAGE.count('aria-describedby="steps"'), 2)
+        steps = PAGE[PAGE.index('id="steps"'):PAGE.index("</ol>", PAGE.index('id="steps"'))]
+        self.assertEqual(steps.count("<h3>"), 4)
+
+    def test_what_to_check_stands_before_the_price(self):
+        self.assertLess(PAGE.index("Check these four before you buy"), PAGE.index('class="price"'))
+
+
 if __name__ == "__main__":
     unittest.main()

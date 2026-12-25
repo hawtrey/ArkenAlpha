@@ -21,7 +21,37 @@ def listing() -> str:
     return "".join(f"{h}  {f}\n" for f, h in pictures().items())
 
 
+def size(raw: bytes) -> tuple[int, int]:
+    """Width and height from the first bytes of a WebP or PNG file, or from the view box of an SVG."""
+    if raw[:4] == b"\x89PNG":
+        return int.from_bytes(raw[16:20]), int.from_bytes(raw[20:24])
+    if raw[8:12] == b"WEBP" and raw[12:16] == b"VP8X":
+        return int.from_bytes(raw[24:27], "little") + 1, int.from_bytes(raw[27:30], "little") + 1
+    if raw[8:12] == b"WEBP" and raw[12:16] == b"VP8L":
+        bits = int.from_bytes(raw[21:25], "little")
+        return (bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1
+    if raw[8:12] == b"WEBP":
+        return int.from_bytes(raw[26:28], "little") & 0x3FFF, int.from_bytes(raw[28:30], "little") & 0x3FFF
+    box = re.search(rb'viewBox="0 0 (\d+) (\d+)"', raw)
+    assert box, "unknown picture"
+    return int(box[1]), int(box[2])
+
+
 class PicturesTest(unittest.TestCase):
+    def test_the_page_reserves_the_right_room(self):
+        """Width and height beside each picture have its real shape, so nothing jumps while it loads, and it says what it shows."""
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        tags = re.findall(r'<(img|source) ([^>]*(?:src|srcset)="(img/[^"]+)"[^>]*)>', page)
+        self.assertGreater(len(tags), 6)
+        for kind, tag, name in tags:
+            with self.subTest(name):
+                w, h = (int(re.search(rf'\b{side}="(\d+)"', tag)[1]) for side in ("width", "height"))
+                real = size((ROOT / "docs" / name).read_bytes())
+                self.assertAlmostEqual(w / h, real[0] / real[1], delta=0.02)
+                if kind == "img" and "logo" not in name:
+                    self.assertRegex(tag, r'alt="[^"]{20,}"')
+
+
     def test_every_picture_was_looked_at(self):
         self.assertEqual(LIST.read_text(encoding="utf-8"), listing(), "look at the new picture, then run python tests/test_pictures.py")
 

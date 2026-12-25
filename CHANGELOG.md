@@ -4,7 +4,13 @@ All notable changes to this project are documented here.
 
 ## 3.13 - unreleased
 
+For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
+
 ### Added
+- Zones that something else deletes from the chart come back within seconds.
+- The start card says what was read back from the run before and what was worked out again.
+- `journal.py`: the report says the interval it covers, the days without a log and how many fills could be measured. `reconcile.py` shows the way from the trading result to the settled net and why a basket cannot be settled.
+- [Status](docs/status.md) with the known limits, a guide for the first week and one for the second day.
 - A click on the chart says what is there: the life of a zone, what a line is and how far price is from it, why the basket opened.
 - Four studies, off until you ask: sessions, volume weighted price, open gaps and resting liquidity. The bot does not use them.
 - Keys to leave only the candles, undo the last look and make everything larger or smaller. `CRYPTO` shows how much BTC moves in each hour.

@@ -12,6 +12,21 @@ The details are in *Toolbox > Experts*, one line per event, with a tag in bracke
 | `[HALT] netting account, the grid needs a hedging account` | Account type | Open a hedging account with your broker |
 | `[CONFIG] ...` then `[HALT] invalid inputs` | An input is out of range | The `[CONFIG]` line names the input, the range and the value |
 
+## The second day, after a restart
+
+Exits are virtual, so what happens after a restart matters. This is what a good one looks like.
+
+| It was | What you see | What it means |
+|---|---|---|
+| Without a basket | The start card says `No open basket to take over` | Ready. It scans as before |
+| With a basket | The start card says `Took over the open BUY basket`, with the orders and the breakeven. The log has `[RESUME]` | It manages the basket on. The trailing level it had saved is read back, and the target is worked out again |
+| With a basket, on a slow start | `Looking for an open basket` for up to a minute, then the line above | MetaTrader lists the orders a little after the chart. The saved level waits for them |
+
+The card also says how long the EA was off and how far price went in that time. While it was off nobody closed the basket.
+
+If the orders are there and after a minute the card still names no basket, check that the chart is the same symbol and that `Magic number`
+has not been changed. Then [ask](#ask-for-help).
+
 ## It runs but opens nothing
 
 | `Waiting for` | Meaning | What to do |

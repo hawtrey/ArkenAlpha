@@ -25,14 +25,14 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h2>+$1,852</h2><sub>est. profit before swap and commission, +1,731 EUR at the rate of 24 Dec</sub></td>
-<td align="center" width="25%"><h2>+24.2%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
-<td align="center" width="25%"><h2>42 / 42</h2><sub>baskets closed in profit</sub></td>
+<td align="center" width="25%"><h2>+$1,938</h2><sub>est. profit before swap and commission, +1,812 EUR at the rate of 24 Dec</sub></td>
+<td align="center" width="25%"><h2>+25.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
+<td align="center" width="25%"><h2>44 / 45</h2><sub>baskets closed in profit</sub></td>
 <td align="center" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 24 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, updated 25 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
 **[Get ArkenAlpha](#get-arkenalpha)** &nbsp;·&nbsp;
@@ -59,10 +59,10 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 The current build trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 24 December 2026: 42 of 42 baskets closed in profit, +24.2 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 25 December 2026: 44 of 45 baskets closed in profit, +25.3 percent" width="100%">
 </div>
 
-<sub>Demo account, estimated net before swap and commission. Past results do not guarantee future results.</sub>
+<sub>Demo account, closed baskets only, estimated net before swap and commission. Evidence [F1](docs/validation.md#evidence). Past results do not guarantee future results.</sub>
 
 ## Get ArkenAlpha
 
@@ -229,7 +229,8 @@ The cockpit shows the risk before the first trade. [What has been measured and w
 
 | Page | What you find there |
 |---|---|
-| [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, updates |
+| [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, the first week, updates |
+| [Status](docs/status.md) | Versions, known limits and what comes next |
 | [Troubleshooting](docs/troubleshooting.md) | What each message means and what to do |
 | [How it works](docs/how-it-works.md) | The tick pipeline, signals, structure, grid and exits |
 | [Configuration](docs/configuration.md) | Defaults, profiles, risk based lot and which positions the EA manages |
