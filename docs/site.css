@@ -64,7 +64,7 @@ figcaption, .fine { color: var(--label); font-size: 15px; line-height: 1.5; marg
 .tell dd { margin: 2px 0 0; max-width: 62ch; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 64px; }
 .pair figure { margin: 0; }
-.pair img { width: 100%; aspect-ratio: 15 / 8; object-fit: cover; object-position: left center; border: 1px solid var(--line); border-radius: 10px; }
+.pair img { width: 100%; aspect-ratio: 6 / 7; object-fit: cover; object-position: left center; border: 1px solid var(--line); border-radius: 10px; }
 
 .risk { background: var(--raise); border-block: 1px solid var(--line); }
 .risk section { padding-block: 60px; }

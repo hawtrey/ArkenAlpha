@@ -31,8 +31,8 @@
   <div class="act"><a class="button" href="https://t.me/arkenmq5">Get ArkenAlpha on Telegram</a><a href="#results">See the forward test</a></div>
   <figure class="shot">
     <picture>
-      <source media="(max-width: 800px)" srcset="img/site/cockpit-top.webp" width="305" height="356">
-      <img src="img/site/chart.webp" width="1877" height="1259" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, a range with its volume profile, and the levels of an open basket on the right">
+      <source media="(max-width: 800px)" srcset="img/site/cockpit-top.webp" width="305" height="348">
+      <img src="img/site/chart.webp" width="1879" height="1285" alt="ArkenAlpha on a BTCUSD M15 chart: the cockpit on the left, a range with its volume profile, and the levels of an open basket on the right">
     </picture>
     <figcaption>The real interface with an example basket of buy orders: the sentence under the grid level says how far the next order and the trailing stop are. Asterisks stand for the amounts of the account. <span class="phone"><a href="img/site/cockpit.webp">See the full cockpit</a>.</span></figcaption>
   </figure>
@@ -41,13 +41,13 @@
 <section class="wrap" id="results">
   <h2>Forward test</h2>
   <p>ArkenAlpha trading BTCUSD on real market prices, on a demo account. Every closed basket is plotted as account growth in percent.</p>
-  <p class="when">Demo account, closed baskets only, estimated before swap and commission, updated 25 Dec 2026.</p>
+  <p class="when">Demo account, closed baskets only, estimated before swap and commission, updated 26 Dec 2026.</p>
   <div class="kpis">
-    <div><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></div>
-    <div><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
-    <div><h2>47 / 48</h2><sub>baskets closed in profit</sub></div>
+    <div><h2>+$2,370</h2><sub>est. profit before swap and commission, +2,216 EUR at the rate of 24 Dec</sub></div>
+    <div><h2>+31.0%</h2><sub>closed-basket growth since 19 Dec 2026</sub></div>
+    <div><h2>53 / 54</h2><sub>baskets closed in profit</sub></div>
   </div>
-  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 25 December 2026: 47 of 48 baskets closed in profit, +27.3 percent"></picture>
+  <picture><source media="(max-width: 800px)" srcset="img/site/equity-phone.svg" width="440" height="400"><img class="chart" src="img/demo-equity.svg" width="1200" height="520" alt="Forward test, 19 to 26 December 2026: 53 of 54 baskets closed in profit, +31.0 percent"></picture>
   <p class="fine">Evidence <a href="https://github.com/hawtrey/ArkenAlpha/blob/main/docs/validation.md#evidence">F1</a>: a forward test of a few days. The chart counts closed baskets only. Past results do not guarantee future results.</p>
 </section>
 
@@ -89,19 +89,19 @@
   </figure>
   <ol class="steps" id="steps">
     <li><h3>Signal</h3><p>A liquidity sweep, a reversal candle at a floor or ceiling, or a pullback inside the trend opens the first order.</p></li>
-    <li><h3>Step</h3><p>If price goes against it, the next order waits one grid step away. The step widens and narrows with volatility.</p></li>
+    <li><h3>Step</h3><p>If price goes against it, the next order waits one grid step away. The step is never less than your input and widens with volatility.</p></li>
     <li><h3>Breakeven</h3><p>Each order brings the shared breakeven closer to the price. It also makes the position larger.</p></li>
-    <li><h3>Exit</h3><p>Past breakeven a virtual trailing stop follows the price and closes every order of the basket.</p></li>
+    <li><h3>Exit</h3><p>Past breakeven a virtual trailing stop follows the price and closes every order of the basket. It gives more room by itself when the market is wild.</p></li>
   </ol>
 </section>
 
 <section class="wrap" id="cockpit">
   <div class="split">
-    <img src="img/site/cockpit.webp" width="305" height="846" loading="lazy" alt="The cockpit: result and grid level, estimated loss, open basket, account, performance, market and filters">
+    <img src="img/site/cockpit.webp" width="305" height="920" loading="lazy" alt="The cockpit: result and grid level, estimated loss, open basket, account, performance, market and filters">
     <div>
       <h2>The cockpit says what matters first</h2>
       <dl class="tell">
-        <dt>Result and grid level on top</dt><dd>The frame turns orange above 5 percent drawdown or one third of the grid, and red above 10 percent or two thirds.</dd>
+        <dt>Result and grid level on top</dt><dd>The frame turns orange above 5 percent drawdown or one third of the grid, and red above 10 percent or two thirds. Red too when a basket is open and no order can be sent.</dd>
         <dt>Estimated loss at level 8</dt><dd>What the account would lose if price ran that far against the basket. You see it before the first trade.</dd>
         <dt>One sentence for what it is doing</dt><dd>Scanning, or how far the next order and the trailing stop are. When a filter holds back a new basket, the sentence names it.</dd>
         <dt>The open basket before the account</dt><dd>Orders, breakeven, next grid, trailing stop and target, each with its distance, and the margin level.</dd>
@@ -114,8 +114,8 @@
     </div>
   </div>
   <div class="pair">
-    <figure><img src="img/site/zone.webp" width="750" height="400" loading="lazy" alt="A range that price has just left, with its volume profile, its value area and the price that confirms the break"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
-    <figure><img src="img/site/levels.webp" width="960" height="512" loading="lazy" alt="The levels of a basket: trailing stop, breakeven and the distance to the next order"><figcaption>Breakeven, the level that arms the trailing stop and the distance to the next order.</figcaption></figure>
+    <figure><img src="img/site/zone.webp" width="712" height="835" loading="lazy" alt="A range that price has just left, with its volume profile, its value area and the price that confirms the break"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
+    <figure><img src="img/site/levels.webp" width="782" height="915" loading="lazy" alt="An example basket: its orders, trailing stop, breakeven, the distance to the next order, and the imbalances of M5 and M15"><figcaption>The orders, their breakeven, the level that arms the trailing stop and the distance to the next order. The grey bands are imbalances: prices nobody has traded since a strong candle jumped over them.</figcaption></figure>
   </div>
   <h3 class="first" id="keys">Every key</h3>
   <p>Click the chart once, then press. <kbd>K</kbd> shows this list on the chart.</p>

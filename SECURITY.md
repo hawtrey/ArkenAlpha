@@ -18,6 +18,14 @@
   comment under another magic) **and manual positions (magic 0)**: automatic exits and the CLOSE ALL button close those
   manual positions too. Shared magic numbers or matching order comments can also bring another EA's positions into scope.
 
+## The only official source
+
+- This repository and its releases hold **no EA**: no source and no `.ex5`. The `Source code` files that GitHub adds to a release are only
+  the documents and tools you see here.
+- A licensed build comes from one place, [@arkenmq5](https://t.me/arkenmq5) on Telegram, and runs on one account.
+- An `ArkenAlpha.ex5` from anywhere else is not ours. Do not run it, and tell us.
+- We never ask for the password of your trading account.
+
 ## Reporting a vulnerability
 
 Please **do not open a public issue** for a security problem.

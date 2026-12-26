@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.14-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -24,14 +24,14 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><h2>+¥13,949</h2><sub>隔夜利息和佣金前的预估利润，+1,953 欧元，按 12 月 24 日汇率</sub></td>
-<td align="center" valign="top" width="25%"><h2>+27.3%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
-<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>篮子盈利平仓</sub></td>
+<td align="center" valign="top" width="25%"><h2>+¥15,830</h2><sub>隔夜利息和佣金前的预估利润，+2,216 欧元，按 12 月 24 日汇率</sub></td>
+<td align="center" valign="top" width="25%"><h2>+31.0%</h2><sub>自 2026 年 12 月 19 日起已平仓篮子增长</sub></td>
+<td align="center" valign="top" width="25%"><h2>53 / 54</h2><sub>篮子盈利平仓</sub></td>
 <td align="center" valign="top" width="25%"><h2>99 欧元</h2><sub>每月，或终身 399 欧元</sub></td>
 </tr>
 </table>
 
-<sub>模拟账户实时测试，更新于 2026 年 12 月 25 日。 <a href="#forward-test">查看图表</a></sub>
+<sub>模拟账户实时测试，更新于 2026 年 12 月 26 日。 <a href="#forward-test">查看图表</a></sub>
 
 **[网站](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[实时测试](#forward-test)** &nbsp;·&nbsp;
@@ -64,7 +64,7 @@
 ArkenAlpha 以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 25 日：48 个篮子平仓，其中 47 个盈利，+27.3%" width="100%">
+<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 26 日：54 个篮子平仓，其中 53 个盈利，+31.0%" width="100%">
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
@@ -116,7 +116,7 @@ that I lose my right of withdrawal once the build is delivered. No refunds.
 <details>
 <summary><b>需要多少资金？</b></summary>
 
-没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Est. loss at level 8`，即真实风险敞口。请先用模拟账户。
+没有固定下限，取决于经纪商的最小手数。将 `Lot mode` 设为 *Risk based*，驾驶舱会在首笔交易前显示 `Est. loss, L8 + 1 step`，即真实风险敞口。请先用模拟账户。
 
 </details>
 
@@ -195,7 +195,9 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 - **风险一目了然。** 回撤超过 5% 或网格用到三分之一时边框变为**橙色**，超过 10% 或三分之二时变为**红色**。进度条显示回撤和网格深度。
 - **图表标记。** 带 HH/HL/LH/LL 标签的主要摆动位、带原因的入场标记、BE / TP / TRAIL 标签、接下来三个网格层级及其手数，以及追踪止损启动的位置。
 - **市场区域。** H1 区间及其价值区和成交量分布（tick 成交量）。区间形成时以淡色显示，突破确认后才标为 ACCUMULATION 或 DISTRIBUTION。仅供查看，入场不依赖这些区域。
-- **背景参考。** 前一日最高价和最低价、当日开盘价、EMA 400 / 800，以及保本价与现价之间的色带。
+- **背景参考。** 前一日最高价和最低价、当日开盘价、上下最近的未突破 H4 摆动位、EMA 400 / 800，以及保本价与现价之间的色带。
+- **失衡区。** H1、M15 和 M5 上被强势 K 线跳过、此后无人成交的价格。价格进入时缩小，填满后消失。
+- **平静、正常或剧烈。** 驾驶舱将当前市场与最近 28 天比较。
 - **可选市场数据。** BTC 资金流、大额成交和新闻标题，由 EA 之外的 [`tools/market_feed.py`](../../tools/market_feed.py) 收集。
 - **浮动盈亏迷你图**和带累计合计的**最近篮子条**。
 - **说明等待原因。** `Waiting for` 显示阻止开新篮子的过滤器；算法交易关闭或终端离线时，状态变为红色。
@@ -209,8 +211,9 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 
 | 方面 | 说明 |
 |---|---|
-| 入场 | 三类信号，一个优先顺序 |
-| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Est. loss at level 8` |
+| 入场 | 三类信号，一个优先顺序，并参考四小时均线和最新的 H1 失衡区选择方向 |
+| 出场 | 虚拟追踪止损，市场比平时更剧烈时自动放宽，最多为 1.5 倍 |
+| 配置方案 | Custom、Conservative、Aggressive，以及按余额计算起始手数的**按风险定手数**。驾驶舱显示 `Est. loss, L8 + 1 step` |
 | 提醒 | 推送到手机：篮子开仓和平仓、回撤 5% 和 10%、15 分钟后的美元新闻 |
 | 校验 | 启动时检查每个参数，消息会写明参数名、允许范围和收到的值 |
 | 安全 | 对冲账户和 BTCUSD 检查，点差、时段和横盘过滤，可选的日目标、浮动目标和净值止损 |

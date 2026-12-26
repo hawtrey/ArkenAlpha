@@ -32,7 +32,7 @@ flowchart LR
 - **Estructura:** un zig-zag ATR (1,5 ATR) sobre las últimas 400 velas cerradas da tendencia, tramo, retroceso, suelo y techo.
   Cada umbral es un múltiplo del ATR o del rango medio.
 - **Grid:** el nivel `n` usa `lote x multiplicador^n`, redondeado al paso de lote del bróker. La separación es
-  `paso x VolScale`, con `VolScale = sqrt(ATR actual / ATR medio de 500 velas)` limitado a 0,5-2. El take profit y el trailing **no** se escalan.
+  `paso x VolScale`, con `VolScale = sqrt(ATR actual / ATR medio de 500 velas)` limitado a 1-2: nunca menos que tu input. El trailing usa tus inputs en la mitad más tranquila de los últimos 28 días y crece solo hasta x1,5 en la más agitada. El take profit **no** se escala.
 - **Salida:** un único breakeven ponderado por lote, take profit y trailing virtuales, cerrando primero el lote mayor.
 - **Recuperación:** reconstruye la cesta tras reiniciar el terminal y **adopta** las órdenes propias del EA si cambió el
   número mágico (llevan el comentario del EA).

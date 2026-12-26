@@ -15,7 +15,7 @@ On BTCUSD, 1 pip = $1.00 of price. Inputs that break a rule are rejected at star
 | `InpLot` | Start lot (Fixed mode) | `0.10` | Lot of the first order of a basket when lot mode is Fixed. |
 | `InpRiskPct` | Risk percent (Risk based mode) | `10.0` | Risk based mode: largest start lot whose loss stays inside this share of the balance at level 8 plus one more step. Never below the broker minimum lot. |
 | `InpMultiplier` | Lot multiplier (Custom profile) | `1.21` | Each new grid level opens the previous lot times this value. |
-| `InpStep` | Grid step (pips, Custom profile) | `500.0` | Distance against the basket before the next level opens. |
+| `InpStep` | Grid step (pips, Custom profile) | `500.0` | Distance against the basket before the next level opens. Never less than this, up to twice as much in a wild market. |
 | `InpMaxTrades` | Max orders (Custom profile) | `31` | Most orders one basket can hold. |
 
 ## 2. Take profit
@@ -30,8 +30,8 @@ On BTCUSD, 1 pip = $1.00 of price. Inputs that break a rule are rejected at star
 | Input | Label | Default | What it does |
 |---|---|---|---|
 | `InpTrailingStop` | Trailing on | `true` | Basket trailing stop. |
-| `InpTrailingStart` | Trailing start (pips of profit) | `100.0` | Profit from break-even that arms the trailing stop. |
-| `InpTrailingStep` | Trailing gap (pips behind price) | `80.0` | Distance the stop follows behind price. It only advances. Must be smaller than the start. |
+| `InpTrailingStart` | Trailing start (pips of profit, up to x1.5 when wild) | `100.0` | Profit from break-even that arms the trailing stop. The quieter half of the last 28 days uses this number, from there it grows by itself, up to one and a half times. |
+| `InpTrailingStep` | Trailing gap (pips behind price, up to x1.5 when wild) | `80.0` | Distance the stop follows behind price. It only advances. Must be smaller than the start. It grows together with it. |
 
 ## 4. Targets
 
@@ -63,6 +63,8 @@ Thresholds are multiples of the average bar range over the swing bars, so they s
 | `InpCloseBear` | Sell sweep: close max (0 low, 1 high) | `0.40` | A sell needs the close at or below this point of the range. |
 | `InpMinSweepTicks` | Sweep depth min (ticks) | `2` | Smallest break of the swing extreme, in ticks. |
 | `InpMaxPriorImpulse` | Prior move max (x average bar) | `4.0` | Skip when the move into the sweep is larger than this. |
+| `InpH1Imbalance` | Go with a fresh H1 imbalance, not against it | `true` | During the hour after a strong H1 candle leaves an imbalance, a signal against it is traded the other way. A side decided by `InpH4Reversal` stays. |
+| `InpH4Reversal` | Sell tops under the H4 average, buy floors over it | `true` | At a top with price under the four-hour average of 200 the bot sells, also when the M15 trend is up. At a floor over it, it buys. The same for a sweep made by a strong candle. |
 
 ## 7. Filters
 

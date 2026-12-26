@@ -2,6 +2,41 @@
 
 All notable changes to this project are documented here.
 
+## 3.14 - 2026-12-26
+
+For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
+
+This version changes how the bot trades. Old .set files keep working.
+
+### Trading
+- **Exits.** The trailing stop sizes itself. Your two inputs are the base for the quieter half of the last 28 days, and from there both grow with the market, up to half as much again.
+- **Grid.** The distance between orders is never under your input `Grid step`. It still opens up to twice as wide in a wild market, and now from the first tick after a start.
+- **Entries.** At a top or a floor the four-hour average of 200 has a say in the side, also for a sweep made by a strong candle. During the hour after H1 leaves an imbalance, a signal against it is traded with it. Two inputs, on by default. No entry is lost, some change side.
+- **Orders.** When the broker does not answer, the bot looks whether the order was filled before it sends it again.
+- A change of timeframe with a basket open keeps the trailing stop that was armed, and an exit that was cut in half is finished after a restart.
+
+### Added
+- Imbalances of H1, M15 and M5, the nearest open swing of H4 above and below, and where the last push began.
+- The cockpit says if the market is `QUIET`, `NORMAL` or `WILD` against its last 28 days.
+- `RESULTS` has six pages: also how the baskets of each entry and of each kind of market ended, and what a rule under study would have done.
+- Replay goes back, pauses and jumps to the end. The card of a closed basket gives its average exit price and who closed it.
+- The dot of every order says the price asked, the pips lost or won and the time the fill took.
+- The first sentence says which way and how many pips to the next order and to the trailing stop, and why adding is paused.
+
+### Changed
+- Nothing on the chart stands on something else: names, cards, the ruler and the levels take the place that hides the least.
+- Every distance has its unit, and the pills of a basket have three columns: name, price and details.
+- The frame is red while a basket is open and no order can be sent, and the sentence says how to turn trading on.
+- `Est. loss, L8 + 1 step` says what it counts, and `Orders won` replaces `Win rate`.
+- Private mode also hides the drawdown in percent and the money of the ruler.
+
+### Fixed
+- At the change of day the result of yesterday no longer counts for the daily target if the history cannot be read.
+- Playing again an old basket without its orders in the history could stop the bot.
+- A basket that closes while the terminal is off keeps its result in the journal when the deals tell it.
+- A news alert is sent also when the calendar arrives late, with the minutes that are left.
+- Two copies of the bot with different magic numbers are warned about.
+
 ## 3.13 - 2026-12-25
 
 For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
