@@ -8,7 +8,7 @@ Every result on the public pages carries one of these labels.
 
 | Label | What it is | Account and prices | Costs | Status |
 |---|---|---|---|---|
-| **F1** | Forward test, the growth chart of the main page | Demo account, live prices, since 19 Dec 2026 | Estimated before swap and commission | Running. Closed baskets only, a few days |
+| **F1** | Forward test, the growth chart of the main page | Demo account, live prices, since 19 Dec 2026 | Estimated before swap and commission | Running. Closed baskets only, a few days. The build changed during the test: since 26 Dec it is 3.14, with new rules for some entries, the trailing and the smallest grid step |
 | **S1** | Grid step that follows volatility, against a fixed one | Simulation on M1 bars, 2023 to 2026 | Without swap and commission | Consistent in the four years |
 | **S2** | Entry signals against random entries | Simulation on M1 bars, 2023 to 2026 | Without swap and commission | No proven edge |
 | **T1** | Strategy Tester with real ticks | | | **Not done yet** |
@@ -25,6 +25,7 @@ A demo account fills orders without a real counterparty, and a simulation on bar
 ## Simulation results
 
 **S1.** One lever was consistent across four years of simulation: **making the grid step follow volatility**.
+It was measured with a step between half and twice the input. Since 3.14 the step is never under the input.
 
 <div align="center">
 <img src="img/adaptive-step.png" alt="Maximum drawdown, fixed step versus adaptive step, 2023 to 2026" width="80%">

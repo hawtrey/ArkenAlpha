@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.14-2ea44f?style=flat-square)](../../CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
@@ -24,14 +24,14 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><h2>+R$ 11.798</h2><sub>lucro estimado antes de swap e comissão, +1.953 EUR ao câmbio de 24 dez</sub></td>
-<td align="center" valign="top" width="25%"><h2>+27,3%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
-<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>cestas fechadas com lucro</sub></td>
+<td align="center" valign="top" width="25%"><h2>+R$ 13.389</h2><sub>lucro estimado antes de swap e comissão, +2.216 EUR ao câmbio de 24 dez</sub></td>
+<td align="center" valign="top" width="25%"><h2>+31,0%</h2><sub>crescimento por cestas fechadas desde 19 dez 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>53 / 54</h2><sub>cestas fechadas com lucro</sub></td>
 <td align="center" valign="top" width="25%"><h2>99 EUR</h2><sub>por mês, ou 399 EUR vitalício</sub></td>
 </tr>
 </table>
 
-<sub>Teste em tempo real em conta demo, atualizado em 25 dez 2026. <a href="#forward-test">Ver o gráfico</a></sub>
+<sub>Teste em tempo real em conta demo, atualizado em 26 dez 2026. <a href="#forward-test">Ver o gráfico</a></sub>
 
 **[Página web](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Teste em tempo real](#forward-test)** &nbsp;·&nbsp;
@@ -64,7 +64,7 @@ discussões. O EA é distribuído como build licenciado, veja [Obter o ArkenAlph
 ArkenAlpha operando BTCUSD com preços reais de mercado. Cada cesta fechada aparece como crescimento da conta em porcentagem.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 25 de dezembro de 2026: 47 de 48 cestas fechadas com lucro, +27,3 por cento" width="100%">
+<img src="../img/demo-equity.svg" alt="Teste em tempo real, de 19 a 26 de dezembro de 2026: 53 de 54 cestas fechadas com lucro, +31,0 por cento" width="100%">
 </div>
 
 <sub>Conta demo, líquido estimado antes de swap e comissão. Resultados passados não garantem resultados futuros.</sub>
@@ -119,7 +119,7 @@ Qualquer corretora MetaTrader 5 que ofereça `BTCUSD` numa conta **hedging**. O 
 <details>
 <summary><b>Quanto capital eu preciso?</b></summary>
 
-Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Est. loss at level 8`, a exposição real, antes da primeira operação. Comece numa conta demo.
+Não há mínimo fixo, porque depende do lote mínimo da sua corretora. Coloque `Lot mode` em *Risk based* e o cockpit mostra `Est. loss, L8 + 1 step`, a exposição real, antes da primeira operação. Comece numa conta demo.
 
 </details>
 
@@ -202,7 +202,9 @@ A interface real com uma cesta de exemplo. Os valores da conta estão ocultos. [
   os três próximos níveis do grid com o lote e o nível onde o trailing é armado.
 - **Zonas de mercado.** Faixas H1 com área de valor e perfil de volume (de ticks). A faixa aparece suave enquanto se forma e
   só recebe o nome ACCUMULATION ou DISTRIBUTION quando o rompimento é confirmado. São visuais: nenhuma entrada depende delas.
-- **Contexto.** Máxima e mínima do dia anterior, abertura do dia, as EMA 400 / 800 e uma faixa entre o ponto de equilíbrio e o preço.
+- **Contexto.** Máxima e mínima do dia anterior, abertura do dia, o swing aberto de H4 mais próximo acima e abaixo, as EMA 400 / 800 e uma faixa entre o ponto de equilíbrio e o preço.
+- **Imbalances.** Preços de H1, M15 e M5 que uma vela forte saltou e ninguém negociou desde então. Encolhem quando o preço entra e somem ao serem preenchidos.
+- **Mercado calmo, normal ou agitado.** O cockpit compara o mercado atual com os seus últimos 28 dias.
 - **Dados de mercado opcionais.** Fluxo de BTC, operações grandes e manchetes, coletados por [`tools/market_feed.py`](../../tools/market_feed.py) fora do EA.
 - **Sparkline do P&L flutuante** e uma **faixa das últimas cestas** com o total acumulado.
 - **Diz por que espera.** `Waiting for` indica o filtro que segura a próxima cesta, e o estado fica vermelho se o algo trading estiver desligado ou sem conexão.
@@ -216,8 +218,9 @@ A interface real com uma cesta de exemplo. Os valores da conta estão ocultos. [
 
 | Área | Detalhe |
 |---|---|
-| Entradas | Três famílias de sinais, uma ordem de prioridade |
-| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Est. loss at level 8` |
+| Entradas | Três famílias de sinais, uma ordem de prioridade, com a média de quatro horas e os imbalances recentes de H1 para escolher o lado |
+| Saídas | Trailing virtual que cresce sozinho, até metade a mais, quando o mercado está mais agitado que o normal |
+| Perfis | Custom, Conservative, Aggressive, mais um **lote por risco** que dimensiona o lote inicial pelo saldo. O cockpit mostra `Est. loss, L8 + 1 step` |
 | Alertas | Notificações push no celular: cesta aberta e fechada, drawdown 5 e 10 %, notícias USD em 15 minutos |
 | Validação | Cada input é verificado no início com uma mensagem que nomeia o input, a faixa permitida e o valor recebido |
 | Segurança | Checagem de hedging e BTCUSD, filtros de spread, sessão e lateral, metas diária e flutuante e stop de equity opcionais |

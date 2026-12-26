@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with the cockpit: the state at the top right and the sentence that starts with `Waiting for` name the reason in most cases.
+Start with the cockpit: the state at the top right and the sentence that starts with `Waiting for` or `Trading is off` name the reason in most cases.
 The details are in *Toolbox > Experts*, one line per event, with a tag in brackets.
 
 ## The EA does not start
@@ -32,15 +32,20 @@ has not been changed. Then [ask](#ask-for-help).
 | `Waiting for` | Meaning | What to do |
 |---|---|---|
 | `signal` | Everything is ready | Nothing. It can take hours |
-| `Algo Trading button` | Algo trading is off in the terminal | Press **Algo Trading** in the toolbar |
-| `Allow Algo Trading option` | Off for this EA | **F7**, *Common*, tick *Allow Algo Trading* |
-| `broker permission` | The account may not trade, or not with an EA | Ask your broker. An investor password also causes it |
-| `connection` | The terminal is offline | Check the internet and the bottom right corner of the terminal |
 | `valid licence` | The plan ended | Renew on [Telegram](https://t.me/arkenmq5). An open basket is still managed |
 | `session to open` | Outside your hours | `Start hour`, `End hour`, `Open or add to baskets on Friday`, `Open or add to baskets on weekends` |
 | `daily range` | Price is too close to the daily open, or too far | `Min pips from daily open`, `Max pips from daily open` |
 | `lower spread` | Spread above the limit | Wait, or raise `Max spread pips` |
 | `market to move` | The sideways filter sees a flat market | Wait, or turn `Sideways filter on` off |
+
+A red state means that no order can be sent, not even a close. With a basket open the frame is red too.
+
+| The sentence says | Meaning | What to do |
+|---|---|---|
+| `Trading is off: turn on Algo Trading` | Off in the terminal | Press **Algo Trading** in the toolbar |
+| `Trading is off: allow Algo Trading in the EA` | Off for this EA | **F7**, *Common*, tick *Allow Algo Trading* |
+| `Trading is off: not allowed by the broker` | The account may not trade, or not with an EA | Ask your broker. An investor password also causes it |
+| `No connection with the broker` | The terminal is offline | Check the internet and the bottom right corner of the terminal |
 
 ## Orders and exits
 

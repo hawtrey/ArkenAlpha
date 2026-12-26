@@ -4,12 +4,12 @@
 
 | Group | Defaults |
 |---|---|
-| 1 Grid | profile custom, lot mode fixed, start lot 0.10, risk percent 10, multiplier 1.21, step 500 pips, max 31 orders |
+| 1 Grid | profile custom, lot mode fixed, start lot 0.10, risk percent 10, multiplier 1.21, step 500 pips (up to twice as wide in a wild market), max 31 orders |
 | 2 Take profit | basket TP 15000 pips, stealth on |
-| 3 Trailing | on, start 100 pips, gap 80 pips |
+| 3 Trailing | on, start 100 pips, gap 80 pips, up to 1.5 times as much in a wild market |
 | 4 Targets | daily and floating targets off |
 | 5 Risk | equity stop off (20 percent) |
-| 6 Signal | sweep window and thresholds in multiples of the average range |
+| 6 Signal | four-hour view on, H1 imbalance on, sweep window and thresholds in multiples of the average range |
 | 7 Filters | max spread 50, sideways filter on |
 | 8 Schedule | 24 h, weekends on |
 | 9 Execution | magic 101111, slippage 10 points, push alerts on |
@@ -22,7 +22,7 @@
 
 `Lot mode = Risk based` picks the largest start lot whose loss stays inside `Risk percent` of the balance if the basket
 reaches level 8 and price then moves one more step against it. It never goes below the broker minimum lot, so on small
-accounts the `Est. loss at level 8` row shows the real exposure of the minimum lot.
+accounts the `Est. loss, L8 + 1 step` row shows the real exposure of the minimum lot.
 
 > [!NOTE]
 > In simulation the profiles are **not** monotonic in risk. Capping the order count (12-15) or widening the step made

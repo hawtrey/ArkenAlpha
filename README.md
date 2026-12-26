@@ -13,7 +13,7 @@
 <br>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.13-2ea44f?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.14-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](docs/how-it-works.md)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
@@ -25,14 +25,14 @@
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><h2>+$2,088</h2><sub>est. profit before swap and commission, +1,953 EUR at the rate of 24 Dec</sub></td>
-<td align="center" valign="top" width="25%"><h2>+27.3%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
-<td align="center" valign="top" width="25%"><h2>47 / 48</h2><sub>baskets closed in profit</sub></td>
+<td align="center" valign="top" width="25%"><h2>+$2,370</h2><sub>est. profit before swap and commission, +2,216 EUR at the rate of 24 Dec</sub></td>
+<td align="center" valign="top" width="25%"><h2>+31.0%</h2><sub>closed-basket growth since 19 Dec 2026</sub></td>
+<td align="center" valign="top" width="25%"><h2>53 / 54</h2><sub>baskets closed in profit</sub></td>
 <td align="center" valign="top" width="25%"><h2>99 EUR</h2><sub>per month, or 399 EUR for life</sub></td>
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 25 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, updated 26 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
 **[Website](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
@@ -60,7 +60,7 @@ issues and discussions. The EA itself is distributed as a licensed build, see [G
 ArkenAlpha trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 25 December 2026: 47 of 48 baskets closed in profit, +27.3 percent" width="100%">
+<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 26 December 2026: 53 of 54 baskets closed in profit, +31.0 percent" width="100%">
 </div>
 
 <sub>Demo account, closed baskets only, estimated net before swap and commission. Evidence [F1](docs/validation.md#evidence). Past results do not guarantee future results.</sub>
@@ -113,7 +113,7 @@ Any MetaTrader 5 broker that offers `BTCUSD` on a **hedging** account. The EA ch
 <details>
 <summary><b>How much capital do I need?</b></summary>
 
-There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Est. loss at level 8`, what the account would lose there, before the first trade. Start on a demo account.
+There is no fixed minimum, because it depends on your broker's minimum lot. Set `Lot mode` to *Risk based* and the cockpit shows `Est. loss, L8 + 1 step`, what the account would lose there, before the first trade. Start on a demo account.
 
 </details>
 
@@ -188,10 +188,10 @@ The real interface with an example basket. Account amounts are masked. [See the 
 - **One size on every chart.** On a low chart whole blocks move to the tab `MORE`, nothing shrinks or disappears.
 - **One box with tabs.** News, crypto, results of the month and the facts of the bot.
 - **Your layout.** The cockpit on the left or on the right, and up to three figures pinned to its top.
-- **Any closed basket, again.** `RESULTS` has the month, today hour by hour and the latest baskets. A click plays one on the chart, order by order.
+- **Any closed basket, again.** `RESULTS` has the month, today hour by hour, the latest baskets, and how they ended by entry and by market. A click plays one on the chart, order by order.
 - **The next order in sight.** A bracket joins the price and the next order while the basket is losing.
 - **Every key on a card.** Key `K` lists them: views, themes, ruler, private mode, what if price runs.
-- **Names that stay out of the way.** Zone names take the spot that hides the least, and older zones are fainter than the current one.
+- **Nothing on top of anything.** Names, cards and the ruler take the spot that hides the fewest candles, and older zones are fainter than the current one.
 - **Scales to any screen.** All drawing is in logical pixels and a scale layer converts them using the DPI the terminal
   reports. The factor is re-checked every second, so dragging the chart to another monitor rebuilds the cockpit.
 - **Risk at a glance.** The frame turns **orange** above 5 percent drawdown or one third of the grid, and **red** above
@@ -200,10 +200,12 @@ The real interface with an example basket. Account amounts are masked. [See the 
   the next three grid levels with their lot, and the level where the trailing stop arms.
 - **Market zones.** H1 ranges with their value area and volume profile (tick volume). A range is drawn faintly while it forms and
   gets the name ACCUMULATION or DISTRIBUTION only after the break is confirmed. Zones are visual, no entry depends on them.
-- **Context.** Previous day high and low, day open, the EMA 400 / 800 trend pair, and a band from break-even to the price.
+- **Context.** Previous day high and low, day open, the nearest open swing of H4 above and below, the EMA 400 / 800 trend pair, and a band from break-even to the price.
+- **Imbalances.** Prices of H1, M15 and M5 that a strong candle jumped over and nobody traded since. They shrink as price comes in and leave when filled.
+- **Quiet, normal or wild.** The cockpit compares the market now with its last 28 days, and `RESULTS` shows how baskets ended in each.
 - **Optional market feed.** BTC taker flow, large trades and headlines, collected by [`tools/market_feed.py`](tools/market_feed.py) outside the EA.
 - **Floating P&L sparkline** and a **last-baskets strip** with a running total.
-- **It says why it waits.** `Waiting for` names the filter that holds back a new basket, and the state turns red when algo trading is off or the terminal is offline.
+- **It says why it waits.** `Waiting for` names the filter that holds back a new basket, and the state turns red when algo trading is off or the terminal is offline. With a basket open the whole frame does.
 - **CLOSE ALL needs two clicks**, so a slip does not close a basket.
 - **Candle countdown**, **USD high-impact news** box, fold on header click (remembered across restarts).
 - **Licence row** with the plan and the days left.
@@ -214,8 +216,9 @@ The real interface with an example basket. Account amounts are masked. [See the 
 
 | Area | Detail |
 |---|---|
-| Entries | Three signal families, one priority order |
-| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Est. loss at level 8` |
+| Entries | Three signal families, one priority order, with the four-hour average and fresh H1 imbalances to choose the side |
+| Exits | Virtual trailing stop that grows by itself, up to half as much again, when the market is wilder than usual |
+| Profiles | Custom, Conservative, Aggressive, plus a **risk based lot** that sizes the start lot from the balance. The cockpit shows `Est. loss, L8 + 1 step` |
 | Alerts | Push notifications to the mobile app: basket opened and closed, drawdown 5 and 10 percent, USD news in 15 minutes. Warnings go first, quiet hours at night and sounds are optional |
 | Validation | Every input is range-checked at start with a message that names the input, the allowed range and the value received |
 | Safety | Hedging and BTCUSD checks, spread, session and sideways filters, optional daily and floating targets and equity stop |
