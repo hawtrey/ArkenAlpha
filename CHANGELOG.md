@@ -2,7 +2,14 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## 3.15 - 2026-12-27
+
+For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)
+
+Nothing changes in how the bot trades. Old .set files keep working.
+
+### Fixed
+- The box with news, crypto and results stays under the cockpit while a basket is open. In 3.14 it became a strip of one line. The filters stand in its tab `MORE` for as long as the basket is open.
 
 ### Documentation
 - An animation of one basket, from the first order to the exit: real candles played again with an example basket.
