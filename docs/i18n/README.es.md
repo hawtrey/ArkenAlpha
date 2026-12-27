@@ -2,7 +2,10 @@
 
 <a id="top"></a>
 
-<img src="../img/social-preview.png" alt="ArkenAlpha: motor de grid adaptativo para BTCUSD en MetaTrader 5" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
+  <img src="../img/hero-light.webp" alt="ArkenAlpha, motor de grid adaptativo para BTCUSD en MetaTrader 5: un paso de grid que sigue a la volatilidad, una sola salida para toda la cesta, el riesgo antes de la primera operación, sin DLL ni peticiones web" width="100%">
+</picture>
 
 <h3>Motor de grid adaptativo para BTCUSD en MetaTrader 5</h3>
 
@@ -17,8 +20,6 @@
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
-[![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 [![Consigue ArkenAlpha en Telegram](https://img.shields.io/badge/Consigue_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
@@ -31,7 +32,7 @@
 </tr>
 </table>
 
-<sub>Prueba en tiempo real en cuenta demo, actualizada el 26 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
+<sub>Prueba en tiempo real en cuenta demo, solo cestas cerradas, antes de swap y comisión, actualizada el 26 dic 2026. <a href="#forward-test">Ver la gráfica</a></sub>
 
 **[Página web](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Prueba en tiempo real](#forward-test)** &nbsp;·&nbsp;
@@ -57,6 +58,15 @@ ajusta la distancia entre entradas según cambia la volatilidad y controla las s
 Este repositorio es la casa pública del proyecto: documentación, las herramientas abiertas que corren junto al EA,
 issues y discusiones. El EA se distribuye como build con licencia, ver [Conseguir ArkenAlpha](#get-arkenalpha).
 
+## Una cesta, de la primera orden a la salida
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../img/basket-still.webp">
+  <img src="../img/basket.webp" alt="Animación: una primera orden de compra, dos más cuando el precio baja un paso de grid cada vez, el punto de equilibrio que se acerca y el trailing que cierra las tres órdenes" width="100%">
+</picture>
+
+<sub>Velas reales de BTCUSD del 15 de diciembre de 2026, reproducidas con una cesta de ejemplo. El paso del grid, los lotes y el trailing son los que usa el EA. La entrada se eligió para el ejemplo, así que esto no es un resultado.</sub>
+
 <a id="forward-test"></a>
 
 ## Prueba en tiempo real
@@ -64,17 +74,41 @@ issues y discusiones. El EA se distribuye como build con licencia, ver [Consegui
 ArkenAlpha operando BTCUSD con precios reales de mercado. Cada cesta cerrada se dibuja como crecimiento de la cuenta en porcentaje.
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="Prueba en tiempo real, del 19 al 26 de diciembre de 2026: 53 de 54 cestas cerradas en beneficio, +31,0 por ciento" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/demo-equity.svg">
+  <img src="../img/demo-equity-light.svg" alt="Prueba en tiempo real, del 19 al 26 de diciembre de 2026: 53 de 54 cestas cerradas en beneficio, +31,0 por ciento" width="100%">
+</picture>
 </div>
 
 <sub>Cuenta demo, neto estimado antes de swap y comisión. Los resultados pasados no garantizan resultados futuros.</sub>
+
+<a id="the-cockpit"></a>
+
+## El cockpit
+
+Pequeñas ventanas de la interfaz real, con una cesta de ejemplo y los importes ocultos.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="../img/feature/risk.webp" alt="" width="100%"><br><b>El riesgo, primero</b><br><sub>Resultado, nivel del grid y pérdida estimada en el nivel 8, por encima de todo.</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/basket.webp" alt="" width="100%"><br><b>La cesta abierta</b><br><sub>Punto de equilibrio, siguiente orden, trailing y objetivo, cada uno con su distancia.</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/exit.webp" alt="" width="100%"><br><b>La salida en el gráfico</b><br><sub>Dónde se arma el trailing, el punto de equilibrio y a qué distancia están.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="../img/feature/zone.webp" alt="" width="100%"><br><b>Zonas con volumen</b><br><sub>Rangos H1 y dónde se negoció más volumen. Son visuales: ninguna entrada depende de ellas.</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/market.webp" alt="" width="100%"><br><b>El mercado en palabras</b><br><sub>Spread, volatilidad frente a los últimos 28 días, tendencia y niveles H4.</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/news.webp" alt="" width="100%"><br><b>Las noticias, antes</b><br><sub>Eventos USD de alto impacto, el tiempo que falta y cuánto suelen mover.</sub></td>
+</tr>
+</table>
+
+[La pantalla completa](../img/cockpit.png) · [Sin órdenes abiertas](../img/cockpit-vertical.png) · [Cada parte explicada](DETAILS.es.md#cockpit-guide)
 
 <a id="get-arkenalpha"></a>
 
 ## Conseguir ArkenAlpha
 
-Cada build se compila para su dueño: solo funciona en la cuenta para la que se hizo y no necesita internet,
-ni servidor de activación, ni DLL.
+Cada build se compila para su dueño: solo funciona en la cuenta para la que se hizo. La licencia funciona sin conexión,
+sin servidor de activación ni DLL. Para operar, MetaTrader 5 tiene que seguir abierto y conectado a tu bróker.
 
 | Plan | Precio | Qué incluye |
 |---|:---:|---|
@@ -179,41 +213,6 @@ Sí. El Strategy Tester siempre está permitido, en cualquier cuenta y sin fecha
 
 </details>
 
-<a id="the-cockpit"></a>
-
-## El cockpit
-
-<p align="center">
-  <img src="../img/cockpit.png" alt="Cockpit de ArkenAlpha junto al gráfico BTCUSD M15" width="100%">
-</p>
-
-La interfaz real con una cesta de ejemplo. Los importes de la cuenta están ocultos. [Ver el panel sin órdenes abiertas](../img/cockpit-vertical.png)
-
-<details>
-<summary><b>Cómo leer el panel y las marcas del gráfico</b></summary>
-
-- **Lo importante, primero.** P&L flotante, nivel del grid y riesgo en el nivel 8 están arriba. Los datos de la cesta solo aparecen con órdenes abiertas.
-- **Nombres que no estorban.** El nombre de cada zona ocupa el sitio que menos tapa, y las zonas antiguas se ven más tenues que la actual.
-- **Se adapta a cualquier pantalla.** Todo se dibuja en píxeles lógicos y una capa de escala los convierte con el DPI que
-  informa el terminal. El factor se revisa cada segundo: al mover el gráfico a otro monitor el cockpit se reconstruye.
-- **Riesgo de un vistazo.** El marco se vuelve **naranja** por encima del 5 % de drawdown o un tercio del grid, y **rojo**
-  por encima del 10 % o dos tercios. Las barras muestran el drawdown y la profundidad del grid.
-- **Marcas en el gráfico.** Niveles de swing con píldoras HH/HL/LH/LL, la marca de entrada con su motivo, píldoras
-  BE / TP / TRAIL, los tres siguientes niveles del grid con su lote y el nivel donde se arma el trailing.
-- **Zonas de mercado.** Rangos H1 con su área de valor y perfil de volumen (de ticks). El rango se dibuja tenue mientras se forma y
-  solo recibe el nombre ACCUMULATION o DISTRIBUTION cuando la rotura se confirma. Son visuales: ninguna entrada depende de ellas.
-- **Contexto.** Máximo y mínimo del día anterior, apertura del día, el swing abierto de H4 más cercano por arriba y por abajo, las EMA 400 / 800 y una franja entre el punto de equilibrio y el precio.
-- **Imbalances.** Precios de H1, M15 y M5 que una vela fuerte saltó y nadie ha operado desde entonces. Encogen cuando el precio entra y desaparecen al llenarse.
-- **Mercado tranquilo, normal o agitado.** El cockpit compara el mercado actual con sus últimos 28 días.
-- **Datos de mercado opcionales.** Flujo de BTC, operaciones grandes y titulares, recogidos por [`tools/market_feed.py`](../../tools/market_feed.py) fuera del EA.
-- **Sparkline del P&L flotante** y una **tira de últimas cestas** con el total acumulado.
-- **Dice por qué espera.** `Waiting for` nombra el filtro que retiene la siguiente cesta, y el estado se pone rojo si el trading algorítmico está apagado o no hay conexión.
-- **CLOSE ALL pide dos clics**, para que un clic por error no cierre la cesta.
-- **Cuenta atrás de la vela**, caja de **noticias USD de alto impacto**, plegado al pulsar la cabecera (se recuerda).
-- **Fila de licencia** con el plan y los días restantes.
-
-</details>
-
 ## Funciones
 
 | Área | Detalle |
@@ -253,8 +252,8 @@ El cockpit muestra el riesgo antes de la primera operación. [Qué se ha medido 
 
 ## Comunidad
 
-[Discusiones](https://github.com/hawtrey/ArkenAlpha/discussions) · [Soporte](../../SUPPORT.md) ·
-[Código de conducta](../../CODE_OF_CONDUCT.md) · [Contribuir](../../CONTRIBUTING.md) · Telegram [@arkenmq5](https://t.me/arkenmq5)
+[Discusiones](https://github.com/hawtrey/ArkenAlpha/discussions) · [Soporte](../../.github/SUPPORT.md) ·
+[Código de conducta](../../.github/CODE_OF_CONDUCT.md) · [Contribuir](../../.github/CONTRIBUTING.md) · Telegram [@arkenmq5](https://t.me/arkenmq5)
 
 ## Licencia
 

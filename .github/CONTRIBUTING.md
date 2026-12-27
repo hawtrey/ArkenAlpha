@@ -1,7 +1,7 @@
 # Contributing
 
 This repository holds the documentation and the open tools that run beside the ArkenAlpha EA. The tools, tests and
-docs are MIT licensed (see [LICENSE](LICENSE)) and pull requests to them are welcome. The EA source is not public;
+docs are MIT licensed (see [LICENSE](../LICENSE)) and pull requests to them are welcome. The EA source is not public;
 report EA bugs and ideas as [issues](https://github.com/hawtrey/ArkenAlpha/issues/new/choose).
 
 ## Ground rules
@@ -15,7 +15,7 @@ report EA bugs and ideas as [issues](https://github.com/hawtrey/ArkenAlpha/issue
 2. Run `python -m unittest discover -s tests` and `ruff check .`. With pre-commit installed, `pre-commit run --all-files`
    also runs gitleaks and yamllint.
 3. Add or update a test for any new behaviour in `tools/`.
-4. Update [CHANGELOG.md](CHANGELOG.md) under *Unreleased*.
+4. Update [CHANGELOG.md](../CHANGELOG.md) under *Unreleased*.
 5. Commit with `<type>: <description>` where type is feat, fix, refactor, docs, test, chore or perf.
 
 ## Code style

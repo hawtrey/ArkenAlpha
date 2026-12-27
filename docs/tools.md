@@ -19,13 +19,13 @@ python tools/market_feed.py --dry-run          # print the market feed once
 python -m unittest discover -s tests           # tests
 ```
 
-Pull requests to the tools and the docs are welcome: read [CONTRIBUTING.md](../CONTRIBUTING.md). The reasons behind
+Pull requests to the tools and the docs are welcome: read [CONTRIBUTING.md](../.github/CONTRIBUTING.md). The reasons behind
 the fixed rules (no network, journal, order comment) are recorded as [architecture decisions](adr/README.md).
 
 ## Security
 
 The EA uses the terminal for calendar data and optional push alerts. It imports no DLLs and makes no network call,
 the licence check included. Its local files (`gp_status.json`, `gp_journal.sqlite`) and the Experts log hold account
-state: keep them local and mask amounts before sharing. See [SECURITY.md](../SECURITY.md).
+state: keep them local and mask amounts before sharing. See [SECURITY.md](../.github/SECURITY.md).
 
 [Back to the main page](../README.md)

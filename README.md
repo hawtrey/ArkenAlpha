@@ -2,7 +2,10 @@
 
 <a id="top"></a>
 
-<img src="docs/img/social-preview.png" alt="ArkenAlpha: adaptive grid engine for BTCUSD on MetaTrader 5" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.webp">
+  <img src="docs/img/hero-light.webp" alt="ArkenAlpha, adaptive grid engine for BTCUSD on MetaTrader 5: a grid step that follows volatility, one exit for the whole basket, the risk before the first trade, no DLL and no web requests" width="100%">
+</picture>
 
 <h3>Adaptive grid engine for BTCUSD on MetaTrader 5</h3>
 
@@ -15,11 +18,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/hawtrey/ArkenAlpha/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/hawtrey/ArkenAlpha/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.14-2ea44f?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
-[![Language](https://img.shields.io/badge/MQL5-native-6f42c1?style=flat-square)](docs/how-it-works.md)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](EULA.md)
-[![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 [![Get ArkenAlpha on Telegram](https://img.shields.io/badge/Get_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
@@ -32,7 +32,7 @@
 </tr>
 </table>
 
-<sub>Forward test on a demo account, updated 26 Dec 2026. <a href="#forward-test">See the chart</a></sub>
+<sub>Forward test on a demo account, closed baskets only, before swap and commission, updated 26 Dec 2026. <a href="#forward-test">See the chart</a></sub>
 
 **[Website](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[Forward test](#forward-test)** &nbsp;·&nbsp;
@@ -55,20 +55,51 @@ time, adjusts the distance between entries as volatility changes and tracks exit
 This repository is the public home of the project: documentation, the open tools that run beside the EA,
 issues and discussions. The EA itself is distributed as a licensed build, see [Get ArkenAlpha](#get-arkenalpha).
 
+## One basket, from the first order to the exit
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/basket-still.webp">
+  <img src="docs/img/basket.webp" alt="Animation: a first buy order, two more as price falls one grid step each time, the breakeven that moves closer, and the trailing stop that closes the three orders" width="100%">
+</picture>
+
+<sub>Real BTCUSD candles of 15 December 2026, played again with an example basket. The step of the grid, the lots and the trailing stop are the ones the EA uses. The entry was chosen for the example, so this is not a result.</sub>
+
 ## Forward test
 
 ArkenAlpha trading BTCUSD on real market prices. Every closed basket is plotted as account growth in percent.
 
 <div align="center">
-<img src="docs/img/demo-equity.svg" alt="Forward test, 19 to 26 December 2026: 53 of 54 baskets closed in profit, +31.0 percent" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-equity.svg">
+  <img src="docs/img/demo-equity-light.svg" alt="Forward test, 19 to 26 December 2026: 53 of 54 baskets closed in profit, +31.0 percent" width="100%">
+</picture>
 </div>
 
 <sub>Demo account, closed baskets only, estimated net before swap and commission. Evidence [F1](docs/validation.md#evidence). Past results do not guarantee future results.</sub>
 
+## The cockpit
+
+Small windows on the real interface, with an example basket and the amounts masked.
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="docs/img/feature/risk.webp" alt="" width="100%"><br><b>Risk comes first</b><br><sub>Result, grid level and the estimated loss at level 8, above everything else.</sub></td>
+<td width="33%" valign="top"><img src="docs/img/feature/basket.webp" alt="" width="100%"><br><b>The open basket</b><br><sub>Breakeven, next order, trailing stop and target, each with its distance.</sub></td>
+<td width="33%" valign="top"><img src="docs/img/feature/exit.webp" alt="" width="100%"><br><b>The exit on the chart</b><br><sub>Where the trailing stop arms, the breakeven and how far away they are.</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/img/feature/zone.webp" alt="" width="100%"><br><b>Zones with volume</b><br><sub>H1 ranges and where most of the volume traded. Visual, no entry depends on them.</sub></td>
+<td width="33%" valign="top"><img src="docs/img/feature/market.webp" alt="" width="100%"><br><b>The market in words</b><br><sub>Spread, volatility against the last 28 days, trend and H4 levels.</sub></td>
+<td width="33%" valign="top"><img src="docs/img/feature/news.webp" alt="" width="100%"><br><b>News before it hits</b><br><sub>High impact USD events, the time left and how much they usually move.</sub></td>
+</tr>
+</table>
+
+[The whole screen](docs/img/cockpit.png) · [With no orders open](docs/img/cockpit-vertical.png) · [Every part explained](docs/cockpit.md)
+
 ## Get ArkenAlpha
 
-Each build is compiled for its owner: it runs only on the one trading account it was made for and needs no internet
-connection, no activation server and no DLL.
+Each build is compiled for its owner: it runs only on the one trading account it was made for. The licence works offline,
+with no activation server and no DLL. To trade, MetaTrader 5 has to stay open and connected to your broker.
 
 | Plan | Price | What you get |
 |---|:---:|---|
@@ -173,45 +204,6 @@ Yes. The Strategy Tester is always allowed, on any account and with no end date.
 
 </details>
 
-## The cockpit
-
-<p align="center">
-  <img src="docs/img/cockpit.png" alt="ArkenAlpha cockpit beside the BTCUSD M15 chart" width="100%">
-</p>
-
-The real interface with an example basket. Account amounts are masked. [See the panel with no orders open](docs/img/cockpit-vertical.png)
-
-<details>
-<summary><b>Read the dashboard and chart overlays</b></summary>
-
-- **What matters comes first.** Floating P&L, grid level and the estimated loss at level 8 sit on top. The open basket comes next, only while there are orders.
-- **One size on every chart.** On a low chart whole blocks move to the tab `MORE`, nothing shrinks or disappears.
-- **One box with tabs.** News, crypto, results of the month and the facts of the bot.
-- **Your layout.** The cockpit on the left or on the right, and up to three figures pinned to its top.
-- **Any closed basket, again.** `RESULTS` has the month, today hour by hour, the latest baskets, and how they ended by entry and by market. A click plays one on the chart, order by order.
-- **The next order in sight.** A bracket joins the price and the next order while the basket is losing.
-- **Every key on a card.** Key `K` lists them: views, themes, ruler, private mode, what if price runs.
-- **Nothing on top of anything.** Names, cards and the ruler take the spot that hides the fewest candles, and older zones are fainter than the current one.
-- **Scales to any screen.** All drawing is in logical pixels and a scale layer converts them using the DPI the terminal
-  reports. The factor is re-checked every second, so dragging the chart to another monitor rebuilds the cockpit.
-- **Risk at a glance.** The frame turns **orange** above 5 percent drawdown or one third of the grid, and **red** above
-  10 percent or two thirds. Bars show drawdown and grid depth.
-- **Chart overlays.** Major swing levels with HH/HL/LH/LL pills, the entry mark with its reason, BE / TP / TRAIL pills,
-  the next three grid levels with their lot, and the level where the trailing stop arms.
-- **Market zones.** H1 ranges with their value area and volume profile (tick volume). A range is drawn faintly while it forms and
-  gets the name ACCUMULATION or DISTRIBUTION only after the break is confirmed. Zones are visual, no entry depends on them.
-- **Context.** Previous day high and low, day open, the nearest open swing of H4 above and below, the EMA 400 / 800 trend pair, and a band from break-even to the price.
-- **Imbalances.** Prices of H1, M15 and M5 that a strong candle jumped over and nobody traded since. They shrink as price comes in and leave when filled.
-- **Quiet, normal or wild.** The cockpit compares the market now with its last 28 days, and `RESULTS` shows how baskets ended in each.
-- **Optional market feed.** BTC taker flow, large trades and headlines, collected by [`tools/market_feed.py`](tools/market_feed.py) outside the EA.
-- **Floating P&L sparkline** and a **last-baskets strip** with a running total.
-- **It says why it waits.** `Waiting for` names the filter that holds back a new basket, and the state turns red when algo trading is off or the terminal is offline. With a basket open the whole frame does.
-- **CLOSE ALL needs two clicks**, so a slip does not close a basket.
-- **Candle countdown**, **USD high-impact news** box, fold on header click (remembered across restarts).
-- **Licence row** with the plan and the days left.
-
-</details>
-
 ## Features
 
 | Area | Detail |
@@ -239,25 +231,26 @@ The cockpit shows the risk before the first trade. [What has been measured and w
 | [Getting started](docs/getting-started.md) | Install, first checks, size, phone alerts, the first week, updates |
 | [Status](docs/status.md) | Versions, known limits and what comes next |
 | [Troubleshooting](docs/troubleshooting.md) | What each message means and what to do |
+| [The cockpit](docs/cockpit.md) | Every part of the panel and the chart |
 | [How it works](docs/how-it-works.md) | The tick pipeline, signals, structure, grid and exits |
 | [Configuration](docs/configuration.md) | Defaults, profiles, risk based lot and which positions the EA manages |
 | [Inputs reference](docs/reference/inputs.md) | Every input with its default and what it does |
 | [Validation](docs/validation.md) | Simulation results, limits and roadmap |
 | [Open tools](docs/tools.md) | Trade report, Telegram notifier, market feed and more, MIT licensed |
-| [Security](SECURITY.md) | What the EA writes and how to report a problem |
+| [Security](.github/SECURITY.md) | What the EA writes and how to report a problem |
 | [Changelog](CHANGELOG.md) | Every version |
 
 ## Community
 
-[Discussions](https://github.com/hawtrey/ArkenAlpha/discussions) · [Support](SUPPORT.md) ·
-[Code of conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md) · [Cite](CITATION.cff) ·
+[Discussions](https://github.com/hawtrey/ArkenAlpha/discussions) · [Support](.github/SUPPORT.md) ·
+[Code of conduct](.github/CODE_OF_CONDUCT.md) · [Contributing](.github/CONTRIBUTING.md) · [Cite](CITATION.cff) ·
 Telegram [@arkenmq5](https://t.me/arkenmq5)
 
 ## Contributors
 
 <a href="https://github.com/hawtrey/ArkenAlpha/graphs/contributors"><img src="https://contrib.rocks/image?repo=hawtrey/ArkenAlpha" alt="Contributors"></a>
 
-New here? Pick an issue labelled [good first issue](https://github.com/hawtrey/ArkenAlpha/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
+New here? Pick an issue labelled [good first issue](https://github.com/hawtrey/ArkenAlpha/labels/good%20first%20issue) and read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before you open a pull request.
 
 ## Licence
 

@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 DOCS = [ROOT / "README.md", *sorted((ROOT / "docs" / "i18n").glob("README.*.md"))]
 PAGES = [*DOCS, *sorted((ROOT / "docs").rglob("*.md"))]
 MAX_LINES = 280          # a main page stays short, detail has its own page
-LINK = re.compile(r"(?:\]\(|src=\"|href=\")([^)\"\s]+)")
+LINK = re.compile(r"(?:\]\(|src=\"|srcset=\"|href=\")([^)\"\s]+)")
 FENCE = re.compile(r"```.*?```", re.S)
 
 

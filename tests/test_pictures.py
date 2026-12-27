@@ -56,7 +56,7 @@ class PicturesTest(unittest.TestCase):
         self.assertEqual(LIST.read_text(encoding="utf-8"), listing(), "look at the new picture, then run python tests/test_pictures.py")
 
     def test_the_result_charts_hold_no_amount(self):
-        charts = [ROOT / "docs/img/demo-equity.svg", *(ROOT / "docs/img/site").glob("*.svg")]
+        charts = [*(ROOT / "docs/img").glob("*.svg"), *(ROOT / "docs/img/site").glob("*.svg")]
         self.assertGreater(len(charts), 1)
         for f in charts:
             words = " ".join(re.findall(r"<text[^>]*>([^<]*)<", f.read_text(encoding="utf-8")))

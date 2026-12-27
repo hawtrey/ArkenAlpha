@@ -98,13 +98,13 @@ Tudo aqui tem licença MIT, roda **fora** do EA, lê seus logs ou arquivos locai
 | [`tools/reconcile.py`](../../tools/reconcile.py) | Compara o resultado liquidado por posição de uma exportação de deals com o diário, só leitura |
 | [`tools/mtlog.py`](../../tools/mtlog.py) | Leitor de logs de Experts usado pelo diário e pelo notificador |
 
-Contribuições para as ferramentas e a documentação são bem-vindas: leia [CONTRIBUTING.md](../../CONTRIBUTING.md) e as
+Contribuições para as ferramentas e a documentação são bem-vindas: leia [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) e as
 [decisões de arquitetura](../adr/README.md).
 
 ## Segurança
 
 O EA não importa DLL nem faz chamadas de rede, nem mesmo para a licença. Seus arquivos locais e o log de Experts guardam
-o estado da conta: mantenha-os locais e oculte os valores antes de compartilhar. Veja [SECURITY.md](../../SECURITY.md).
+o estado da conta: mantenha-os locais e oculte os valores antes de compartilhar. Veja [SECURITY.md](../../.github/SECURITY.md).
 
 <a id="roadmap"></a>
 
@@ -119,3 +119,27 @@ o estado da conta: mantenha-os locais e oculte os valores antes de compartilhar.
 | 5 | Avaliar a robustez com parâmetros congelados em períodos não vistos, incluindo os períodos de perda |
 
 [Voltar à página principal](README.pt-BR.md)
+
+<a id="cockpit-guide"></a>
+
+## Como ler o painel e as marcas do gráfico
+
+- **O que importa vem primeiro.** P&L flutuante, nível do grid e risco no nível 8 ficam no topo. Os dados da cesta só aparecem com ordens abertas.
+- **Nomes que não atrapalham.** O nome de cada zona ocupa o lugar que menos esconde, e as zonas antigas ficam mais fracas que a atual.
+- **Adapta-se a qualquer tela.** Tudo é desenhado em pixels lógicos e uma camada de escala os converte com o DPI que o
+  terminal informa. O fator é verificado a cada segundo: ao arrastar o gráfico para outro monitor o cockpit é refeito.
+- **Risco num relance.** A moldura fica **laranja** acima de 5 % de drawdown ou um terço do grid, e **vermelha** acima de
+  10 % ou dois terços. As barras mostram o drawdown e a profundidade do grid.
+- **Marcas no gráfico.** Níveis de swing com pílulas HH/HL/LH/LL, a marca de entrada com o motivo, pílulas BE / TP / TRAIL,
+  os três próximos níveis do grid com o lote e o nível onde o trailing é armado.
+- **Zonas de mercado.** Faixas H1 com área de valor e perfil de volume (de ticks). A faixa aparece suave enquanto se forma e
+  só recebe o nome ACCUMULATION ou DISTRIBUTION quando o rompimento é confirmado. São visuais: nenhuma entrada depende delas.
+- **Contexto.** Máxima e mínima do dia anterior, abertura do dia, o swing aberto de H4 mais próximo acima e abaixo, as EMA 400 / 800 e uma faixa entre o ponto de equilíbrio e o preço.
+- **Imbalances.** Preços de H1, M15 e M5 que uma vela forte saltou e ninguém negociou desde então. Encolhem quando o preço entra e somem ao serem preenchidos.
+- **Mercado calmo, normal ou agitado.** O cockpit compara o mercado atual com os seus últimos 28 dias.
+- **Dados de mercado opcionais.** Fluxo de BTC, operações grandes e manchetes, coletados por [`tools/market_feed.py`](../../tools/market_feed.py) fora do EA.
+- **Sparkline do P&L flutuante** e uma **faixa das últimas cestas** com o total acumulado.
+- **Diz por que espera.** `Waiting for` indica o filtro que segura a próxima cesta, e o estado fica vermelho se o algo trading estiver desligado ou sem conexão.
+- **CLOSE ALL pede dois cliques**, para que um clique por engano não feche a cesta.
+- **Contagem regressiva da vela**, caixa de **notícias USD de alto impacto**, recolher ao clicar no cabeçalho (lembrado).
+- **Linha de licença** com o plano e os dias restantes.
