@@ -114,7 +114,7 @@ ArkenAlpha 以真实市场价格交易 BTCUSD。每个已平仓篮子都按账�
 | **月度** | **99 欧元** / 月 | 为您的账户编译、运行至到期日的版本，含期间发布的所有更新。续费即可继续使用。 |
 | **终身** | **399 欧元** 一次性 | 为您的账户编译、没有到期日的版本，含以后所有更新。 |
 
-1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案和您的 MetaTrader 5 账号（每个许可证一个账户），并附上 [EULA](../../EULA.md) 中的接受声明。不退款。
+1. 在 Telegram 上联系 [@arkenmq5](https://t.me/arkenmq5)，说明方案、您的 MetaTrader 5 账号及其服务器名称，例如 `YourBroker-Live`（每个许可证一个账户），并附上 [EULA](../../EULA.md) 中的接受声明。不退款。
 2. 通过 Wise 付款（银行卡、转账或 Wise 余额，全球可用）后，您会收到为该账户编译的 `ArkenAlpha.ex5`。
 3. 将其复制到终端的 `MQL5/Experts/` 文件夹，把 **ArkenAlpha** 加载到 BTCUSD 图表并允许算法交易。
 

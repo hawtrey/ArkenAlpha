@@ -115,7 +115,7 @@ sin servidor de activación ni DLL. Para operar, MetaTrader 5 tiene que seguir a
 | **Mensual** | **99 €** al mes | Un build para tu cuenta que funciona hasta la fecha final, con todas las actualizaciones publicadas en ese tiempo. Renueva para seguir. |
 | **De por vida** | **399 €** pago único | Un build para tu cuenta sin fecha final, más todas las actualizaciones futuras. |
 
-1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan y tu número de cuenta de MetaTrader 5 (una cuenta por licencia), más la línea de aceptación de la [EULA](../../EULA.md). Sin reembolsos.
+1. Escribe a [@arkenmq5](https://t.me/arkenmq5) en Telegram con el plan, tu número de cuenta de MetaTrader 5 y el nombre de su servidor, como `YourBroker-Live` (una cuenta por licencia), más la línea de aceptación de la [EULA](../../EULA.md). Sin reembolsos.
 2. Paga por Wise (tarjeta, transferencia o saldo Wise, desde cualquier país) y recibes `ArkenAlpha.ex5` compilado para esa cuenta.
 3. Cópialo en la carpeta `MQL5/Experts/` de tu terminal, añade **ArkenAlpha** a un gráfico BTCUSD y permite el trading algorítmico.
 
