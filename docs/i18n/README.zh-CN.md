@@ -2,7 +2,10 @@
 
 <a id="top"></a>
 
-<img src="../img/social-preview.png" alt="ArkenAlpha：MetaTrader 5 上的 BTCUSD 自适应网格引擎" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/hero-dark.webp">
+  <img src="../img/hero-light.webp" alt="ArkenAlpha，MetaTrader 5 上的 BTCUSD 自适应网格引擎：网格步长跟随波动率，整个篮子统一离场，首单之前即可看到风险，无 DLL，无网络请求" width="100%">
+</picture>
 
 <h3>MetaTrader 5 上的 BTCUSD 自适应网格引擎</h3>
 
@@ -17,8 +20,6 @@
 [![Platform](https://img.shields.io/badge/MetaTrader-5-0b5394?style=flat-square)](#get-arkenalpha)
 [![Symbol](https://img.shields.io/badge/BTCUSD-M15-f7931a?style=flat-square&logo=bitcoin&logoColor=white)](#get-arkenalpha)
 [![Licence](https://img.shields.io/badge/EA-licensed-555?style=flat-square)](../../EULA.md)
-[![Tools](https://img.shields.io/badge/tools-MIT-2ea44f?style=flat-square)](../../LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-@arkenmq5-26a5e4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
 [![在 Telegram 上获取 ArkenAlpha](https://img.shields.io/badge/%E8%8E%B7%E5%8F%96_ArkenAlpha-@arkenmq5-26a5e4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/arkenmq5)
 
@@ -31,7 +32,7 @@
 </tr>
 </table>
 
-<sub>模拟账户实时测试，更新于 2026 年 12 月 26 日。 <a href="#forward-test">查看图表</a></sub>
+<sub>模拟账户实时测试，仅含已平仓篮子，未计隔夜利息和佣金，更新于 2026 年 12 月 26 日。 <a href="#forward-test">查看图表</a></sub>
 
 **[网站](https://hawtrey.github.io/ArkenAlpha/)** &nbsp;·&nbsp;
 **[实时测试](#forward-test)** &nbsp;·&nbsp;
@@ -57,6 +58,15 @@
 本仓库是项目的公开主页：文档、在 EA 旁运行的开源工具、issue 与讨论区。EA 本身以授权版本分发，
 见[获取 ArkenAlpha](#get-arkenalpha)。
 
+## 一个篮子，从首单到离场
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="../img/basket-still.webp">
+  <img src="../img/basket.webp" alt="动画：首个买单，价格每下跌一个网格步长再加一单，共加两单，盈亏平衡价随之靠近，最后移动止损将三单一起平仓" width="100%">
+</picture>
+
+<sub>2026 年 12 月 15 日的真实 BTCUSD K 线，配合示例篮子回放。网格步长、手数和移动止损均与 EA 实际使用的一致。入场点是为示例挑选的，因此这不是交易业绩。</sub>
+
 <a id="forward-test"></a>
 
 ## 实时测试
@@ -64,16 +74,40 @@
 ArkenAlpha 以真实市场价格交易 BTCUSD。每个已平仓篮子都按账户增长百分比绘制。
 
 <div align="center">
-<img src="../img/demo-equity.svg" alt="实时测试，2026 年 12 月 19 日至 26 日：54 个篮子平仓，其中 53 个盈利，+31.0%" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../img/demo-equity.svg">
+  <img src="../img/demo-equity-light.svg" alt="实时测试，2026 年 12 月 19 日至 26 日：54 个篮子平仓，其中 53 个盈利，+31.0%" width="100%">
+</picture>
 </div>
 
 <sub>模拟账户，净值为扣除隔夜利息和佣金前的估算。过往业绩不保证未来结果。</sub>
+
+<a id="the-cockpit"></a>
+
+## 驾驶舱
+
+真实界面的局部截图，使用示例篮子，金额已隐藏。
+
+<table>
+<tr>
+<td width="33%" valign="top"><img src="../img/feature/risk.webp" alt="" width="100%"><br><b>风险优先</b><br><sub>盈亏、网格层级和第 8 层的预估亏损，位于最上方。</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/basket.webp" alt="" width="100%"><br><b>当前篮子</b><br><sub>盈亏平衡价、下一单、移动止损和目标价，均标出距离。</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/exit.webp" alt="" width="100%"><br><b>图表上的离场点</b><br><sub>移动止损的启动价、盈亏平衡价，以及与现价的距离。</sub></td>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="../img/feature/zone.webp" alt="" width="100%"><br><b>带成交量的区域</b><br><sub>H1 区间及成交量最集中的价位。仅供观察，入场不依赖它们。</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/market.webp" alt="" width="100%"><br><b>用文字描述市场</b><br><sub>点差、与过去 28 天相比的波动率、趋势和 H4 价位。</sub></td>
+<td width="33%" valign="top"><img src="../img/feature/news.webp" alt="" width="100%"><br><b>提前看到新闻</b><br><sub>高影响力的美元事件、剩余时间，以及通常带来的波动幅度。</sub></td>
+</tr>
+</table>
+
+[完整画面](../img/cockpit.png) · [无持仓时的面板](../img/cockpit-vertical.png) · [各部分说明](DETAILS.zh-CN.md#cockpit-guide)
 
 <a id="get-arkenalpha"></a>
 
 ## 获取 ArkenAlpha
 
-每个版本都为其所有者单独编译：只在指定的交易账户上运行，不需要联网、激活服务器或 DLL。
+每个版本都为其所有者单独编译：只在指定的交易账户上运行。许可证离线有效，不需要激活服务器或 DLL。交易时，MetaTrader 5 必须保持运行并连接到您的经纪商。
 
 | 方案 | 价格 | 包含内容 |
 |---|:---:|---|
@@ -176,37 +210,6 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 
 </details>
 
-<a id="the-cockpit"></a>
-
-## 驾驶舱
-
-<p align="center">
-  <img src="../img/cockpit.png" alt="ArkenAlpha 驾驶舱与 BTCUSD M15 图表" width="100%">
-</p>
-
-真实界面，持仓篮子为示例，账户金额已遮盖。[查看无持仓时的面板](../img/cockpit-vertical.png)
-
-<details>
-<summary><b>如何阅读面板和图表标记</b></summary>
-
-- **重点在前。** 浮动盈亏、网格层级和第 8 层风险位于顶部。篮子数据只在有持仓时显示。
-- **名称不挡视线。** 区域名称会选择遮挡最少的位置，旧区域比当前区域更淡。
-- **适配任何屏幕。** 所有绘制都使用逻辑像素，缩放层按终端报告的 DPI 换算。系数每秒检查一次，把图表拖到另一台显示器时驾驶舱会重建。
-- **风险一目了然。** 回撤超过 5% 或网格用到三分之一时边框变为**橙色**，超过 10% 或三分之二时变为**红色**。进度条显示回撤和网格深度。
-- **图表标记。** 带 HH/HL/LH/LL 标签的主要摆动位、带原因的入场标记、BE / TP / TRAIL 标签、接下来三个网格层级及其手数，以及追踪止损启动的位置。
-- **市场区域。** H1 区间及其价值区和成交量分布（tick 成交量）。区间形成时以淡色显示，突破确认后才标为 ACCUMULATION 或 DISTRIBUTION。仅供查看，入场不依赖这些区域。
-- **背景参考。** 前一日最高价和最低价、当日开盘价、上下最近的未突破 H4 摆动位、EMA 400 / 800，以及保本价与现价之间的色带。
-- **失衡区。** H1、M15 和 M5 上被强势 K 线跳过、此后无人成交的价格。价格进入时缩小，填满后消失。
-- **平静、正常或剧烈。** 驾驶舱将当前市场与最近 28 天比较。
-- **可选市场数据。** BTC 资金流、大额成交和新闻标题，由 EA 之外的 [`tools/market_feed.py`](../../tools/market_feed.py) 收集。
-- **浮动盈亏迷你图**和带累计合计的**最近篮子条**。
-- **说明等待原因。** `Waiting for` 显示阻止开新篮子的过滤器；算法交易关闭或终端离线时，状态变为红色。
-- **CLOSE ALL 需要点击两次**，避免误触平仓。
-- **K 线倒计时**、**美元高影响新闻**框、点击标题折叠（重启后保留）。
-- **授权行**显示方案和剩余天数。
-
-</details>
-
 ## 功能
 
 | 方面 | 说明 |
@@ -246,8 +249,8 @@ EA 不再开新篮子，已开的篮子会继续管理直到平仓。驾驶舱�
 
 ## 社区
 
-[讨论区](https://github.com/hawtrey/ArkenAlpha/discussions) · [支持](../../SUPPORT.md) ·
-[行为准则](../../CODE_OF_CONDUCT.md) · [贡献指南](../../CONTRIBUTING.md) · Telegram [@arkenmq5](https://t.me/arkenmq5)
+[讨论区](https://github.com/hawtrey/ArkenAlpha/discussions) · [支持](../../.github/SUPPORT.md) ·
+[行为准则](../../.github/CODE_OF_CONDUCT.md) · [贡献指南](../../.github/CONTRIBUTING.md) · Telegram [@arkenmq5](https://t.me/arkenmq5)
 
 ## 许可
 

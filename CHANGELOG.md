@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Documentation
+- An animation of one basket, from the first order to the exit: real candles played again with an example basket.
+- A new front page in light and dark, six windows on the cockpit, and [a page that explains every part of it](docs/cockpit.md).
+- Contributing, support, security and conduct now live in the folder `.github`.
+
 ## 3.14 - 2026-12-26
 
 For MetaTrader 5 build 5000 or newer. [Install](docs/getting-started.md#install) · [Update](docs/getting-started.md#update) · [Known limits](docs/status.md#known-limits)

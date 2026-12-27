@@ -6,16 +6,12 @@
 !/LICENSE
 !/EULA.md
 !/CHANGELOG.md
-!/SECURITY.md
-!/CONTRIBUTING.md
 !/.editorconfig
 !/.github/
 !/.pre-commit-config.yaml
 !/.yamllint
 !/ruff.toml
 !/CITATION.cff
-!/CODE_OF_CONDUCT.md
-!/SUPPORT.md
 !/tools/
 !/tests/
 !/docs/

@@ -1,6 +1,6 @@
 # Support
 
-First look at [Troubleshooting](docs/troubleshooting.md): it lists what each message means.
+First look at [Troubleshooting](../docs/troubleshooting.md): it lists what each message means.
 
 - **Licences, renewals and account changes:** message [@arkenmq5](https://t.me/arkenmq5) on Telegram.
 - **Questions and ideas:** open a [Discussion](https://github.com/hawtrey/ArkenAlpha/discussions).
