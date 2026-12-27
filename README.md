@@ -106,7 +106,7 @@ with no activation server and no DLL. To trade, MetaTrader 5 has to stay open an
 | **Monthly** | **99 EUR** per month | A build for your account that runs until the end date, with every update released during that time. Renew to keep going. |
 | **Lifetime** | **399 EUR** one payment | A build for your account with no end date, plus every future update. |
 
-1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan and your MetaTrader 5 account number (one account per licence), plus the acceptance line from the [EULA](EULA.md). No refunds.
+1. Message [@arkenmq5](https://t.me/arkenmq5) on Telegram with the plan, your MetaTrader 5 account number and its server name, like `YourBroker-Live` (one account per licence), plus the acceptance line from the [EULA](EULA.md). No refunds.
 2. Pay through Wise (card, bank transfer or Wise balance, from any country) and you receive `ArkenAlpha.ex5` built for that account.
 3. Copy it into your terminal's `MQL5/Experts/` folder, attach **ArkenAlpha** to a BTCUSD chart and allow algo trading. Step by step in [Getting started](docs/getting-started.md).
 
@@ -172,7 +172,7 @@ The EA stops opening new baskets and keeps managing an open basket until it clos
 <details>
 <summary><b>Can I change account or broker?</b></summary>
 
-Yes. Message [@arkenmq5](https://t.me/arkenmq5) with the new account number and you receive a build for it. A build never runs on two accounts.
+Yes. Message [@arkenmq5](https://t.me/arkenmq5) with the new account number and server name and you receive a build for it. A build never runs on two accounts.
 
 </details>
 

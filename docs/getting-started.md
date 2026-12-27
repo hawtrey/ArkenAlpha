@@ -9,7 +9,7 @@ From the file you received to a bot that is ready, in about ten minutes. Use a *
 | MetaTrader 5, build 5000 or newer | *Help > About* |
 | A **hedging** account | *Tools > Options > Server*, or ask your broker |
 | The symbol `BTCUSD` | *View > Market Watch* |
-| `ArkenAlpha.ex5` built for this account number | The build runs on no other account |
+| `ArkenAlpha.ex5` built for this account number and broker | The build runs on no other account |
 
 ## Install
 
