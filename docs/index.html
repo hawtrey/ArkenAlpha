@@ -55,10 +55,24 @@
   <h2>One basket, from the first order to the exit</h2>
   <p>The orders of a basket share one breakeven. The cockpit always shows how far the next order is.</p>
   <figure class="basket">
-    <picture class="wide">
-      <source media="(prefers-reduced-motion: reduce)" srcset="img/basket-still.webp" width="1259" height="939">
-      <img src="img/basket.webp" width="1259" height="939" loading="lazy" aria-describedby="steps" alt="Animation: a first buy order, two more as price falls one grid step each time, the breakeven that moves closer, and the trailing stop that closes the three orders">
-    </picture>
+    <svg class="wide" viewBox="0 0 1120 400" role="img" aria-labelledby="bt bd" aria-describedby="steps">
+      <title id="bt">How a basket works</title>
+      <desc id="bd">Price falls after the first order. A second and a third order are added at the grid step, the shared breakeven moves down, price returns above it, the trailing stop follows and closes the basket.</desc>
+      <rect width="1120" height="400" rx="10" fill="#0f121a"/>
+      <g fill="none" stroke="#7a8eb0" stroke-dasharray="3 5"><path d="M150 96H800"/><path d="M150 206H1090"/><path d="M150 316H640"/></g>
+      <path d="M150 96H300V151H505V190H905" fill="none" stroke="#e0b634" stroke-width="2"/>
+      <path d="M40 126L78 108L112 118L150 96L186 130L214 118L252 168L276 156L300 206L338 178L372 214L410 206L452 262L476 250L505 316L540 290L566 304L606 246L640 262L690 196L724 210L770 138L800 152L846 74L872 90L890 110" fill="none" stroke="#eceff6" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M770 178V162H812V152H846V110H890" fill="none" stroke="#ff9f40" stroke-width="2" stroke-dasharray="6 4"/>
+      <g fill="#0f121a" stroke="#64daa2" stroke-width="3"><circle cx="150" cy="96" r="7"/><circle cx="300" cy="206" r="7"/><circle cx="505" cy="316" r="7"/></g>
+      <circle cx="890" cy="110" r="7" fill="#64daa2"/>
+      <path d="M414 212h12M420 212V316M414 316h12" fill="none" stroke="#eceff6" stroke-width="1.5"/>
+      <g fill="#cdd4e1" font-family="Segoe UI, system-ui, sans-serif" font-size="16" class="words">
+        <text x="150" y="74" text-anchor="middle">Order 1</text><text x="300" y="238" text-anchor="middle">Order 2</text><text x="505" y="350" text-anchor="middle">Order 3</text>
+        <text x="408" y="286" text-anchor="end">Distance to the next order</text>
+        <text x="920" y="196" fill="#e0b634">Breakeven</text>
+        <text x="906" y="108" fill="#ff9f40">Trailing stop</text><text x="906" y="130" fill="#64daa2">closes the basket</text>
+      </g>
+    </svg>
     <svg class="phone" viewBox="0 0 342 220" role="img" aria-describedby="steps" aria-label="Three orders at the grid step, their shared breakeven, and the trailing stop that closes the basket">
       <rect width="342" height="220" rx="8" fill="#0f121a"/>
       <g fill="none" stroke="#7a8eb0" stroke-dasharray="2 4"><path d="M44 50H330M44 110H330M44 170H250"/></g>
@@ -71,7 +85,7 @@
         <text x="330" y="195" text-anchor="end" fill="#cdd4e1">Distance to next order</text>
         <text x="330" y="122" text-anchor="end" fill="#e0b634">Breakeven</text><text x="330" y="22" text-anchor="end" fill="#ff9f40">Trailing stop</text></g>
     </svg>
-    <figcaption><span class="wide">Real candles of 15 December 2026, played again with an example basket. The entry was chosen for the example, so this is not a result.</span><span class="phone">Illustration, not a real trade.</span> The four steps below say the same in words.</figcaption>
+    <figcaption>Illustration, not a real trade. The four steps below say the same in words.</figcaption>
   </figure>
   <ol class="steps" id="steps">
     <li><h3>Signal</h3><p>A liquidity sweep, a reversal candle at a floor or ceiling, or a pullback inside the trend opens the first order.</p></li>
@@ -100,8 +114,8 @@
     </div>
   </div>
   <div class="pair">
-    <figure><img src="img/site/zone.webp" width="716" height="835" loading="lazy" alt="A range of H1 with its volume profile on the left: the longest bar is the price with the most volume"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
-    <figure><img src="img/site/levels.webp" width="640" height="725" loading="lazy" alt="An example basket: its orders, trailing stop, breakeven, the distance to the next order, and the imbalances of M5 and M15"><figcaption>The orders, their breakeven, the level that arms the trailing stop and the distance to the next order. The grey bands are imbalances: prices nobody has traded since a strong candle jumped over them.</figcaption></figure>
+    <figure><img src="img/site/zone.webp" width="712" height="835" loading="lazy" alt="A range that price has just left, with its volume profile, its value area and the price that confirms the break"><figcaption>Ranges with their volume profile. A zone gets its name only after the break is confirmed. Zones are visual, no entry depends on them.</figcaption></figure>
+    <figure><img src="img/site/levels.webp" width="782" height="915" loading="lazy" alt="An example basket: its orders, trailing stop, breakeven, the distance to the next order, and the imbalances of M5 and M15"><figcaption>The orders, their breakeven, the level that arms the trailing stop and the distance to the next order. The grey bands are imbalances: prices nobody has traded since a strong candle jumped over them.</figcaption></figure>
   </div>
   <h3 class="first" id="keys">Every key</h3>
   <p>Click the chart once, then press. <kbd>K</kbd> shows this list on the chart.</p>
