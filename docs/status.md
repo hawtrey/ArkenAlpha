@@ -6,8 +6,8 @@ Which version to run, what is known not to be perfect, and what comes next.
 
 | Version | State | Runs on |
 |---|---|---|
-| 3.14 | Newest, see the [changelog](../CHANGELOG.md) | MetaTrader 5 build 5000 or newer, hedging account, BTCUSD |
-| 3.13 and older | Keep working. Fixes go to the newest version only | The same |
+| 3.15 | Newest, see the [changelog](../CHANGELOG.md) | MetaTrader 5 build 5000 or newer, hedging account, BTCUSD |
+| 3.14 and older | Keep working. Fixes go to the newest version only | The same |
 
 Settings files of older versions load in the newest one. How to change version: [Update](getting-started.md#update).
 
